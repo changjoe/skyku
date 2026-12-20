@@ -1,0 +1,92 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #fff;
+  background: #1d2b44;
+  overflow: hidden;
+}
+button { font: inherit; cursor: pointer; }
+
+/* Top bar */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(rgba(10, 20, 40, .55), rgba(10, 20, 40, 0));
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.place-name { font-size: 1.35rem; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.scene-name { font-size: .85rem; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.seg { display: inline-flex; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.18); backdrop-filter: blur(6px); }
+.seg button { border: 0; background: transparent; color: #fff; padding: 6px 12px; }
+.seg button.on { background: rgba(255,255,255,.85); color: #1d2b44; font-weight: 700; }
+.loc-btn {
+  border: 0; border-radius: 999px; padding: 6px 14px;
+  background: rgba(255,255,255,.9); color: #1d2b44; font-weight: 700;
+}
+
+/* Panels */
+.stage { display: flex; height: 100vh; overflow-x: auto; overflow-y: hidden; }
+.panel { position: relative; flex: 1 0 150px; overflow: hidden; }
+.stage.today .panel { flex-basis: 100%; }
+.art {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
+  background-size: cover; background-position: center bottom;
+  transition: opacity .6s;
+}
+.stage.week .art { width: 700%; }
+.panel + .panel { box-shadow: inset 1px 0 0 rgba(255,255,255,.25); }
+
+.card {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%);
+  width: calc(100% - 20px); max-width: 220px;
+  padding: 12px 10px; border-radius: 16px; text-align: center;
+  background: rgba(20, 30, 55, .35); backdrop-filter: blur(5px);
+  text-shadow: 0 1px 3px rgba(0,0,0,.45);
+}
+.stage.today .card { max-width: 300px; top: 100px; padding: 18px; }
+.card .day { font-weight: 800; font-size: 1.05rem; }
+.card .date { font-size: .8rem; opacity: .85; }
+.card .icon { font-size: 2.4rem; line-height: 1.3; }
+.card .cond { font-size: .9rem; }
+.card .now { font-size: 2.4rem; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+.card .now small { display: block; font-size: .7rem; font-weight: 600; opacity: .85; }
+.card .hilo { margin-top: 6px; font-size: 1rem; }
+.card .hilo .lo { opacity: .75; margin-left: 8px; }
+.stage.today .card .icon { font-size: 3.4rem; }
+.stage.today .card .now { font-size: 3.6rem; }
+
+.status {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;
+  padding: 10px 16px; border-radius: 12px; background: rgba(0,0,0,.6);
+}
+
+/* Location dialog */
+dialog { border: 0; border-radius: 18px; padding: 0; width: min(420px, 92vw); color: #1d2b44; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+.dialog-body { padding: 20px; }
+.dialog-body h2 { margin: 0 0 12px; font-size: 1.2rem; }
+#locQuery { width: 100%; padding: 10px 12px; border: 1px solid #c5cbe0; border-radius: 10px; font: inherit; }
+.results { list-style: none; margin: 10px 0; padding: 0; max-height: 280px; overflow-y: auto; }
+.results li button {
+  width: 100%; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; color: inherit;
+}
+.results li button:hover, .results li button:focus { background: #eef1fa; }
+.results .muted { padding: 9px 10px; color: #6b7390; }
+.dialog-actions { display: flex; justify-content: space-between; gap: 8px; }
+.dialog-actions button { border: 0; border-radius: 10px; padding: 8px 14px; background: #e6eaf5; color: #1d2b44; }
+#useGps { background: #1d2b44; color: #fff; }
+
+@media (max-width: 700px) {
+  .topbar { flex-direction: column; }
+  .controls { justify-content: flex-start; max-width: 100%; }
+  .topbar { align-items: stretch; }
+  .card { top: 150px; }
+}
+
+.credit { position: fixed; right: 12px; bottom: 8px; z-index: 10; font-size: .75rem; }
+.credit a { color: #fff; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.status button { margin-left: 8px; border: 0; border-radius: 8px; padding: 4px 10px; }

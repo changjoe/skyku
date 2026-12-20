@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Panorama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="place">
+      <div id="placeName" class="place-name">&nbsp;</div>
+      <div id="sceneName" class="scene-name"></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="View">
+        <button data-view="today">Today</button>
+        <button data-view="week">Week</button>
+      </div>
+      <div class="seg" role="group" aria-label="Scene">
+        <button data-mode="skyline">Skyline</button>
+        <button data-mode="landscape">Landscape</button>
+      </div>
+      <div class="seg" role="group" aria-label="Units">
+        <button data-units="F">°F</button>
+        <button data-units="C">°C</button>
+      </div>
+      <button id="locBtn" class="loc-btn" title="Change location">📍 Location</button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage week" aria-live="polite"></main>
+  <div id="status" class="status" hidden></div>
+
+  <dialog id="locDialog">
+    <div class="dialog-body">
+      <h2>Choose a location</h2>
+      <input id="locQuery" type="search" placeholder="Search a US city or town" autocomplete="off">
+      <ul id="locResults" class="results"></ul>
+      <div class="dialog-actions">
+        <button id="useGps" type="button">Use my current location</button>
+        <button id="closeDialog" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

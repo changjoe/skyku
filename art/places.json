@@ -1,0 +1,5 @@
+[
+  { "slug": "san-francisco", "name": "San Francisco", "type": "skyline", "lat": 37.7749, "lon": -122.4194 },
+  { "slug": "oakland", "name": "Oakland", "type": "skyline", "lat": 37.8044, "lon": -122.2712 },
+  { "slug": "marin-headlands", "name": "Marin Headlands", "type": "landscape", "lat": 37.8270, "lon": -122.4990 }
+]
