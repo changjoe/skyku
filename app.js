@@ -364,10 +364,8 @@
       const art = document.createElement('div');
       art.className = 'art';
       art.style.left = `-${i * 100}%`;
-      art.style.opacity = 0;
       artUrl(place, scene, night, count === 1).then((url) => {
-        art.style.backgroundImage = `url("${url}")`;
-        art.style.opacity = 1;
+        art.style.setProperty('--img', `url("${url}")`);
       });
 
       const card = document.createElement('div');

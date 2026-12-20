@@ -34,8 +34,20 @@ button { font: inherit; cursor: pointer; }
 .stage.today .panel { flex-basis: 100%; }
 .art {
   position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
-  background-size: cover; background-position: center bottom;
-  transition: opacity .6s;
+  overflow: hidden;
+}
+/* Show the whole panorama width (bridges included), anchored to the bottom;
+   a blurred copy fills the sky above it on screens taller than 7:3. */
+.art::before, .art::after { content: ""; position: absolute; background-image: var(--img); }
+.art::before {
+  inset: 0; background-size: cover; background-position: center top;
+  filter: blur(24px) saturate(1.1); transform: scale(1.15);
+}
+.art::after {
+  inset: auto 0 0 0; aspect-ratio: 7 / 3; /* art contract: 7:3 panoramas */
+  background-size: 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 15%);
 }
 .stage.week .art { width: 700%; }
 .panel + .panel { box-shadow: inset 1px 0 0 rgba(255,255,255,.25); }
