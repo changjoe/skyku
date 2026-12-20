@@ -53,6 +53,7 @@
     places: FALLBACK_PLACES,
     data: null,
     hailDays: new Set(),
+    haiku: null,
   };
   const savePrefs = () => localStorage.setItem('wp-prefs',
     JSON.stringify({ units: state.units, view: state.view, mode: state.mode, loc: state.loc }));
@@ -284,6 +285,20 @@
     } catch { /* keep fallback list */ }
   }
 
+  async function loadHaiku() {
+    try {
+      const res = await fetch('haiku.json', { cache: 'no-cache' });
+      if (res.ok) state.haiku = await res.json();
+    } catch { /* haiku are optional */ }
+  }
+
+  function haikuHtml(scene, night) {
+    const lines = state.haiku?.[scene]?.[night ? 'night' : 'day'];
+    if (!lines) return '';
+    const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    return `<p class="haiku">${lines.map(esc).join('<br>')}</p>`;
+  }
+
   async function fetchForecast() {
     const { lat, lon } = state.loc;
     const url = 'https://api.open-meteo.com/v1/forecast'
@@ -363,7 +378,8 @@
         <div class="icon" aria-hidden="true">${night ? info.nightIcon : info.icon}</div>
         <div class="cond">${night ? info.night : info.label}</div>
         ${i === 0 ? `<div class="now"><small>Now</small>${temp(current.temperature_2m)}</div>` : ''}
-        <div class="hilo"><span class="hi">H ${temp(daily.temperature_2m_max[i])}</span><span class="lo">L ${temp(daily.temperature_2m_min[i])}</span></div>`;
+        <div class="hilo"><span class="hi">H ${temp(daily.temperature_2m_max[i])}</span><span class="lo">L ${temp(daily.temperature_2m_min[i])}</span></div>
+        ${i === 0 ? haikuHtml(scene, night) : ''}`;
 
       panel.append(art, card);
       panels.push(panel);
@@ -457,7 +473,7 @@
   // ---------- start ----------
   (async () => {
     render();
-    await loadPlaces();
+    await Promise.all([loadPlaces(), loadHaiku()]);
     if (state.loc && !state.loc.gps) {
       setLocation(state.loc);
     } else {
