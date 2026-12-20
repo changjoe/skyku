@@ -30,27 +30,31 @@ button { font: inherit; cursor: pointer; }
 
 /* Panels */
 .stage { display: flex; height: 100vh; overflow-x: auto; overflow-y: hidden; }
-.panel { position: relative; flex: 1 0 150px; overflow: hidden; }
-.stage.today .panel { flex-basis: 100%; }
+.panel { position: relative; flex: 1 0 150px; }
+.stage.today .panel { flex-basis: 100%; overflow: hidden; }
+/* Window onto the panorama; in week view JS widens it past the panel edges
+   and --fade cross-fades its left edge over the previous panel. */
 .art {
   position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade, 0%));
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade, 0%));
 }
+.art-img { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }
 /* Show the whole panorama width (bridges included), anchored to the bottom;
    a blurred copy fills the sky above it on screens taller than 7:3. */
-.art::before, .art::after { content: ""; position: absolute; background-image: var(--img); }
-.art::before {
+.art-img::before, .art-img::after { content: ""; position: absolute; background-image: var(--img); }
+.art-img::before {
   inset: 0; background-size: cover; background-position: center top;
   filter: blur(24px) saturate(1.1); transform: scale(1.15);
 }
-.art::after {
+.art-img::after {
   inset: auto 0 0 0; aspect-ratio: 7 / 3; /* art contract: 7:3 panoramas */
   background-size: 100% 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 15%);
 }
-.stage.week .art { width: 700%; }
-.panel + .panel { box-shadow: inset 1px 0 0 rgba(255,255,255,.25); }
+.card { z-index: 2; }
 
 .card {
   position: absolute; left: 50%; top: 84px; transform: translateX(-50%);

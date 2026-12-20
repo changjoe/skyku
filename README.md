@@ -29,8 +29,13 @@ remembers your choices.
   weather (for example, a sun glow or sun in each slice region).
 - Keep the important skyline content in the lower ~60%, because the forecast
   cards sit near the top.
-- Register new places in `art/places.json` with
-  `{slug, name, type: skyline|landscape, lat, lon}`.
-- Any file that's missing falls back to a drawn placeholder automatically.
+- Geotag every painted place in `art/places.json`:
+  `{slug, name, type: skyline|landscape, lat, lon}`, where lat/lon is the spot
+  the painting depicts (e.g. Mt. Diablo summit 37.8816, -121.9142).
+  `python3 tools/import_art.py --register ...` does this for you.
+- The page only uses places listed there and picks the one nearest the user,
+  whether skyline or landscape. The Skyline/Landscape buttons limit the choice
+  to that type. If one scene is missing for a place, the page uses the closest
+  available painting of that place (day version, then cloudy, then sunny).
 
 Only today's panel uses `-night` art, after sunset.

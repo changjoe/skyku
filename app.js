@@ -3,15 +3,15 @@
   'use strict';
 
   const DEFAULT_LOC = { name: 'San Francisco, CA', lat: 37.7749, lon: -122.4194 };
-  const SKYLINE_MAX_MILES = 60; // farther than this from any skyline -> landscape
   const REFRESH_MS = 15 * 60 * 1000;
   const ART_W = 3500, ART_H = 1500; // art contract: 7 slices of 500px
 
+  const BLEND = 0.25; // week view: each seam cross-fades over 2 x 25% of a panel width
+
   // Fallback if art/places.json can't be fetched (e.g. opened via file://).
+  // Only places with real paintings belong in places.json.
   const FALLBACK_PLACES = [
-    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.7749, lon: -122.4194 },
-    { slug: 'oakland', name: 'Oakland', type: 'skyline', lat: 37.8044, lon: -122.2712 },
-    { slug: 'marin-headlands', name: 'Marin Headlands', type: 'landscape', lat: 37.8270, lon: -122.4990 },
+    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.8080, lon: -122.4177 },
   ];
 
   const SCENES = {
@@ -48,7 +48,7 @@
   const state = {
     units: saved.units || 'F',
     view: saved.view || 'week',
-    mode: saved.mode || 'skyline',
+    mode: ['auto', 'skyline', 'landscape'].includes(saved.mode) && saved.v === 2 ? saved.mode : 'auto',
     loc: saved.loc || null,
     places: FALLBACK_PLACES,
     data: null,
@@ -56,7 +56,7 @@
     haiku: null,
   };
   const savePrefs = () => localStorage.setItem('wp-prefs',
-    JSON.stringify({ units: state.units, view: state.view, mode: state.mode, loc: state.loc }));
+    JSON.stringify({ v: 2, units: state.units, view: state.view, mode: state.mode, loc: state.loc }));
 
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage');
@@ -86,18 +86,18 @@
   function nearest(type) {
     let best = null, bestD = Infinity;
     for (const p of state.places) {
-      if (p.type !== type) continue;
+      if (type && p.type !== type) continue;
       const d = miles(state.loc, p);
       if (d < bestD) { best = p; bestD = d; }
     }
     return best && { place: best, dist: bestD };
   }
 
+  // Nearest painted place (skyline or landscape). The Skyline/Landscape buttons
+  // restrict the choice to that type when one exists.
   function pickPlace() {
-    const sky = nearest('skyline'), land = nearest('landscape');
-    if (state.mode === 'landscape') return land || sky;
-    if (sky && sky.dist <= SKYLINE_MAX_MILES) return sky;
-    return land || sky; // rural: no skyline close enough
+    if (state.mode !== 'auto') return nearest(state.mode) || nearest();
+    return nearest();
   }
 
   function dayLabel(iso, i) {
@@ -110,171 +110,27 @@
   // ---------- art ----------
   const artCache = new Map();
 
-  function artUrl(place, scene, night, full) {
-    const key = `${place.slug}/${scene}-${night ? 'night' : 'day'}`;
-    const cacheKey = key + (full ? ':full' : '');
-    if (!artCache.has(cacheKey)) {
-      const url = `art/${key}.webp`;
-      artCache.set(cacheKey, new Promise((resolve) => {
+  function loadImage(url) {
+    if (!artCache.has(url)) {
+      artCache.set(url, new Promise((resolve) => {
         const img = new Image();
         img.onload = () => resolve(url);
-        img.onerror = () => resolve(placeholder(place, scene, night, full));
+        img.onerror = () => resolve(null);
         img.src = url;
       }));
     }
-    return artCache.get(cacheKey);
+    return artCache.get(url);
   }
 
-  // Seeded RNG so a place always gets the same placeholder skyline.
-  function rng(seedStr) {
-    let s = 0;
-    for (const ch of seedStr) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
-    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
-
-  const SKY = {
-    'sunny':         ['#7ec8f2', '#cdeefc', '#fff4d6'],
-    'partly-cloudy': ['#8ec5e8', '#cfe6f3', '#f6efe0'],
-    'cloudy':        ['#9aa7b5', '#c3ccd6', '#dde2e7'],
-    'fog':           ['#b9c2c9', '#d7dde1', '#e8ebed'],
-    'rain':          ['#6c7a8a', '#8f9cab', '#b4bec8'],
-    'sleet':         ['#7d8a98', '#a2adb9', '#c7cfd7'],
-    'snow':          ['#b8c6d6', '#d6e0ea', '#eef3f8'],
-    'storm':         ['#3d4658', '#5a6377', '#7d8597'],
-    'hail':          ['#454e62', '#646d82', '#8a93a5'],
-  };
-  const NIGHT_SKY = ['#0d1530', '#1f2c55', '#3b4a7a'];
-
-  // Draws a simple painted-style stand-in until Fizz's art exists.
-  // full=false repeats sky features in each 1/7 slice so every week panel shows its weather.
-  function placeholder(place, scene, night, full) {
-    const W = 2100, H = 900, slices = full ? 1 : 7, sw = W / slices;
-    const c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    const r = rng(place.slug);
-    const wx = rng(place.slug + scene);
-
-    // sky
-    const cols = night ? NIGHT_SKY : SKY[scene];
-    const grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, cols[0]); grad.addColorStop(0.55, cols[1]); grad.addColorStop(1, cols[2]);
-    g.fillStyle = grad; g.fillRect(0, 0, W, H);
-
-    if (night) {
-      g.fillStyle = 'rgba(255,255,255,.8)';
-      for (let i = 0; i < 160; i++) g.fillRect(wx() * W, wx() * H * 0.5, 2, 2);
+  // Use the exact painting if it exists; otherwise the closest painting of the same place.
+  async function artUrl(place, scene, night) {
+    const tod = night ? 'night' : 'day';
+    const tries = [`${scene}-${tod}`, `${scene}-day`, `cloudy-${tod}`, 'cloudy-day', 'sunny-day'];
+    for (const t of tries) {
+      const url = await loadImage(`art/${place.slug}/${t}.webp`);
+      if (url) return url;
     }
-
-    // sun / moon
-    if (scene === 'sunny' || scene === 'partly-cloudy') {
-      for (let s = 0; s < slices; s++) {
-        const x = s * sw + sw * (0.3 + wx() * 0.4), y = H * (0.16 + wx() * 0.08);
-        const rad = full ? 70 : 34;
-        const glow = g.createRadialGradient(x, y, 0, x, y, rad * 3);
-        glow.addColorStop(0, night ? 'rgba(255,250,220,.5)' : 'rgba(255,240,180,.8)');
-        glow.addColorStop(1, 'rgba(255,240,180,0)');
-        g.fillStyle = glow; g.fillRect(x - rad * 3, y - rad * 3, rad * 6, rad * 6);
-        g.fillStyle = night ? '#f4f1dc' : '#fff3b0';
-        g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
-      }
-    }
-
-    // clouds
-    const cloudCount = { 'sunny': 3, 'partly-cloudy': 10, 'cloudy': 22, 'fog': 8, 'rain': 22, 'sleet': 22,
-      'snow': 18, 'storm': 26, 'hail': 26 }[scene];
-    const dark = ['rain', 'sleet', 'storm', 'hail'].includes(scene);
-    for (let i = 0; i < cloudCount * (full ? 1 : 2); i++) {
-      const x = wx() * W, y = H * (0.05 + wx() * 0.32), w = 120 + wx() * 220;
-      const shade = night ? 'rgba(70,80,110,.75)'
-        : scene === 'storm' || scene === 'hail' ? 'rgba(60,66,82,.85)'
-        : dark ? 'rgba(120,130,145,.85)' : 'rgba(255,255,255,.88)';
-      g.fillStyle = shade;
-      for (let k = 0; k < 5; k++) {
-        g.beginPath();
-        g.ellipse(x + (k - 2) * w * 0.18, y + Math.sin(k * 1.7) * 12, w * 0.22, w * 0.13, 0, 0, Math.PI * 2);
-        g.fill();
-      }
-    }
-
-    // ground: hills
-    const hill = (yBase, amp, color, seed) => {
-      g.fillStyle = color; g.beginPath(); g.moveTo(0, H);
-      for (let x = 0; x <= W; x += 20) g.lineTo(x, yBase + Math.sin(x / 260 + seed) * amp + Math.sin(x / 90 + seed * 2) * amp * 0.25);
-      g.lineTo(W, H); g.closePath(); g.fill();
-    };
-    hill(H * 0.62, 40, night ? '#2b3a5c' : '#6f9a8b', r() * 6);
-
-    if (place.type === 'skyline') {
-      // buildings
-      let x = 0;
-      while (x < W) {
-        const bw = 40 + r() * 70, bh = H * (0.1 + r() * 0.32) * (Math.abs(x - W / 2) < W * 0.3 ? 1.3 : 0.8);
-        const top = H * 0.8 - bh;
-        g.fillStyle = night ? '#1b2440' : ['#5b6d8a', '#6b7c99', '#7a8aa4', '#4f5f7c'][Math.floor(r() * 4)];
-        if (r() < 0.06) { // tapered tower
-          g.beginPath(); g.moveTo(x, H * 0.8); g.lineTo(x + bw / 2, top - 60); g.lineTo(x + bw, H * 0.8); g.fill();
-        } else {
-          g.fillRect(x, top, bw, bh + 4);
-        }
-        // windows
-        g.fillStyle = night ? 'rgba(255,220,140,.85)' : 'rgba(255,255,255,.25)';
-        for (let wy = top + 10; wy < H * 0.8 - 8; wy += 16)
-          for (let wxp = x + 6; wxp < x + bw - 8; wxp += 12)
-            if (r() < (night ? 0.45 : 0.6)) g.fillRect(wxp, wy, 5, 7);
-        x += bw + r() * 6;
-      }
-      // water
-      g.fillStyle = night ? '#16213d' : '#5f8fb0';
-      g.fillRect(0, H * 0.8, W, H * 0.2);
-      g.fillStyle = 'rgba(255,255,255,.18)';
-      for (let i = 0; i < 80; i++) g.fillRect(r() * W, H * (0.82 + r() * 0.17), 30 + r() * 40, 2);
-    } else {
-      hill(H * 0.7, 50, night ? '#22304d' : '#5d8a62', r() * 6);
-      hill(H * 0.82, 35, night ? '#1a2540' : '#4b7651', r() * 6);
-      // trees
-      for (let i = 0; i < 90; i++) {
-        const tx = r() * W, ty = H * (0.78 + r() * 0.18), th = 30 + r() * 40;
-        g.fillStyle = night ? '#121a2e' : '#2f5a3a';
-        g.beginPath(); g.moveTo(tx, ty - th); g.lineTo(tx - th * 0.3, ty); g.lineTo(tx + th * 0.3, ty); g.fill();
-      }
-    }
-
-    // precipitation
-    if (scene === 'rain' || scene === 'sleet' || scene === 'storm' || scene === 'hail') {
-      g.strokeStyle = 'rgba(220,230,245,.55)'; g.lineWidth = 2;
-      for (let i = 0; i < 900; i++) {
-        const x = wx() * W, y = wx() * H;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + 28); g.stroke();
-      }
-    }
-    if (scene === 'snow' || scene === 'sleet' || scene === 'hail') {
-      g.fillStyle = scene === 'hail' ? 'rgba(235,245,255,.95)' : 'rgba(255,255,255,.9)';
-      const n = scene === 'snow' ? 700 : 350, size = scene === 'hail' ? 5 : 3.5;
-      for (let i = 0; i < n; i++) { g.beginPath(); g.arc(wx() * W, wx() * H, size * (0.6 + wx() * 0.6), 0, Math.PI * 2); g.fill(); }
-    }
-    if (scene === 'snow') { // snow on the ground
-      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, H * 0.92, W, H * 0.08);
-    }
-    if (scene === 'storm' || scene === 'hail') {
-      g.strokeStyle = 'rgba(255,250,200,.95)'; g.lineWidth = 4;
-      for (let s = 0; s < slices; s++) {
-        let x = s * sw + sw * (0.3 + wx() * 0.4), y = H * 0.25;
-        g.beginPath(); g.moveTo(x, y);
-        for (let k = 0; k < 6; k++) { x += (wx() - 0.5) * 50; y += H * 0.06; g.lineTo(x, y); }
-        g.stroke();
-      }
-    }
-    if (scene === 'fog') {
-      for (let i = 0; i < 6; i++) {
-        const y = H * (0.45 + i * 0.09);
-        const fg = g.createLinearGradient(0, y - 40, 0, y + 40);
-        fg.addColorStop(0, 'rgba(235,238,240,0)'); fg.addColorStop(0.5, 'rgba(235,238,240,.6)'); fg.addColorStop(1, 'rgba(235,238,240,0)');
-        g.fillStyle = fg; g.fillRect(0, y - 40, W, 80);
-      }
-    }
-
-    return c.toDataURL('image/jpeg', 0.85);
+    return null;
   }
 
   // ---------- data ----------
@@ -340,6 +196,7 @@
 
     const { daily, current } = state.data;
     const picked = pickPlace();
+    if (!picked) { setStatus('No paintings are available yet.'); return; }
     const place = picked.place;
     $('#placeName').textContent = place.type === 'skyline'
       ? `Skyline: ${place.name}` : `Showing local scenery near ${place.name}`;
@@ -361,11 +218,26 @@
 
       const panel = document.createElement('section');
       panel.className = 'panel';
+      // .art is this panel's window onto the panorama. In week view it reaches
+      // BLEND past each edge; its left edge fades in over the previous panel,
+      // which cross-fades the seam (later panels paint on top).
       const art = document.createElement('div');
       art.className = 'art';
-      art.style.left = `-${i * 100}%`;
-      artUrl(place, scene, night, count === 1).then((url) => {
-        art.style.setProperty('--img', `url("${url}")`);
+      const img = document.createElement('div');
+      img.className = 'art-img';
+      if (count > 1) {
+        const lead = i === 0 ? 0 : BLEND;            // reach into previous panel
+        const tail = i === count - 1 ? 0 : BLEND;    // reach into next panel
+        const span = lead + 1 + tail;                 // in panel widths
+        art.style.left = `${-lead * 100}%`;
+        art.style.width = `${span * 100}%`;
+        if (lead) art.style.setProperty('--fade', `${(2 * lead / span) * 100}%`);
+        img.style.width = `${(count / span) * 100}%`;
+        img.style.left = `${(-(i - lead) / span) * 100}%`;
+      }
+      art.append(img);
+      artUrl(place, scene, night).then((url) => {
+        if (url) img.style.setProperty('--img', `url("${url}")`);
       });
 
       const card = document.createElement('div');
