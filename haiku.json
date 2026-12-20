@@ -1,0 +1,38 @@
+{
+  "sunny": {
+    "day":   ["Morning spills gold light", "across the bay, warm and slow", "the hills hum with bees"],
+    "night": ["Clear sky, cool and still", "stars scattered over the hills", "the city exhales"]
+  },
+  "partly-cloudy": {
+    "day":   ["Clouds drift past the sun", "shadows wander down the street", "light comes back, then goes"],
+    "night": ["A few clouds wander", "the round moon peeks out, then hides", "soft dark, gentle wind"]
+  },
+  "cloudy": {
+    "day":   ["A gray quilt of sky", "tucks the whole city in close", "no shadows today"],
+    "night": ["No stars tonight, just", "a low gray roof over town", "streetlights glow beneath"]
+  },
+  "fog": {
+    "day":   ["Fog swallows the hills", "rooftops fade to soft white ghosts", "a foghorn somewhere"],
+    "night": ["Streetlights wear halos", "the night is wrapped in cotton", "footsteps sound far off"]
+  },
+  "rain": {
+    "day":   ["Rain taps on the glass", "umbrellas bloom on the street", "puddles hold the sky"],
+    "night": ["Rain hums on the roof", "neon colors melt and run", "a warm lamp, a book"]
+  },
+  "sleet": {
+    "day":   ["Half rain and half ice", "the sidewalks glitter and crunch", "step slowly today"],
+    "night": ["Icy rain whispers", "glazing branches, cars, and wires", "stay in where it's warm"]
+  },
+  "snow": {
+    "day":   ["Snow falls without sound", "the whole world starts over white", "small boots leave a trail"],
+    "night": ["Snow under lamplight", "each flake a slow drifting spark", "the town falls asleep"]
+  },
+  "storm": {
+    "day":   ["Thunder shakes the sky", "dark clouds tumble over hills", "count the seconds, breathe"],
+    "night": ["Lightning splits the dark", "for one breath the whole town glows", "then thunder rolls on"]
+  },
+  "hail": {
+    "day":   ["Ice pebbles clatter", "bouncing white across the lawn", "the sky throws marbles"],
+    "night": ["Hail drums on the roof", "a thousand tiny drummers", "then sudden silence"]
+  }
+}
