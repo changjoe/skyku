@@ -175,6 +175,7 @@
   // sky fill, and let people swipe across the panorama instead.
   const MOBILE = window.matchMedia('(max-width: 700px), (pointer: coarse) and (orientation: portrait)');
   let swipe = 0.5; // single-view scroll position across the panorama, 0..1
+  MOBILE.addEventListener('change', () => render()); // e.g. rotating a tablet
 
   // Use the exact painting if it exists; otherwise the closest painting of the same place.
   async function artUrl(place, scene, night) {
@@ -322,12 +323,14 @@
     $('#locBtn').textContent = `📍 ${state.loc.name}`;
 
     const isNight = current.is_day === 0;
-    const count = state.view === 'haiku' ? 1 : 7;
     // Today: panel 0 is now, then every HOUR_STEP hours, from the hourly forecast.
     const { hourly } = state.data;
     const hour0 = hourly ? hourly.time.indexOf(current.time.slice(0, 13) + ':00') : -1;
     const hourly2 = state.view === 'today' && hour0 >= 0;
-    // 'haiku' is a single-day view, so it uses the .single panel layout.
+    // On phones, Today is one painting with the 2-hour blocks stacked in a list.
+    const stacked = hourly2 && MOBILE.matches;
+    const count = state.view === 'haiku' || stacked ? 1 : 7;
+    // Single-painting views (Haiku, phone Today) use the .single panel layout.
     stage.className = `stage ${state.view}${count === 1 ? ' single' : ''}`;
 
     const panels = [];
@@ -384,6 +387,31 @@
 
       const card = document.createElement('div');
       card.className = 'card';
+      if (stacked) {
+        card.classList.add('hours');
+        const rows = [];
+        for (let k = 0; k < 7; k++) {
+          const hk = Math.min(hour0 + k * HOUR_STEP, hourly.time.length - 1);
+          const cur = k === 0;
+          let sk = sceneFor(cur ? current.weather_code : hourly.weather_code[hk]);
+          if (sk === 'storm' && state.hailDays.has(hourly.time[hk].slice(0, 10))) sk = 'hail';
+          const nk = cur ? isNight : hourly.is_day[hk] === 0;
+          const ik = SCENES[sk];
+          const lk = hourLabel(hourly.time[hk], k, current.time);
+          rows.push(`
+            <div class="hour${cur ? ' cur' : ''}">
+              <div class="when"><b>${lk.name}</b><small>${lk.date}</small></div>
+              <div class="icon" aria-hidden="true">${nk ? ik.nightIcon : ik.icon}</div>
+              <div class="mid"><span class="cond">${nk ? ik.night : ik.label}</span>
+                <small>💨 ${wind(cur ? current.wind_speed_10m : hourly.wind_speed_10m[hk], cur ? current.wind_direction_10m : hourly.wind_direction_10m[hk])} · ${uv(cur ? current.uv_index : hourly.uv_index[hk])}</small></div>
+              <div class="t">${temp(cur ? current.temperature_2m : hourly.temperature_2m[hk])}</div>
+            </div>`);
+        }
+        card.innerHTML = rows.join('');
+        panel.append(art, card);
+        panels.push(panel);
+        continue;
+      }
       if (hourly2) {
         const cur = i === 0;
         card.innerHTML = `
@@ -465,18 +493,18 @@
   async function search(q) {
     if (q.trim().length < 2) { results.replaceChildren(); return; }
     try {
-      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en&countryCode=US`;
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en`;
       const json = await (await fetch(url)).json();
       lastResults = json.results || [];
       if (!lastResults.length) {
-        results.innerHTML = '<li class="muted">No US places match that. Try a nearby city.</li>';
+        results.innerHTML = '<li class="muted">No places match that. Try a nearby city.</li>';
         return;
       }
       results.replaceChildren(...lastResults.map((r) => {
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = [r.name, r.admin1].filter(Boolean).join(', ');
+        b.textContent = [r.name, r.admin1 !== r.country && r.admin1, r.country].filter(Boolean).join(', ');
         b.onclick = () => choose(r);
         li.append(b);
         return li;
@@ -488,7 +516,9 @@
 
   function choose(r) {
     dialog.close();
-    setLocation({ name: [r.name, r.admin1].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude });
+    // US: "City, State"; elsewhere: "City, Country"
+    const region = r.country_code === 'US' ? r.admin1 : r.country;
+    setLocation({ name: [r.name, region].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude });
   }
 
   $('#locBtn').onclick = () => { query.value = ''; results.replaceChildren(); dialog.showModal(); query.focus(); };
