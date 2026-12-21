@@ -88,5 +88,95 @@
     "lat": 41.6612,
     "lon": -91.5363,
     "note": "viewpoint: Iowa River through campus, Old Capitol"
+  },
+  {
+    "artVersion": 2,
+    "slug": "boston",
+    "name": "Boston",
+    "type": "skyline",
+    "lat": 42.3601,
+    "lon": -71.051,
+    "note": "viewpoint: Boston Harbor, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "cal-poly-san-luis-obispo",
+    "name": "Cal Poly San Luis Obispo",
+    "type": "landscape",
+    "lat": 35.305,
+    "lon": -120.6625,
+    "note": "viewpoint: Cal Poly campus, San Luis Obispo"
+  },
+  {
+    "artVersion": 2,
+    "slug": "chicago",
+    "name": "Chicago",
+    "type": "skyline",
+    "lat": 41.88,
+    "lon": -87.62,
+    "note": "viewpoint: Lake Michigan, looking at the Loop"
+  },
+  {
+    "artVersion": 2,
+    "slug": "honolulu",
+    "name": "Honolulu",
+    "type": "skyline",
+    "lat": 21.2793,
+    "lon": -157.8292,
+    "note": "viewpoint: offshore of Waikiki, Diamond Head on the right"
+  },
+  {
+    "artVersion": 2,
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "type": "skyline",
+    "lat": 34.0522,
+    "lon": -118.2437,
+    "note": "viewpoint: hills over downtown, Hollywood sign on the left"
+  },
+  {
+    "artVersion": 2,
+    "slug": "phoenix",
+    "name": "Phoenix",
+    "type": "skyline",
+    "lat": 33.4484,
+    "lon": -112.074,
+    "note": "viewpoint: desert edge, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "san-diego",
+    "name": "San Diego",
+    "type": "skyline",
+    "lat": 32.7157,
+    "lon": -117.1611,
+    "note": "viewpoint: San Diego Bay, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "seattle",
+    "name": "Seattle",
+    "type": "skyline",
+    "lat": 47.6062,
+    "lon": -122.3421,
+    "note": "viewpoint: Elliott Bay, Mt. Rainier behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "taipei",
+    "name": "Taipei",
+    "type": "skyline",
+    "lat": 25.033,
+    "lon": 121.5654,
+    "note": "viewpoint: hills over Xinyi and Taipei 101"
+  },
+  {
+    "artVersion": 2,
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "type": "skyline",
+    "lat": 35.6812,
+    "lon": 139.7671,
+    "note": "viewpoint: central Tokyo, Tokyo Tower to Skytree"
   }
 ]
