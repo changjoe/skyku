@@ -16,5 +16,14 @@
     "lat": 37.803,
     "lon": -122.258,
     "note": "viewpoint: Lake Merritt, looking toward Kaiser Center"
+  },
+  {
+    "artVersion": 3,
+    "slug": "walnut-creek",
+    "name": "Walnut Creek",
+    "type": "skyline",
+    "lat": 37.901,
+    "lon": -122.0619,
+    "note": "viewpoint: downtown, looking east to Mt. Diablo"
   }
 ]
