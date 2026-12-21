@@ -31,7 +31,7 @@ button { font: inherit; cursor: pointer; }
 /* Panels */
 .stage { display: flex; height: 100vh; overflow-x: auto; overflow-y: hidden; }
 .panel { position: relative; flex: 1 0 150px; }
-.stage.today .panel { flex-basis: 100%; overflow: hidden; }
+.stage.single .panel { flex-basis: 100%; overflow: hidden; }
 /* Window onto the panorama; in week view JS widens it past the panel edges
    and --fade cross-fades its left edge over the previous panel. */
 .art {
@@ -71,6 +71,10 @@ button { font: inherit; cursor: pointer; }
 .card .now small { display: block; font-size: .7rem; font-weight: 600; opacity: .85; }
 .card .hilo { margin-top: 6px; font-size: 1rem; }
 .card .hilo .lo { opacity: .75; margin-left: 8px; }
+/* Today: the same glass card as the week view, just larger */
+.stage.today .card { max-width: 300px; top: 100px; padding: 18px; }
+.stage.today .card .icon { font-size: 3.4rem; }
+.stage.today .card .now { font-size: 3.6rem; }
 
 .status {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;

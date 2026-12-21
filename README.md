@@ -15,7 +15,7 @@ python3 -m http.server 8765
 There is no build step and no API key. Weather data comes from Open-Meteo, and
 hail alerts come from the US National Weather Service.
 
-URL options: `?view=today|week&units=F|C`. The page also
+URL options: `?view=haiku|today|week&units=F|C`. The page also
 remembers your choices.
 
 ## Art hand-off (for Fizz)

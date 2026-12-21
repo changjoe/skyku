@@ -48,7 +48,7 @@
   for (const k of ['view', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
   const state = {
     units: saved.units || 'F',
-    view: saved.view || 'week',
+    view: ['haiku', 'today', 'week'].includes(saved.view) ? saved.view : 'week',
     loc: saved.loc || null,
     places: FALLBACK_PLACES,
     data: null,
@@ -225,8 +225,9 @@
     $('#locBtn').textContent = `📍 ${state.loc.name}`;
 
     const isNight = current.is_day === 0;
-    const count = state.view === 'today' ? 1 : 7;
-    stage.className = 'stage ' + state.view;
+    const count = state.view === 'week' ? 7 : 1;
+    // 'haiku' is a single-day view too, so it shares the .single panel layout.
+    stage.className = `stage ${state.view}${count === 1 ? ' single' : ''}`;
 
     const panels = [];
     for (let i = 0; i < count; i++) {
@@ -261,7 +262,7 @@
         if (url) img.style.setProperty('--img', `url("${url}")`);
       });
 
-      if (count === 1) {
+      if (state.view === 'haiku') {
         const overlay = document.createElement('div');
         overlay.className = 'today-overlay';
         overlay.innerHTML = todayHtml({
