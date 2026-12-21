@@ -25,5 +25,13 @@
     "lat": 37.901,
     "lon": -122.0619,
     "note": "viewpoint: downtown, looking east to Mt. Diablo"
+  },
+  {
+    "artVersion": 2,
+    "slug": "new-york-city",
+    "name": "New York City",
+    "type": "skyline",
+    "lat": 40.7128,
+    "lon": -74.006
   }
 ]
