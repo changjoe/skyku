@@ -154,29 +154,23 @@
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
-  // Today view: an ink-and-paper weather card plus the haiku on a tanzaku
-  // (poem strip) with a red seal, in the style of a Japanese haiga print.
-  const ENSO = `<svg class="enso" viewBox="0 0 100 100" aria-hidden="true">
-    <path d="M78 22 C 64 8, 30 8, 16 30 C 4 50, 14 82, 42 90 C 68 97, 92 80, 91 54 C 90 40, 84 30, 74 24"
-      fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-    <path d="M18 34 C 10 52, 18 78, 40 86" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
-  </svg>`;
-
+  // Today view: the weather and haiku brushed straight onto the painting in
+  // calligraphy fonts, with the weather kanji and a small red seal (haiga style).
   function todayHtml({ info, night, name, dateStr, now, hi, lo, lines }) {
     const kanji = night ? info.nightKanji : info.kanji;
     const cond = night ? info.night : info.label;
     const card = `
-      <div class="card ink-card">
-        <div class="mark" title="${esc(cond)}">${ENSO}<span class="kanji" aria-hidden="true">${kanji}</span></div>
-        <div class="ink-body">
-          <div class="when"><span class="day">${name}</span><span class="date">${dateStr}</span></div>
-          <div class="cond">${esc(cond)}</div>
+      <div class="brush-weather">
+        <div class="kanji" title="${esc(cond)}" aria-hidden="true">${kanji}</div>
+        <div class="brush-body">
           <div class="now" aria-label="Now ${esc(now)}">${now}</div>
-          <div class="hilo"><span>High ${hi}</span><span class="dot" aria-hidden="true">·</span><span>Low ${lo}</span></div>
+          <div class="cond">${esc(cond)}</div>
+          <div class="hilo">High ${hi} · Low ${lo}</div>
+          <div class="when">${name}, ${dateStr}</div>
         </div>
       </div>`;
     const poem = lines ? `
-      <figure class="tanzaku">
+      <figure class="brush-haiku">
         <p class="haiku">${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
         <span class="hanko" aria-hidden="true">${kanji}</span>
       </figure>` : '';

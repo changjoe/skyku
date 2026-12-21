@@ -105,81 +105,48 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .status button { margin-left: 8px; border: 0; border-radius: 8px; padding: 4px 10px; }
 
 
-/* ---------- Today: haiga style (ink, washi paper, poem strip, red seal) ---------- */
+/* ---------- Today: calligraphy brushed onto the painting ---------- */
 .today-overlay {
-  --ink: #23211e; --paper: rgba(246, 240, 226, .9); --vermilion: #b8322a;
-  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Shippori Mincho", "Noto Serif JP", "Songti SC", Georgia, serif;
+  --brush: "Kaushan Script", "Brush Script MT", cursive;
+  --kanji: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", serif;
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  font-family: var(--mincho); color: var(--ink); text-shadow: none;
+  color: #fff; font-family: var(--brush);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35);
 }
-.today-overlay > * { pointer-events: auto; }
-.today-overlay .card, .today-overlay .tanzaku {
-  background: var(--paper);
-  background-image:
-    radial-gradient(rgba(120, 100, 70, .06) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, 0));
-  background-size: 5px 5px, 100% 100%;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .22), inset 0 0 0 1px rgba(80, 60, 30, .08);
-  backdrop-filter: blur(3px);
-}
-
-/* Weather card: ink circle (enso) with the weather kanji, then the numbers */
-.ink-card {
-  position: absolute; left: 28px; top: 96px; transform: none;
-  width: auto; max-width: none;
+.brush-weather {
+  position: absolute; left: 34px; top: 92px;
   display: flex; align-items: center; gap: 18px;
-  padding: 18px 26px 18px 18px; border-radius: 3px; text-align: left;
 }
-.ink-card .mark { position: relative; width: 96px; height: 96px; flex: none; color: var(--ink); }
-.ink-card .enso { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; transform: rotate(-12deg); }
-.ink-card .kanji {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 46px; font-weight: 600; line-height: 1;
-}
-.ink-card .when { display: flex; gap: 10px; align-items: baseline; letter-spacing: .18em; text-transform: uppercase; font-size: .7rem; opacity: .7; }
-.ink-card .day { font-weight: 700; font-size: inherit; }
-.ink-card .date { font-size: inherit; opacity: 1; }
-.ink-card .cond { font-size: 1.05rem; margin-top: 4px; letter-spacing: .04em; }
-.ink-card .now { font-size: 3.4rem; font-weight: 300; line-height: 1; margin: 6px 0 4px; letter-spacing: -.02em; }
-.ink-card .hilo { margin: 0; font-size: .85rem; letter-spacing: .06em; opacity: .75; }
-.ink-card .hilo .dot { margin: 0 .5em; }
+.brush-weather .kanji { font-family: var(--kanji); font-size: 132px; line-height: 1; }
+.brush-weather .now { font-size: 4.4rem; line-height: .95; }
+.brush-weather .cond { font-size: 1.7rem; line-height: 1.2; }
+.brush-weather .hilo { font-size: 1.15rem; opacity: .92; margin-top: 2px; }
+.brush-weather .when { font-size: 1rem; opacity: .8; }
 
-/* Haiku on a tall tanzaku strip; lines cascade like brushed calligraphy */
-.tanzaku {
-  position: absolute; right: 40px; top: 96px; margin: 0;
-  width: 380px; padding: 34px 30px 70px; border-radius: 2px;
-  border-top: 6px solid rgba(35, 33, 30, .82);
+.brush-haiku { position: absolute; right: 48px; top: 104px; margin: 0; max-width: 46vw; }
+.brush-haiku .haiku {
+  margin: 0; font-size: 2.05rem; line-height: 1.3;
+  display: flex; flex-direction: column; gap: .15em;
 }
-.tanzaku::before { /* hanging string */
-  content: ""; position: absolute; left: 50%; top: -34px; width: 1px; height: 28px;
-  background: rgba(35, 33, 30, .55);
-}
-.tanzaku .haiku {
-  margin: 0; font-style: normal; font-size: 1.15rem; line-height: 1.45; letter-spacing: .02em;
-  display: flex; flex-direction: column; gap: .55em;
-}
-.tanzaku .haiku span { padding-left: 1em; text-indent: -1em; } /* hanging indent if a line wraps */
-.tanzaku .haiku span:nth-child(2) { margin-left: 1.1em; }
-.tanzaku .haiku span:nth-child(3) { margin-left: 2.2em; }
+.brush-haiku .haiku span:nth-child(2) { margin-left: 1.2em; }
+.brush-haiku .haiku span:nth-child(3) { margin-left: 2.4em; }
 .hanko {
-  position: absolute; right: 22px; bottom: 22px;
-  width: 36px; height: 36px; display: grid; place-items: center;
-  font-size: 22px; line-height: 1; color: #fff8ef;
-  background: var(--vermilion); border-radius: 4px; transform: rotate(-4deg);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25), inset 0 0 6px rgba(80, 0, 0, .35);
-  opacity: .92;
+  position: absolute; right: -6px; bottom: -44px;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  font-family: var(--kanji); font-size: 21px; line-height: 1; color: #fff4ea; text-shadow: none;
+  background: #b8322a; border-radius: 4px; transform: rotate(-4deg); opacity: .9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
 }
 
 @media (max-width: 700px) {
-  /* Stack the card and poem under the top bar so the painting below stays clear */
-  .today-overlay { display: flex; flex-direction: column; gap: 14px; padding: 150px 14px 0; }
-  .ink-card, .tanzaku { position: relative; inset: auto; }
-  .ink-card { padding: 14px 18px 14px 14px; gap: 14px; }
-  .ink-card .mark { width: 76px; height: 76px; }
-  .ink-card .kanji { font-size: 36px; }
-  .ink-card .now { font-size: 2.6rem; }
-  .tanzaku { width: auto; padding: 20px 22px; }
-  .tanzaku::before { display: none; }
-  .tanzaku .haiku { font-size: 1.02rem; padding-right: 48px; }
-  .hanko { width: 30px; height: 30px; font-size: 18px; right: 16px; bottom: 16px; }
+  .brush-weather { left: 18px; top: 150px; gap: 12px; }
+  .brush-weather .kanji { font-size: 92px; }
+  .brush-weather .now { font-size: 3.2rem; }
+  .brush-weather .cond { font-size: 1.35rem; }
+  .brush-haiku { left: 18px; right: 18px; top: 290px; max-width: none; }
+  .brush-haiku .haiku { font-size: 1.3rem; }
+  .brush-haiku .haiku span { padding-left: 1em; text-indent: -1em; } /* hanging indent if a line wraps */
+  .brush-haiku .haiku span:nth-child(2) { margin-left: .8em; }
+  .brush-haiku .haiku span:nth-child(3) { margin-left: 1.6em; }
+  .hanko { right: 0; bottom: -40px; width: 28px; height: 28px; font-size: 17px; }
 }
