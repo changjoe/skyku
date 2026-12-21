@@ -21,6 +21,9 @@ remembers your choices.
 ## Art hand-off (for Fizz)
 
 - `art/<slug>/<scene>-<day|night>.webp`, e.g. `art/oakland/rain-night.webp`
+- Run `python3 tools/import_art.py incoming/` and commit `art/places.json`
+  with the WebPs. Each import increments `artVersion` once per updated
+  registered place. For manual replacements, increment it yourself.
 - scenes: sunny, partly-cloudy, cloudy, fog, rain, sleet, snow, storm, hail
 - 3500x1500, with the same composition for every scene of a place. The week
   view shows slice i (500px each) of the matching scene, so the skyline has to

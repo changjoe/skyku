@@ -41,6 +41,7 @@ def crop_7_3(img):
 def main(src):
     src = Path(src)
     ok = 0
+    updated = set()
     for city in sorted(p for p in src.iterdir() if p.is_dir()):
         sizes = {}
         for f in sorted(city.iterdir()):
@@ -59,17 +60,26 @@ def main(src):
             out.parent.mkdir(parents=True, exist_ok=True)
             img.save(out, "WEBP", quality=82, method=6)
             print(f"wrote {out.relative_to(ROOT)} {img.size} {out.stat().st_size // 1024} KB")
+            updated.add(city.name)
             ok += 1
         if len(set(sizes.values())) > 1:
             print(f"WARNING {city.name}: source sizes differ {sizes}; slices may not line up")
+    path = ROOT / "art" / "places.json"
+    if updated and path.exists():
+        places = json.loads(path.read_text())
+        for place in places:
+            if place["slug"] in updated:
+                place["artVersion"] = place.get("artVersion", 1) + 1
+        path.write_text(json.dumps(places, indent=2) + "\n")
     print(f"{ok} image(s) imported")
 
 
 def register(slug, name, type_, lat, lon):
     path = ROOT / "art" / "places.json"
     places = json.loads(path.read_text()) if path.exists() else []
+    existing = next((p for p in places if p["slug"] == slug), {"artVersion": 1})
     places = [p for p in places if p["slug"] != slug]
-    places.append({"slug": slug, "name": name, "type": type_, "lat": lat, "lon": lon})
+    places.append({**existing, "slug": slug, "name": name, "type": type_, "lat": lat, "lon": lon})
     path.write_text(json.dumps(places, indent=2) + "\n")
     print(f"registered {slug} at {lat},{lon} ({type_})")
 

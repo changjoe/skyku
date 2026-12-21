@@ -127,7 +127,7 @@
     const tod = night ? 'night' : 'day';
     const tries = [`${scene}-${tod}`, `${scene}-day`, `cloudy-${tod}`, 'cloudy-day', 'sunny-day'];
     for (const t of tries) {
-      const url = await loadImage(`art/${place.slug}/${t}.webp`);
+      const url = await loadImage(`art/${place.slug}/${t}.webp?v=${place.artVersion ?? 1}`);
       if (url) return url;
     }
     return null;
