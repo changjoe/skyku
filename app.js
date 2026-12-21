@@ -140,9 +140,16 @@
     } catch { /* haiku are optional */ }
   }
 
+  // Each scene/time has a list of haiku; pick one at random per page load and
+  // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
+  const haikuPicks = {};
   function haikuHtml(scene, night) {
-    const lines = state.haiku?.[scene]?.[night ? 'night' : 'day'];
-    if (!lines) return '';
+    const key = `${scene}-${night ? 'night' : 'day'}`;
+    let options = state.haiku?.[scene]?.[night ? 'night' : 'day'];
+    if (!options?.length) return '';
+    if (typeof options[0] === 'string') options = [options]; // old single-haiku format
+    if (!(key in haikuPicks)) haikuPicks[key] = Math.floor(Math.random() * options.length);
+    const lines = options[haikuPicks[key] % options.length];
     const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
     return `<p class="haiku">${lines.map(esc).join('<br>')}</p>`;
   }

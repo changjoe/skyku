@@ -1,38 +1,164 @@
 {
   "sunny": {
-    "day":   ["Morning spills gold light", "across the bay, warm and slow", "the hills hum with bees"],
-    "night": ["Clear sky, cool and still", "stars scattered over the hills", "the city exhales"]
+    "day": [
+      ["Morning spills gold light", "across the bay, warm and slow", "the hills hum with bees"],
+      ["Sun on all the roofs", "laundry dances on the line", "shadows short and sharp"],
+      ["Blue sky, not a cloud", "cats stretch out on windowsills", "lemonade bright day"],
+      ["Bright noon on the street", "sunglasses and ice cream cones", "the sidewalk shimmers"],
+      ["The sun climbs up high", "each flower turns its face up", "to drink the warm light"],
+      ["Warm stones, open doors", "a breeze carries someone's song", "down the sunny block"]
+    ],
+    "night": [
+      ["Clear sky, cool and still", "stars scattered over the hills", "the city exhales"],
+      ["The moon, round and bright", "pours silver on the rooftops", "crickets keep the beat"],
+      ["Not a cloud in sight", "the Big Dipper tips its cup", "spilling quiet stars"],
+      ["Warm day, cooling night", "windows open to the breeze", "curtains breathe softly"],
+      ["Clear and endless dark", "a satellite drifts across", "a slow, steady spark"],
+      ["Porch lights wink goodnight", "the sky clear all the way up", "tomorrow looks bright"]
+    ]
   },
   "partly-cloudy": {
-    "day":   ["Clouds drift past the sun", "shadows wander down the street", "light comes back, then goes"],
-    "night": ["A few clouds wander", "the round moon peeks out, then hides", "soft dark, gentle wind"]
+    "day": [
+      ["Clouds drift past the sun", "shadows wander down the street", "light comes back, then goes"],
+      ["Sun plays hide-and-seek", "behind cotton-ball clouds, then", "tags the park in gold"],
+      ["Blue patches of sky", "stitched between soft white pillows", "a patchwork morning"],
+      ["Cloud shadows race by", "sliding over roofs and hills", "like slow gray sailboats"],
+      ["Half sun and half shade", "jacket on, then jacket off", "the day can't decide"],
+      ["One cloud cups the sun", "light spills out around the edge", "a bright silver rim"]
+    ],
+    "night": [
+      ["A few clouds wander", "the round moon peeks out, then hides", "soft dark, gentle wind"],
+      ["Clouds slide past the moon", "like ships with silver-lined sails", "the night sea is calm"],
+      ["A few stars peek out", "between the drifting dark clouds", "then tuck back to sleep"],
+      ["Moonlight comes and goes", "the yard turns silver, then black", "an owl calls once, twice"],
+      ["Thin clouds, scattered stars", "the night sky's half-finished quilt", "sewn with threads of light"],
+      ["A cloud wears the moon", "like a lantern in a scarf", "glowing soft and warm"]
+    ]
   },
   "cloudy": {
-    "day":   ["A gray quilt of sky", "tucks the whole city in close", "no shadows today"],
-    "night": ["No stars tonight, just", "a low gray roof over town", "streetlights glow beneath"]
+    "day": [
+      ["A gray quilt of sky", "tucks the whole city in close", "no shadows today"],
+      ["Soft gray overhead", "the light comes from all sides now", "no one squints today"],
+      ["Clouds pile up like wool", "the sun is napping somewhere", "behind the gray hush"],
+      ["A calm, muted day", "colors softer, edges blurred", "perfect for long walks"],
+      ["Low clouds, heavy sky", "the birds fly a little low", "the sky holds its breath"],
+      ["Gray from edge to edge", "a blank page waiting for words", "warm mugs, quiet thoughts"]
+    ],
+    "night": [
+      ["No stars tonight, just", "a low gray roof over town", "streetlights glow beneath"],
+      ["Clouds hide all the stars", "the town makes its own starlight", "in each glowing room"],
+      ["A thick, starless sky", "glows orange from the city", "the clouds keep us warm"],
+      ["Night under a lid", "the air is soft and quiet", "a dog barks, then sleeps"],
+      ["No moon to be found", "just a gray blanket pulled tight", "over sleeping roofs"],
+      ["Dark clouds drifting slow", "the night is a velvet hush", "dreams come easy now"]
+    ]
   },
   "fog": {
-    "day":   ["Fog swallows the hills", "rooftops fade to soft white ghosts", "a foghorn somewhere"],
-    "night": ["Streetlights wear halos", "the night is wrapped in cotton", "footsteps sound far off"]
+    "day": [
+      ["Fog swallows the hills", "rooftops fade to soft white ghosts", "a foghorn somewhere"],
+      ["The bridge disappears", "swallowed by the soft white wall", "only car lights glow"],
+      ["Fog rolls through the streets", "like a slow and silent cat", "curling round lampposts"],
+      ["Damp air, muffled sounds", "the world is just one block wide", "and soft at the edge"],
+      ["Trees step out of mist", "one by one, like shy dancers", "then slip back again"],
+      ["A gray, misty hush", "dew beads on the spiderweb", "pearls strung on silk thread"]
+    ],
+    "night": [
+      ["Streetlights wear halos", "the night is wrapped in cotton", "footsteps sound far off"],
+      ["Foghorns call, reply", "two old friends across the dark", "the mist wraps them both"],
+      ["Headlights become ghosts", "floating slowly through the mist", "then fading to gray"],
+      ["The fog eats the moon", "and the stars, and the far hills", "only near things stay"],
+      ["Cool mist on my cheek", "the night smells of salt and pine", "the town hides in clouds"],
+      ["Porch light in the fog", "a small, round, glowing island", "in a sea of white"]
+    ]
   },
   "rain": {
-    "day":   ["Rain taps on the glass", "umbrellas bloom on the street", "puddles hold the sky"],
-    "night": ["Rain hums on the roof", "neon colors melt and run", "a warm lamp, a book"]
+    "day": [
+      ["Rain taps on the glass", "umbrellas bloom on the street", "puddles hold the sky"],
+      ["Gutters gurgle songs", "rain drums a beat on the roofs", "the whole street keeps time"],
+      ["Bright yellow raincoat", "jumps in the biggest puddle", "pure joy, soaking wet"],
+      ["Rain on the window", "drops race each other downward", "I cheer the small one"],
+      ["Steady, soft, and gray", "the garden drinks the long rain", "green breathes a big sigh"],
+      ["Wet streets shine like glass", "reflecting red and green lights", "a painted city"]
+    ],
+    "night": [
+      ["Rain hums on the roof", "neon colors melt and run", "a warm lamp, a book"],
+      ["Pitter-patter, dark", "rain tells a bedtime story", "I drift off to sleep"],
+      ["Night rain on the street", "headlights stretch in long gold streaks", "across the wet road"],
+      ["Cozy under quilts", "listening to the rain fall", "soft drums in the dark"],
+      ["Rain drips from the eaves", "a slow clock counting the hours", "until the dawn comes"],
+      ["Umbrellas hurry", "under the glowing streetlamps", "rushing to get home"]
+    ]
   },
   "sleet": {
-    "day":   ["Half rain and half ice", "the sidewalks glitter and crunch", "step slowly today"],
-    "night": ["Icy rain whispers", "glazing branches, cars, and wires", "stay in where it's warm"]
+    "day": [
+      ["Half rain and half ice", "the sidewalks glitter and crunch", "step slowly today"],
+      ["Not rain, not quite snow", "the sky can't make up its mind", "so it sends us both"],
+      ["Slushy sidewalk steps", "each footstep a wet, cold crunch", "mittens, hats, and scarves"],
+      ["Icy beads bounce off", "the hood of my winter coat", "tick, tick, tick, tick, tick"],
+      ["Gray and gritty sky", "throwing handfuls of cold slush", "hot cocoa weather"],
+      ["Cars creep down the road", "wipers swish the sleet aside", "slow and careful day"]
+    ],
+    "night": [
+      ["Icy rain whispers", "glazing branches, cars, and wires", "stay in where it's warm"],
+      ["Sleet ticks on the pane", "like tiny fingers tapping", "asking to come in"],
+      ["Streetlights catch the sleet", "a slanting shower of sparks", "cold and glittering"],
+      ["Wet, cold, icy dark", "the roads glaze over like glass", "stay home, light a fire"],
+      ["Freezing rain at night", "the trees wear thin crystal coats", "they'll sparkle at dawn"],
+      ["Hiss of sleet outside", "inside, soup bubbles and steams", "the kettle sings back"]
+    ]
   },
   "snow": {
-    "day":   ["Snow falls without sound", "the whole world starts over white", "small boots leave a trail"],
-    "night": ["Snow under lamplight", "each flake a slow drifting spark", "the town falls asleep"]
+    "day": [
+      ["Snow falls without sound", "the whole world starts over white", "small boots leave a trail"],
+      ["Fresh snow on the street", "no footprints yet but my own", "I'm the first one here"],
+      ["Snowflakes on my tongue", "each one melting like a wish", "I catch one more, two"],
+      ["A snowman stands guard", "with a carrot nose and grin", "watching sleds fly past"],
+      ["The world wrapped in white", "branches bow under the weight", "soft and sparkling hush"],
+      ["School's out, snow's piled high", "mittens soaked from snowball fights", "cheeks rosy and cold"]
+    ],
+    "night": [
+      ["Snow under lamplight", "each flake a slow drifting spark", "the town falls asleep"],
+      ["Moon on the fresh snow", "the whole yard glows blue and bright", "no need for a lamp"],
+      ["Snow falls through the dark", "quiet as a sleeping cat", "the night turns to lace"],
+      ["Chimney smoke rises", "into the cold, snowy night", "the hearth crackles warm"],
+      ["Snowflakes in the beam", "of the porch light, swirling slow", "a snow globe shaken"],
+      ["Deep snow, deeper hush", "even the wind holds its breath", "tomorrow: sledding"]
+    ]
   },
   "storm": {
-    "day":   ["Thunder shakes the sky", "dark clouds tumble over hills", "count the seconds, breathe"],
-    "night": ["Lightning splits the dark", "for one breath the whole town glows", "then thunder rolls on"]
+    "day": [
+      ["Thunder shakes the sky", "dark clouds tumble over hills", "count the seconds, breathe"],
+      ["Wind bends the tall trees", "the sky turns a bruised purple", "here it comes, hold on"],
+      ["Rain sweeps in sideways", "umbrellas flip inside out", "we laugh and we run"],
+      ["A crack splits the sky", "the windows rattle and hum", "the dog hides, wide-eyed"],
+      ["Black clouds roll and boil", "lightning stitches cloud to ground", "the air smells like rain"],
+      ["Storm drains overflow", "the streets turn to rushing creeks", "stay in, stay safe, wait"]
+    ],
+    "night": [
+      ["Lightning splits the dark", "for one breath the whole town glows", "then thunder rolls on"],
+      ["Thunder rolls closer", "the house creaks and holds its ground", "candles flicker on"],
+      ["Flash, then count: one, two", "thunder answers, rumbling deep", "the storm is moving"],
+      ["Wind howls at the door", "rain lashes against the glass", "inside, a warm glow"],
+      ["Lights out, storm outside", "we tell stories by flashlight", "the thunder joins in"],
+      ["The sky flickers white", "a giant snapping photos", "of the sleeping town"]
+    ]
   },
   "hail": {
-    "day":   ["Ice pebbles clatter", "bouncing white across the lawn", "the sky throws marbles"],
-    "night": ["Hail drums on the roof", "a thousand tiny drummers", "then sudden silence"]
+    "day": [
+      ["Ice pebbles clatter", "bouncing white across the lawn", "the sky throws marbles"],
+      ["Hailstones on the car", "a rattling tin-roof drumroll", "the sky's percussion"],
+      ["White pearls on green grass", "the lawn looks like winter now", "for five strange minutes"],
+      ["Summer storm turns cold", "ice bounces off the sidewalk", "like popcorn popping"],
+      ["Duck under the porch!", "hail clatters on the railing", "we watch, wide-eyed, safe"],
+      ["Tiny ice marbles", "scatter in the gutter's flow", "then melt in the sun"]
+    ],
+    "night": [
+      ["Hail drums on the roof", "a thousand tiny drummers", "then sudden silence"],
+      ["Hail in the streetlight", "a glittering silver swarm", "then gone just as fast"],
+      ["Ice taps on the roof", "a skittering, clicking dance", "of a thousand feet"],
+      ["Cold rattle at night", "the car alarm joins the song", "then all is quiet"],
+      ["Hail on the skylight", "like someone tossing pebbles", "to wake me from dreams"],
+      ["Morning will reveal", "white beads scattered on the lawn", "the night's secret gift"]
+    ]
   }
 }
