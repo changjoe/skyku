@@ -52,5 +52,41 @@
     "lat": 44.5638,
     "lon": -123.2794,
     "note": "viewpoint: OSU campus, Corvallis"
+  },
+  {
+    "artVersion": 2,
+    "slug": "hood-river",
+    "name": "Hood River",
+    "type": "landscape",
+    "lat": 45.711,
+    "lon": -121.515,
+    "note": "viewpoint: Columbia River waterfront, Mt. Hood behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "taichung",
+    "name": "Taichung",
+    "type": "skyline",
+    "lat": 24.15,
+    "lon": 120.66,
+    "note": "viewpoint: west Taichung, Opera House and Calligraphy Greenway"
+  },
+  {
+    "artVersion": 2,
+    "slug": "tulsa",
+    "name": "Tulsa",
+    "type": "skyline",
+    "lat": 36.154,
+    "lon": -95.9928,
+    "note": "viewpoint: Arkansas River, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "university-of-iowa",
+    "name": "University of Iowa",
+    "type": "landscape",
+    "lat": 41.6612,
+    "lon": -91.5363,
+    "note": "viewpoint: Iowa River through campus, Old Capitol"
   }
 ]
