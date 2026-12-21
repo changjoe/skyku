@@ -115,6 +115,46 @@
     return artCache.get(url);
   }
 
+  // Sky fill for the space above the painting on screens taller than 7:3:
+  // a left-to-right gradient of the painting's top band, so only sky colours
+  // (never stretched mountains or buildings) show above the art.
+  const skyCache = new Map();
+  function skyFill(url) {
+    if (!skyCache.has(url)) {
+      skyCache.set(url, (async () => {
+        try {
+          const im = await new Promise((resolve, reject) => {
+            const i = new Image();
+            i.onload = () => resolve(i);
+            i.onerror = reject;
+            i.src = url;
+          });
+          const W = 12, H = 14; // rows 0-1 of a 12x14 thumbnail = the top ~14% of the art
+          const c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(im, 0, 0, W, H);
+          const d = ctx.getImageData(0, 0, W, 2).data;
+          const px = (x) => [0, 1, 2].map((k) => (d[x * 4 + k] + d[(W + x) * 4 + k]) / 2);
+          const stops = [];
+          for (let x = 0; x < W; x++) {
+            // soften with the neighbours so rain streaks or a cloud don't band
+            const a = px(Math.max(0, x - 1)), b = px(x), e = px(Math.min(W - 1, x + 1));
+            const rgb = [0, 1, 2].map((k) => Math.round((a[k] + 2 * b[k] + e[k]) / 4));
+            stops.push(`rgb(${rgb.join(',')}) ${(((x + 0.5) / W) * 100).toFixed(1)}%`);
+          }
+          return `linear-gradient(to right, ${stops.join(', ')})`;
+        } catch { return null; }
+      })());
+    }
+    return skyCache.get(url);
+  }
+
+  // Phones (and portrait touch screens): show the art at full height with no
+  // sky fill, and let people swipe across the panorama instead.
+  const MOBILE = window.matchMedia('(max-width: 700px), (pointer: coarse) and (orientation: portrait)');
+  let swipe = 0.5; // single-view scroll position across the panorama, 0..1
+
   // Use the exact painting if it exists; otherwise the closest painting of the same place.
   async function artUrl(place, scene, night) {
     const tod = night ? 'night' : 'day';
@@ -294,7 +334,9 @@
       }
       art.append(img);
       artUrl(place, scene, night).then((url) => {
-        if (url) img.style.setProperty('--img', `url("${url}")`);
+        if (!url) return;
+        img.style.setProperty('--img', `url("${url}")`);
+        skyFill(url).then((sky) => { if (sky) img.style.setProperty('--sky', sky); });
       });
 
       if (state.view === 'haiku') {
@@ -326,6 +368,19 @@
       panels.push(panel);
     }
     stage.replaceChildren(...panels);
+
+    // Mobile single views open on the middle of the panorama (or wherever the
+    // user last swiped to) and remember the position across re-renders.
+    if (count === 1 && MOBILE.matches) {
+      const art = stage.querySelector('.art');
+      requestAnimationFrame(() => {
+        art.scrollLeft = swipe * (art.scrollWidth - art.clientWidth);
+        art.addEventListener('scroll', () => {
+          const max = art.scrollWidth - art.clientWidth;
+          if (max > 0) swipe = art.scrollLeft / max;
+        }, { passive: true });
+      });
+    }
   }
 
   async function refresh() {

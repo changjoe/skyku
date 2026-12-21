@@ -41,14 +41,13 @@ button { font: inherit; cursor: pointer; }
   mask-image: linear-gradient(to right, transparent 0, #000 var(--fade, 0%));
 }
 .art-img { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }
-/* Show the whole panorama width (bridges included), anchored to the bottom;
-   a blurred copy fills the sky above it on screens taller than 7:3. */
-.art-img::before, .art-img::after { content: ""; position: absolute; background-image: var(--img); }
-.art-img::before {
-  inset: 0; background-size: cover; background-position: center top;
-  filter: blur(24px) saturate(1.1); transform: scale(1.15);
-}
+/* Show the whole panorama width (bridges included), anchored to the bottom.
+   On screens taller than 7:3, ::before fills the space above it with a
+   gradient of the painting's own top-edge sky colours (set by JS as --sky). */
+.art-img::before, .art-img::after { content: ""; position: absolute; }
+.art-img::before { inset: -48px; background: var(--sky, transparent); filter: blur(24px); } /* blur hides any banding; the overhang keeps edges from darkening */
 .art-img::after {
+  background-image: var(--img);
   inset: auto 0 0 0; aspect-ratio: 7 / 3; /* art contract: 7:3 panoramas */
   background-size: 100% 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%);
@@ -96,6 +95,23 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .dialog-actions { display: flex; justify-content: space-between; gap: 8px; }
 .dialog-actions button { border: 0; border-radius: 10px; padding: 8px 14px; background: #e6eaf5; color: #1d2b44; }
 #useGps { background: #1d2b44; color: #fff; }
+
+/* Phones and portrait touch screens: the painting fills the full height with
+   no sky fill, and the panorama scrolls sideways (swipe) instead of shrinking.
+   Keep this query in sync with MOBILE in app.js. */
+@media (max-width: 700px), (pointer: coarse) and (orientation: portrait) {
+  .stage { height: 100vh; height: 100svh; scrollbar-width: none; }
+  .stage::-webkit-scrollbar, .art::-webkit-scrollbar { display: none; }
+  .art-img::before { display: none; }
+  .art-img::after { inset: 0; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+  /* Today / Haiku: one full-height painting, swiped inside its window */
+  .stage.single .art { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .stage.single .art-img { width: calc(100svh * 7 / 3); }
+  /* Week: the 7 panels together are the full-height panorama; swipe the row */
+  .stage.week .panel { flex: 0 0 calc(100svh / 3); }
+  .card { pointer-events: none; }
+  .stage.today .card { top: 150px; } /* clear the wrapped top bar */
+}
 
 @media (max-width: 700px) {
   .topbar { flex-direction: column; }
