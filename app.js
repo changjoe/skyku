@@ -15,15 +15,16 @@
   ];
 
   const SCENES = {
-    'sunny':         { label: 'Sunny',          night: 'Clear',          icon: '☀️', nightIcon: '🌙' },
-    'partly-cloudy': { label: 'Partly cloudy',  night: 'Partly cloudy',  icon: '⛅', nightIcon: '☁️' },
-    'cloudy':        { label: 'Cloudy',         night: 'Cloudy',         icon: '☁️', nightIcon: '☁️' },
-    'fog':           { label: 'Foggy',          night: 'Foggy',          icon: '🌫️', nightIcon: '🌫️' },
-    'rain':          { label: 'Rain',           night: 'Rain',          icon: '🌧️', nightIcon: '🌧️' },
-    'sleet':         { label: 'Sleet',          night: 'Sleet',    icon: '🌨️', nightIcon: '🌨️' },
-    'snow':          { label: 'Snow',           night: 'Snow',          icon: '❄️', nightIcon: '❄️' },
-    'storm':         { label: 'Thunderstorms',  night: 'Thunderstorms',  icon: '⛈️', nightIcon: '⛈️' },
-    'hail':          { label: 'Hail',           night: 'Hail',           icon: '🧊', nightIcon: '🧊' },
+    // kanji / nightKanji: the brush character shown in Today's ink circle and seal.
+    'sunny':         { label: 'Sunny',          night: 'Clear',          icon: '☀️', nightIcon: '🌙', kanji: '晴', nightKanji: '月' },
+    'partly-cloudy': { label: 'Partly cloudy',  night: 'Partly cloudy',  icon: '⛅', nightIcon: '☁️', kanji: '雲', nightKanji: '朧' },
+    'cloudy':        { label: 'Cloudy',         night: 'Cloudy',         icon: '☁️', nightIcon: '☁️', kanji: '曇', nightKanji: '曇' },
+    'fog':           { label: 'Foggy',          night: 'Foggy',          icon: '🌫️', nightIcon: '🌫️', kanji: '霧', nightKanji: '霧' },
+    'rain':          { label: 'Rain',           night: 'Rain',          icon: '🌧️', nightIcon: '🌧️', kanji: '雨', nightKanji: '雨' },
+    'sleet':         { label: 'Sleet',          night: 'Sleet',    icon: '🌨️', nightIcon: '🌨️', kanji: '霙', nightKanji: '霙' },
+    'snow':          { label: 'Snow',           night: 'Snow',          icon: '❄️', nightIcon: '❄️', kanji: '雪', nightKanji: '雪' },
+    'storm':         { label: 'Thunderstorms',  night: 'Thunderstorms',  icon: '⛈️', nightIcon: '⛈️', kanji: '雷', nightKanji: '雷' },
+    'hail':          { label: 'Hail',           night: 'Hail',           icon: '🧊', nightIcon: '🧊', kanji: '雹', nightKanji: '雹' },
   };
 
   // WMO weather code -> scene (see RESEARCH/WEATHER_API_AND_SCENE_MAPPING.md)
@@ -143,15 +144,43 @@
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
   const haikuPicks = {};
-  function haikuHtml(scene, night) {
+  function haikuLines(scene, night) {
     const key = `${scene}-${night ? 'night' : 'day'}`;
     let options = state.haiku?.[scene]?.[night ? 'night' : 'day'];
-    if (!options?.length) return '';
+    if (!options?.length) return null;
     if (typeof options[0] === 'string') options = [options]; // old single-haiku format
     if (!(key in haikuPicks)) haikuPicks[key] = Math.floor(Math.random() * options.length);
-    const lines = options[haikuPicks[key] % options.length];
-    const esc = (t) => t.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    return `<p class="haiku">${lines.map(esc).join('<br>')}</p>`;
+    return options[haikuPicks[key] % options.length];
+  }
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  // Today view: an ink-and-paper weather card plus the haiku on a tanzaku
+  // (poem strip) with a red seal, in the style of a Japanese haiga print.
+  const ENSO = `<svg class="enso" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M78 22 C 64 8, 30 8, 16 30 C 4 50, 14 82, 42 90 C 68 97, 92 80, 91 54 C 90 40, 84 30, 74 24"
+      fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M18 34 C 10 52, 18 78, 40 86" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  </svg>`;
+
+  function todayHtml({ info, night, name, dateStr, now, hi, lo, lines }) {
+    const kanji = night ? info.nightKanji : info.kanji;
+    const cond = night ? info.night : info.label;
+    const card = `
+      <div class="card ink-card">
+        <div class="mark" title="${esc(cond)}">${ENSO}<span class="kanji" aria-hidden="true">${kanji}</span></div>
+        <div class="ink-body">
+          <div class="when"><span class="day">${name}</span><span class="date">${dateStr}</span></div>
+          <div class="cond">${esc(cond)}</div>
+          <div class="now" aria-label="Now ${esc(now)}">${now}</div>
+          <div class="hilo"><span>High ${hi}</span><span class="dot" aria-hidden="true">·</span><span>Low ${lo}</span></div>
+        </div>
+      </div>`;
+    const poem = lines ? `
+      <figure class="tanzaku">
+        <p class="haiku">${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
+        <span class="hanko" aria-hidden="true">${kanji}</span>
+      </figure>` : '';
+    return card + poem;
   }
 
   async function fetchForecast() {
@@ -238,6 +267,21 @@
         if (url) img.style.setProperty('--img', `url("${url}")`);
       });
 
+      if (count === 1) {
+        const overlay = document.createElement('div');
+        overlay.className = 'today-overlay';
+        overlay.innerHTML = todayHtml({
+          info, night, name, dateStr,
+          now: temp(current.temperature_2m),
+          hi: temp(daily.temperature_2m_max[i]),
+          lo: temp(daily.temperature_2m_min[i]),
+          lines: haikuLines(scene, night),
+        });
+        panel.append(art, overlay);
+        panels.push(panel);
+        continue;
+      }
+
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
@@ -246,8 +290,7 @@
         <div class="icon" aria-hidden="true">${night ? info.nightIcon : info.icon}</div>
         <div class="cond">${night ? info.night : info.label}</div>
         ${i === 0 ? `<div class="now"><small>Now</small>${temp(current.temperature_2m)}</div>` : ''}
-        <div class="hilo"><span class="hi">H ${temp(daily.temperature_2m_max[i])}</span><span class="lo">L ${temp(daily.temperature_2m_min[i])}</span></div>
-        ${i === 0 ? haikuHtml(scene, night) : ''}`;
+        <div class="hilo"><span class="hi">H ${temp(daily.temperature_2m_max[i])}</span><span class="lo">L ${temp(daily.temperature_2m_min[i])}</span></div>`;
 
       panel.append(art, card);
       panels.push(panel);
