@@ -113,6 +113,8 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   color: #fff; font-family: var(--brush);
   text-shadow: 0 2px 4px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35);
 }
+/* 80% opacity and a little extra letter spacing soften the brush text */
+.brush-weather, .brush-haiku { opacity: .8; letter-spacing: .04em; }
 .brush-weather {
   position: absolute; left: 34px; top: 92px;
   display: flex; align-items: center; gap: 18px;
