@@ -15,7 +15,7 @@ python3 -m http.server 8765
 There is no build step and no API key. Weather data comes from Open-Meteo, and
 hail alerts come from the US National Weather Service.
 
-URL options: `?view=today|week&mode=skyline|landscape&units=F|C`. The page also
+URL options: `?view=today|week&units=F|C`. The page also
 remembers your choices.
 
 ## Art hand-off (for Fizz)
@@ -37,8 +37,7 @@ remembers your choices.
   the painting depicts (e.g. Mt. Diablo summit 37.8816, -121.9142).
   `python3 tools/import_art.py --register ...` does this for you.
 - The page only uses places listed there and picks the one nearest the user,
-  whether skyline or landscape. The Skyline/Landscape buttons limit the choice
-  to that type. If one scene is missing for a place, the page uses the closest
+  whether skyline or landscape. If one scene is missing for a place, the page uses the closest
   available painting of that place (day version, then cloudy, then sunny).
 
 Only today's panel uses `-night` art, after sunset.

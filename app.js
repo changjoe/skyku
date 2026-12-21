@@ -42,13 +42,12 @@
 
   // ---------- state ----------
   const saved = JSON.parse(localStorage.getItem('wp-prefs') || '{}');
-  // URL overrides, e.g. ?view=today&mode=landscape&units=C
+  // URL overrides, e.g. ?view=today&units=C
   const qs = new URLSearchParams(location.search);
-  for (const k of ['view', 'mode', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
+  for (const k of ['view', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
   const state = {
     units: saved.units || 'F',
     view: saved.view || 'week',
-    mode: ['auto', 'skyline', 'landscape'].includes(saved.mode) && saved.v === 2 ? saved.mode : 'auto',
     loc: saved.loc || null,
     places: FALLBACK_PLACES,
     data: null,
@@ -56,7 +55,7 @@
     haiku: null,
   };
   const savePrefs = () => localStorage.setItem('wp-prefs',
-    JSON.stringify({ v: 2, units: state.units, view: state.view, mode: state.mode, loc: state.loc }));
+    JSON.stringify({ v: 2, units: state.units, view: state.view, loc: state.loc }));
 
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage');
@@ -83,21 +82,14 @@
     return 2 * R * Math.asin(Math.sqrt(h));
   }
 
-  function nearest(type) {
+  // Nearest painted place, skyline or landscape.
+  function pickPlace() {
     let best = null, bestD = Infinity;
     for (const p of state.places) {
-      if (type && p.type !== type) continue;
       const d = miles(state.loc, p);
       if (d < bestD) { best = p; bestD = d; }
     }
     return best && { place: best, dist: bestD };
-  }
-
-  // Nearest painted place (skyline or landscape). The Skyline/Landscape buttons
-  // restrict the choice to that type when one exists.
-  function pickPlace() {
-    if (state.mode !== 'auto') return nearest(state.mode) || nearest();
-    return nearest();
   }
 
   function dayLabel(iso, i) {
@@ -190,7 +182,6 @@
   // ---------- render ----------
   async function render() {
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
-    document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.mode));
     document.querySelectorAll('[data-units]').forEach((b) => b.classList.toggle('on', b.dataset.units === state.units));
     if (!state.data || !state.loc) return;
 
@@ -337,7 +328,6 @@
 
   // ---------- toggles ----------
   document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { state.view = b.dataset.view; savePrefs(); render(); });
-  document.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => { state.mode = b.dataset.mode; savePrefs(); render(); });
   document.querySelectorAll('[data-units]').forEach((b) => b.onclick = () => { state.units = b.dataset.units; savePrefs(); render(); });
 
   // ---------- start ----------
