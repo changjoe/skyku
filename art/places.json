@@ -34,5 +34,23 @@
     "lat": 40.7033,
     "lon": -74.017,
     "note": "viewpoint: New York Harbor, looking at Lower Manhattan"
+  },
+  {
+    "artVersion": 2,
+    "slug": "portland",
+    "name": "Portland",
+    "type": "skyline",
+    "lat": 45.5152,
+    "lon": -122.6784,
+    "note": "viewpoint: west hills over downtown and the Willamette, Mt. Hood behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "oregon-state-university",
+    "name": "Oregon State University",
+    "type": "landscape",
+    "lat": 44.5638,
+    "lon": -123.2794,
+    "note": "viewpoint: OSU campus, Corvallis"
   }
 ]
