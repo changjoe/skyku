@@ -70,10 +70,9 @@ button { font: inherit; cursor: pointer; }
 .card .now small { display: block; font-size: .7rem; font-weight: 600; opacity: .85; }
 .card .hilo { margin-top: 6px; font-size: 1rem; }
 .card .hilo .lo { opacity: .75; margin-left: 8px; }
-/* Today: the same glass card as the week view, just larger */
-.stage.today .card { max-width: 300px; top: 100px; padding: 18px; }
-.stage.today .card .icon { font-size: 3.4rem; }
-.stage.today .card .now { font-size: 3.6rem; }
+/* Today: hourly panels (now, then every 2 hours) add wind and UV lines */
+.card .extra { font-size: .85rem; margin-top: 4px; opacity: .95; white-space: nowrap; }
+.stage.today .card .now { font-size: 2rem; }
 
 .status {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;
@@ -108,9 +107,8 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   .stage.single .art { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .stage.single .art-img { width: calc(100svh * 7 / 3); }
   /* Week: the 7 panels together are the full-height panorama; swipe the row */
-  .stage.week .panel { flex: 0 0 calc(100svh / 3); }
+  .stage.week .panel, .stage.today .panel { flex: 0 0 calc(100svh / 3); }
   .card { pointer-events: none; }
-  .stage.today .card { top: 150px; } /* clear the wrapped top bar */
 }
 
 @media (max-width: 700px) {

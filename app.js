@@ -75,6 +75,18 @@
 
   // ---------- helpers ----------
   const temp = (c) => Math.round(state.units === 'F' ? c * 9 / 5 + 32 : c) + '°';
+  // Open-Meteo gives km/h; show mph with °F and km/h with °C.
+  const wind = (kmh, deg) => {
+    const v = Math.round(state.units === 'F' ? kmh / 1.609 : kmh);
+    const dir = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+    return `${v} ${state.units === 'F' ? 'mph' : 'km/h'} ${dir}`;
+  };
+  const uv = (i) => {
+    const n = Math.max(0, Math.round(i ?? 0));
+    const level = n <= 2 ? 'Low' : n <= 5 ? 'Moderate' : n <= 7 ? 'High' : n <= 10 ? 'Very high' : 'Extreme';
+    return `UV ${n} ${level}`;
+  };
+  const HOUR_STEP = 2; // Today view: each panel after "Now" is 2 hours later
 
   function miles(a, b) {
     const R = 3958.8, rad = (d) => d * Math.PI / 180;
@@ -91,6 +103,15 @@
       if (d < bestD) { best = p; bestD = d; }
     }
     return best && { place: best, dist: bestD };
+  }
+
+  // "Now", then "2 PM", "4 PM"…; the date line shows the weekday once the hours roll past midnight.
+  function hourLabel(iso, i, nowIso) {
+    const d = new Date(iso + ':00Z'); // local wall-clock time from Open-Meteo, formatted as UTC
+    const name = i === 0 ? 'Now' : d.toLocaleTimeString('en-US', { hour: 'numeric', timeZone: 'UTC' });
+    const date = iso.slice(0, 10) === nowIso.slice(0, 10) ? 'Today'
+      : d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    return { name, date };
   }
 
   function dayLabel(iso, i) {
@@ -256,7 +277,8 @@
     const { lat, lon } = state.loc;
     const url = 'https://api.open-meteo.com/v1/forecast'
       + `?latitude=${lat}&longitude=${lon}`
-      + '&current=temperature_2m,weather_code,is_day'
+      + '&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,uv_index'
+      + '&hourly=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,uv_index'
       + '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset'
       + '&timezone=auto&forecast_days=7';
     const res = await fetch(url);
@@ -300,18 +322,24 @@
     $('#locBtn').textContent = `📍 ${state.loc.name}`;
 
     const isNight = current.is_day === 0;
-    const count = state.view === 'week' ? 7 : 1;
-    // 'haiku' is a single-day view too, so it shares the .single panel layout.
+    const count = state.view === 'haiku' ? 1 : 7;
+    // Today: panel 0 is now, then every HOUR_STEP hours, from the hourly forecast.
+    const { hourly } = state.data;
+    const hour0 = hourly ? hourly.time.indexOf(current.time.slice(0, 13) + ':00') : -1;
+    const hourly2 = state.view === 'today' && hour0 >= 0;
+    // 'haiku' is a single-day view, so it uses the .single panel layout.
     stage.className = `stage ${state.view}${count === 1 ? ' single' : ''}`;
 
     const panels = [];
     for (let i = 0; i < count; i++) {
-      const date = daily.time[i];
-      let scene = sceneFor(daily.weather_code[i]);
+      const h = hourly2 ? Math.min(hour0 + i * HOUR_STEP, hourly.time.length - 1) : -1;
+      const date = hourly2 ? hourly.time[h].slice(0, 10) : daily.time[i];
+      let scene = sceneFor(hourly2 && i > 0 ? hourly.weather_code[h] : daily.weather_code[i]);
+      if (hourly2 && i === 0) scene = sceneFor(current.weather_code);
       if (scene === 'storm' && state.hailDays.has(date)) scene = 'hail';
-      const night = i === 0 && isNight;
+      const night = hourly2 ? (i === 0 ? isNight : hourly.is_day[h] === 0) : i === 0 && isNight;
       const info = SCENES[scene];
-      const { name, date: dateStr } = dayLabel(date, i);
+      const { name, date: dateStr } = hourly2 ? hourLabel(hourly.time[h], i, current.time) : dayLabel(date, i);
 
       const panel = document.createElement('section');
       panel.className = 'panel';
@@ -356,6 +384,20 @@
 
       const card = document.createElement('div');
       card.className = 'card';
+      if (hourly2) {
+        const cur = i === 0;
+        card.innerHTML = `
+          <div class="day">${name}</div>
+          <div class="date">${dateStr}</div>
+          <div class="icon" aria-hidden="true">${night ? info.nightIcon : info.icon}</div>
+          <div class="cond">${night ? info.night : info.label}</div>
+          <div class="now">${temp(cur ? current.temperature_2m : hourly.temperature_2m[h])}</div>
+          <div class="extra">💨 ${wind(cur ? current.wind_speed_10m : hourly.wind_speed_10m[h], cur ? current.wind_direction_10m : hourly.wind_direction_10m[h])}</div>
+          <div class="extra">${uv(cur ? current.uv_index : hourly.uv_index[h])}</div>`;
+        panel.append(art, card);
+        panels.push(panel);
+        continue;
+      }
       card.innerHTML = `
         <div class="day">${name}</div>
         <div class="date">${dateStr}</div>

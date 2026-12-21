@@ -40,4 +40,6 @@ remembers your choices.
   whether skyline or landscape. If one scene is missing for a place, the page uses the closest
   available painting of that place (day version, then cloudy, then sunny).
 
-Only today's panel uses `-night` art, after sunset.
+In the week view, only today's panel uses `-night` art, after sunset. The Today
+view shows now and then every 2 hours (7 panels, with wind and UV), and each
+panel uses `-night` art for its own hour when it's dark.
