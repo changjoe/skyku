@@ -160,5 +160,273 @@
       ["Hail on the skylight", "like someone tossing pebbles", "to wake me from dreams"],
       ["Morning will reveal", "white beads scattered on the lawn", "the night's secret gift"]
     ]
+  },
+  "seasonal": {
+    "new-year": {
+      "sunny": [
+        ["New year, a clean slate", "the first sunrise paints it gold", "happy year ahead"],
+        ["Clear skies, fresh new page", "all our wishes within reach", "Happy New Year, friend"]
+      ],
+      "partly-cloudy": [
+        ["Clouds part for the year", "some sun and some shade to come", "cheers to all of it"],
+        ["Midnight bells still ring", "as clouds drift across the sky", "hello, fresh new year"]
+      ],
+      "cloudy": [
+        ["Gray sky, quiet start", "the new year tiptoes in soft", "resolutions bloom"],
+        ["Under a gray lid", "confetti still in my hair", "happy new year, all"]
+      ],
+      "fog": [
+        ["The new year in mist", "we can't see far down the road", "but we walk with hope"],
+        ["Foggy first morning", "the old year fades into white", "a fresh page waits clear"]
+      ],
+      "rain": [
+        ["Rain on New Year's Day", "washing last year's dust away", "clean and bright, begin"],
+        ["Fireworks in the rain", "colors bloom on wet rooftops", "cheers, umbrellas high"]
+      ],
+      "sleet": [
+        ["Icy New Year's Eve", "we toast by the window glass", "warm inside, glad hearts"],
+        ["Sleet taps out the count", "ten, nine, eight, on the cold roof", "happy new year, cheers"]
+      ],
+      "snow": [
+        ["Fresh snow, fresh new year", "no footprints on either one", "where will we walk next?"],
+        ["Snow like confetti", "drifting down on New Year's cheer", "the whole world starts fresh"]
+      ],
+      "storm": [
+        ["Thunder, then fireworks", "the sky can't wait to begin", "a bold year ahead"],
+        ["Storm on the first day", "may it blow the old year out", "and bring calmer skies"]
+      ],
+      "hail": [
+        ["Hail drums the New Year", "a noisy, rattling welcome", "cheers to what's ahead"],
+        ["Ice pearls on the porch", "the new year arrives in style", "glittering and loud"]
+      ]
+    },
+    "christmas": {
+      "sunny": [
+        ["Sun on Christmas lights", "the wreath on the door aglow", "Merry Christmas, all"],
+        ["Clear sky, carols ring", "bright as wrapping paper bows", "joy in all our hearts"]
+      ],
+      "partly-cloudy": [
+        ["Clouds like cotton snow", "drift past the twinkling rooftops", "Merry Christmas, friend"],
+        ["Peeking sun, then shade", "like a gift half unwrapped, slow", "the joy of waiting"]
+      ],
+      "cloudy": [
+        ["Gray sky, cocoa warm", "the tree lights shine all the more", "peace on earth, goodwill"],
+        ["Soft gray Christmas sky", "tucks the town in like a quilt", "stockings by the fire"]
+      ],
+      "fog": [
+        ["Christmas in the fog", "the lights glow like little ghosts", "of Christmas presents"],
+        ["Mist wraps all the homes", "like presents under the tree", "merry, soft, and still"]
+      ],
+      "rain": [
+        ["Rain on Christmas Day", "carols drift from cozy homes", "puddles catch the lights"],
+        ["Red and green reflect", "in the puddles on the street", "a merry, wet glow"]
+      ],
+      "sleet": [
+        ["Sleet on the sleigh bells", "Santa wears his warmest coat", "Merry Christmas, all"],
+        ["Icy Christmas Eve", "the windows frost, the fire glows", "love keeps the house warm"]
+      ],
+      "snow": [
+        ["A white Christmas wish", "came true overnight, soft, deep", "sleds and joyful shouts"],
+        ["Snow on all the roofs", "like frosting on gingerbread", "Merry Christmas, friend"]
+      ],
+      "storm": [
+        ["Thunder on Christmas", "maybe Santa's reindeer stomp", "landing on the roof"],
+        ["Wild storm, the hearth warm", "we gather close with cocoa", "peace inside these walls"]
+      ],
+      "hail": [
+        ["Hail on Christmas Eve", "jingle bells on the rooftop", "or tiny reindeer?"],
+        ["Ice beads like tinsel", "bounce and sparkle on the lawn", "Merry Christmas, all"]
+      ]
+    },
+    "thanksgiving": {
+      "sunny": [
+        ["Golden autumn sun", "a table full, hearts fuller", "thankful for this day"],
+        ["Bright sky, falling leaves", "the smell of pie fills the house", "Happy Thanksgiving"]
+      ],
+      "partly-cloudy": [
+        ["Clouds drift over fields", "harvest gathered, kin gathered", "grateful, side by side"],
+        ["Sun and clouds share sky", "as we share pie and stories", "Happy Thanksgiving"]
+      ],
+      "cloudy": [
+        ["Gray sky, oven warm", "the whole family squeezed in", "full plates, full hearts too"],
+        ["Soft clouds overhead", "we count blessings, not the gray", "Happy Thanksgiving"]
+      ],
+      "fog": [
+        ["Fog on the harvest", "the pumpkins glow on the porch", "grateful, warm inside"],
+        ["Misty autumn hush", "the kitchen steams with good things", "thanks for all of you"]
+      ],
+      "rain": [
+        ["Rain on Thanksgiving", "inside, laughter and warm bread", "grateful, cozy, full"],
+        ["Wet leaves on the walk", "the door opens, hugs and pie", "Happy Thanksgiving"]
+      ],
+      "sleet": [
+        ["Sleet on the windows", "the turkey roasts, the house glows", "thankful to be in"],
+        ["Icy roads, warm hearts", "we made it home for dinner", "Happy Thanksgiving"]
+      ],
+      "snow": [
+        ["Early snow falls soft", "on the last of autumn's leaves", "grateful for it all"],
+        ["Snow outside, pie in", "the whole family around", "Happy Thanksgiving"]
+      ],
+      "storm": [
+        ["Storm winds shake the trees", "inside, we pass the gravy", "thankful, safe, and warm"],
+        ["Thunder rolls outside", "but laughter rolls louder here", "Happy Thanksgiving"]
+      ],
+      "hail": [
+        ["Hail like corn kernels", "scattered on the harvest porch", "thankful we're inside"],
+        ["Ice taps, oven hums", "the pies cool on the counter", "Happy Thanksgiving"]
+      ]
+    },
+    "labor-day": {
+      "sunny": [
+        ["Late summer sunshine", "a day off, the grill is lit", "Happy Labor Day"],
+        ["Warm sun, hammock sway", "rest for all the hands that work", "summer's last sweet sigh"]
+      ],
+      "partly-cloudy": [
+        ["Clouds drift, work can wait", "picnic blankets on the grass", "Happy Labor Day"],
+        ["Sun and shade by turns", "a lazy, well-earned weekend", "summer waves goodbye"]
+      ],
+      "cloudy": [
+        ["Gray sky, no alarm", "we sleep in on Labor Day", "rest well, working hands"],
+        ["Clouds hush the city", "offices empty and still", "a calm holiday"]
+      ],
+      "fog": [
+        ["Soft fog, no meetings", "the week can wait a day more", "Happy Labor Day"],
+        ["Mist on summer's end", "we pause to thank those who build", "the world, day by day"]
+      ],
+      "rain": [
+        ["Rain on Labor Day", "the barbecue moves inside", "still the best of days"],
+        ["Rain on the day off", "a good book, a long, slow nap", "rest, you've earned it, friend"]
+      ],
+      "sleet": [
+        ["Sleet on Labor Day?", "the sky's working overtime", "let it rest, like us"],
+        ["Icy summer's end", "an odd gift for a day off", "cocoa, feet up, rest"]
+      ],
+      "snow": [
+        ["Snow on Labor Day", "summer packs its bags early", "rest, and bundle up"],
+        ["Snowflakes on the grill", "a day off we won't forget", "Happy Labor Day"]
+      ],
+      "storm": [
+        ["Thunder ends the heat", "summer's loud farewell party", "Happy Labor Day"],
+        ["Storm clouds roll on in", "the picnic dashes indoors", "laughing, soaked, at rest"]
+      ],
+      "hail": [
+        ["Hail on the day off", "ice cubes for the lemonade", "the sky lends a hand"],
+        ["Hail on summer's end", "bouncing off the picnic grill", "Happy Labor Day"]
+      ]
+    },
+    "veterans-day": {
+      "sunny": [
+        ["Flags in the bright sun", "we remember those who served", "thank you, with full hearts"],
+        ["Clear November sky", "a quiet salute at noon", "gratitude and peace"]
+      ],
+      "partly-cloudy": [
+        ["Clouds drift past the flags", "sun and shadow, joy and loss", "we honor them all"],
+        ["Light breaks through the clouds", "on the faces of the proud", "thank you, all who served"]
+      ],
+      "cloudy": [
+        ["Gray November sky", "a moment of silence held", "for all those who served"],
+        ["Soft clouds, standing still", "like the rows of quiet stones", "we remember them"]
+      ],
+      "fog": [
+        ["Fog over the field", "the bugle's notes drift softly", "we will not forget"],
+        ["Mist on the parade", "flags rise out of the white haze", "honor, gratitude"]
+      ],
+      "rain": [
+        ["Rain on the flagpole", "still the flag flies, proud and true", "thank you, veterans"],
+        ["Soft November rain", "falls on poppies and the names", "of those we honor"]
+      ],
+      "sleet": [
+        ["Sleet on the parade", "they still march, shoulders squared, proud", "thank you, all who served"],
+        ["Icy wind, warm thanks", "for those who stood in the cold", "so we could stay warm"]
+      ],
+      "snow": [
+        ["Early snow on flags", "white settles on the stone wall", "we remember them"],
+        ["Snow falls quiet, still", "a hush for all who have served", "thank you, veterans"]
+      ],
+      "storm": [
+        ["Thunder, like a drum", "a salute rolls through the sky", "for all those who served"],
+        ["Through storms they once stood", "today we stand to thank them", "brave and steadfast hearts"]
+      ],
+      "hail": [
+        ["Hail on the flagpole", "the flag still waves through it all", "like those we honor"],
+        ["Ice taps on the stones", "as we remember the names", "thank you, all who served"]
+      ]
+    },
+    "winter-solstice": {
+      "sunny": [
+        ["Shortest day of all", "the low sun is a gift now", "light returns from here"],
+        ["Winter solstice sun", "long shadows stretch on the ground", "days grow from today"]
+      ],
+      "partly-cloudy": [
+        ["Longest night is here", "clouds drift by the winter stars", "the light will come back"],
+        ["Brief sun, drifting clouds", "the year's shortest day slips by", "longer days ahead"]
+      ],
+      "cloudy": [
+        ["Gray solstice, dim light", "we light candles for the sun", "come back, come back soon"],
+        ["Clouds, the longest night", "the dark is deep, but it turns", "brighter days ahead"]
+      ],
+      "fog": [
+        ["Solstice in the mist", "the shortest day, softly wrapped", "light is on its way"],
+        ["Fog on the dark turn", "the year leans back toward the sun", "patient, slow, and sure"]
+      ],
+      "rain": [
+        ["Solstice rain falls soft", "the longest night hums with drops", "tomorrow, more light"],
+        ["Winter rain, short day", "candles glowing in each room", "the dark starts to turn"]
+      ],
+      "sleet": [
+        ["Sleet, the longest night", "the fire crackles until dawn", "light is coming back"],
+        ["Icy solstice sky", "the year's darkest turn is here", "spring is on its way"]
+      ],
+      "snow": [
+        ["Solstice snow falls deep", "the longest night glows silver", "days lengthen from here"],
+        ["Snow on the dark turn", "the sun rests, then starts its climb", "happy solstice, friend"]
+      ],
+      "storm": [
+        ["Solstice thunder rolls", "the longest night roars and shakes", "then the light returns"],
+        ["Wild wind, shortest day", "we huddle close by the fire", "waiting for the sun"]
+      ],
+      "hail": [
+        ["Hail on solstice night", "ice stars falling from the dark", "the light will return"],
+        ["Ice taps, shortest day", "winter knocks upon the door", "longer days ahead"]
+      ]
+    },
+    "summer-solstice": {
+      "sunny": [
+        ["Longest day of all", "the sun lingers, gold and slow", "happy solstice, friend"],
+        ["Midsummer sunshine", "fireflies wait for the late dusk", "the day stretches long"]
+      ],
+      "partly-cloudy": [
+        ["Clouds drift, light lingers", "the longest day takes its time", "summer has arrived"],
+        ["Sun peeks, clouds wander", "on the year's most golden day", "welcome, summertime"]
+      ],
+      "cloudy": [
+        ["Gray on the long day", "the light lingers anyway", "summer's soft hello"],
+        ["Clouds on midsummer", "the evening glows late and warm", "the year's brightest turn"]
+      ],
+      "fog": [
+        ["Midsummer fog rolls", "even the long day wears gray", "summer, in disguise"],
+        ["Mist on the long day", "the sun waits behind the veil", "patient, warm, and near"]
+      ],
+      "rain": [
+        ["Solstice rain, warm, soft", "the gardens drink the long light", "summer, green and full"],
+        ["Warm rain, longest day", "puddles shine till late at night", "welcome, summertime"]
+      ],
+      "sleet": [
+        ["Sleet in June? How strange", "the longest day plays a trick", "summer's on its way"],
+        ["Icy solstice rain", "the sky forgot it was June", "warm days will come soon"]
+      ],
+      "snow": [
+        ["Snow on the long day?", "the mountains keep their white caps", "summer, wait for us"],
+        ["Midsummer snowflakes", "a rare gift, the longest day", "happy solstice, friend"]
+      ],
+      "storm": [
+        ["Summer thunder rolls", "the longest day ends with drums", "welcome, summertime"],
+        ["Lightning, late and bright", "on the year's most golden night", "summer roars hello"]
+      ],
+      "hail": [
+        ["Hail on the long day", "ice in June, a summer joke", "then the sun returns"],
+        ["Ice beads on warm grass", "melting in the solstice light", "summer shrugs it off"]
+      ]
+    }
   }
 }

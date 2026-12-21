@@ -141,16 +141,51 @@
     } catch { /* haiku are optional */ }
   }
 
+  // ---------- holiday haiku ----------
+  // Each holiday's haiku (haiku.json "seasonal") show from `before` days ahead
+  // of it to `after` days past it. New Year's starts only the day before, and
+  // once it starts it takes over from Christmas.
+  const nthWeekday = (y, month, weekday, n) => { // e.g. 4th Thursday of November
+    const first = new Date(y, month, 1);
+    return new Date(y, month, 1 + ((weekday - first.getDay() + 7) % 7) + (n - 1) * 7);
+  };
+  const HOLIDAYS = [
+    { key: 'new-year',        on: (y) => new Date(y, 0, 1),        before: 1 },
+    { key: 'christmas',       on: (y) => new Date(y, 11, 25) },
+    { key: 'thanksgiving',    on: (y) => nthWeekday(y, 10, 4, 4) },
+    { key: 'labor-day',       on: (y) => nthWeekday(y, 8, 1, 1) },
+    { key: 'veterans-day',    on: (y) => new Date(y, 10, 11) },
+    { key: 'winter-solstice', on: (y) => new Date(y, 11, 21) },
+    { key: 'summer-solstice', on: (y) => new Date(y, 5, 21) },
+  ];
+  function activeHolidays(today) {
+    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const active = HOLIDAYS.filter(({ on, before = 7, after = 7 }) =>
+      [-1, 0, 1].some((dy) => {
+        const diff = Math.round((day - on(day.getFullYear() + dy)) / 86400000);
+        return diff >= -before && diff <= after;
+      })).map((h) => h.key);
+    return active.includes('new-year') ? active.filter((k) => k !== 'christmas') : active;
+  }
+  // ?date=YYYY-MM-DD previews the holiday haiku for another day.
+  const haikuDate = /^\d{4}-\d{2}-\d{2}$/.test(qs.get('date') || '')
+    ? new Date(qs.get('date') + 'T12:00:00') : new Date();
+  const SEASONAL_CHANCE = 0.5; // during a holiday, half of page loads show a holiday haiku
+
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
   const haikuPicks = {};
   function haikuLines(scene, night) {
     const key = `${scene}-${night ? 'night' : 'day'}`;
-    let options = state.haiku?.[scene]?.[night ? 'night' : 'day'];
-    if (!options?.length) return null;
-    if (typeof options[0] === 'string') options = [options]; // old single-haiku format
-    if (!(key in haikuPicks)) haikuPicks[key] = Math.floor(Math.random() * options.length);
-    return options[haikuPicks[key] % options.length];
+    if (!(key in haikuPicks)) {
+      let options = state.haiku?.[scene]?.[night ? 'night' : 'day'] || [];
+      if (typeof options[0] === 'string') options = [options]; // old single-haiku format
+      const seasonal = activeHolidays(haikuDate)
+        .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []);
+      if (seasonal.length && (!options.length || Math.random() < SEASONAL_CHANCE)) options = seasonal;
+      haikuPicks[key] = options.length ? options[Math.floor(Math.random() * options.length)] : null;
+    }
+    return haikuPicks[key];
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
