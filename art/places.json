@@ -7,5 +7,14 @@
     "lon": -122.4177,
     "artVersion": 1,
     "note": "viewpoint: north waterfront"
+  },
+  {
+    "artVersion": 3,
+    "slug": "oakland",
+    "name": "Oakland",
+    "type": "skyline",
+    "lat": 37.803,
+    "lon": -122.258,
+    "note": "viewpoint: Lake Merritt, looking toward Kaiser Center"
   }
 ]
