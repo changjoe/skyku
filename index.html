@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yuji+Boku&display=swap">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="topbar">
@@ -25,8 +25,20 @@
         <button data-units="F">°F</button>
         <button data-units="C">°C</button>
       </div>
-      <button id="wallBtn" class="loc-btn" title="Save this haiku as a phone wallpaper" hidden>🖼️ Wallpaper</button>
       <button id="locBtn" class="loc-btn" title="Change location">📍 Location</button>
+      <div id="wall" class="wall" hidden>
+        <button id="wallIcon" class="wall-icon" type="button" aria-label="Phone wallpaper" aria-expanded="false" aria-controls="wallPop">🖼️</button>
+        <div id="wallPop" class="wall-pop" role="dialog" aria-label="Phone wallpaper">
+          <h3>Make it your wallpaper</h3>
+          <p>Get this haiku and painting as a full-screen phone wallpaper.</p>
+          <button id="wallBtn" class="wall-dl" type="button">Download wallpaper</button>
+          <ol>
+            <li>Tap <b>Download wallpaper</b>, then <b>Save Image</b>.</li>
+            <li>Open <b>Photos</b> and pick the image.</li>
+            <li>Tap <b>Share</b> → <b>Use as Wallpaper</b>, then <b>Add</b>.</li>
+          </ol>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -47,6 +59,6 @@
 
   <footer class="credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></footer>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

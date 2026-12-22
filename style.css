@@ -184,3 +184,28 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   .brush-haiku .haiku span:nth-child(3) { margin-left: 1.6em; }
   .hanko { right: 0; bottom: -40px; width: 28px; height: 28px; font-size: 17px; }
 }
+
+/* Wallpaper: a small icon beside the location button with a pop-up panel */
+.wall { position: relative; }
+.wall-icon {
+  border: 0; border-radius: 999px; width: 34px; height: 34px; padding: 0;
+  background: rgba(255,255,255,.9); font-size: 1rem; line-height: 34px;
+}
+.wall-pop {
+  display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
+  width: 270px; padding: 14px 16px; border-radius: 14px; text-align: left;
+  background: rgba(255,255,255,.96); color: #1d2b44; box-shadow: 0 8px 28px rgba(0,0,0,.3);
+}
+.wall-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps hover alive across the gap */
+.wall.open .wall-pop { display: block; }
+@media (hover: hover) { .wall:hover .wall-pop { display: block; } }
+.wall-pop h3 { margin: 0 0 4px; font-size: 1rem; }
+.wall-pop p { margin: 0 0 10px; font-size: .85rem; }
+.wall-pop ol { margin: 10px 0 0; padding-left: 18px; font-size: .8rem; line-height: 1.45; }
+.wall-dl {
+  width: 100%; border: 0; border-radius: 10px; padding: 9px 12px;
+  background: #1d2b44; color: #fff; font-weight: 700;
+}
+.wall-dl:disabled { opacity: .6; }
+.controls { align-items: center; }
+@media (max-width: 700px) { .wall-pop { position: fixed; left: 12px; right: 12px; top: 136px; width: auto; } }

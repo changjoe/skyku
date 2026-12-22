@@ -355,6 +355,12 @@
     }
   }
   $('#wallBtn').onclick = saveWallpaper;
+  // The 🖼️ icon opens its panel on hover (desktop) or tap (phones).
+  const wall = $('#wall');
+  const setWall = (open) => { wall.classList.toggle('open', open); $('#wallIcon').setAttribute('aria-expanded', open); };
+  $('#wallIcon').onclick = (e) => { e.stopPropagation(); setWall(!wall.classList.contains('open')); };
+  document.addEventListener('click', (e) => { if (!wall.contains(e.target)) setWall(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setWall(false); });
 
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
@@ -417,7 +423,7 @@
   // ---------- render ----------
   async function render() {
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
-    $('#wallBtn').hidden = state.view !== 'haiku';
+    $('#wall').hidden = state.view !== 'haiku';
     document.querySelectorAll('[data-units]').forEach((b) => b.classList.toggle('on', b.dataset.units === state.units));
     if (!state.data || !state.loc) return;
 
