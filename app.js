@@ -1,4 +1,4 @@
-/* Weather Panorama: 7-day forecast over one continuous painted scene. */
+/* Skyku: 7-day forecast over one continuous painted scene. */
 (() => {
   'use strict';
 
@@ -338,7 +338,7 @@
     btn.disabled = true;
     try {
       const blob = await makeWallpaper();
-      const file = new File([blob], 'skysweave-haiku.png', { type: 'image/png' });
+      const file = new File([blob], 'skyku-haiku.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         // iPhone: the share sheet's "Save Image" puts it in Photos.
         await navigator.share({ files: [file] }).catch(() => {});

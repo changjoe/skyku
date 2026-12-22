@@ -1,4 +1,4 @@
-# Weather Panorama
+# Skyku
 
 A 7-day weather page. The seven day panels sit side by side, with today on the
 left, and together form one continuous painted scene. Each panel's slice shows
@@ -51,7 +51,7 @@ haiku or renderer change). It serves the site, renders the Haiku page as a
 1179x2556 wallpaper for every place in `art/places.json` with
 `tools/render_wallpapers.mjs`, and uploads them to the `wallpapers` release:
 
-    https://github.com/changjoe/skysweave/releases/download/wallpapers/<slug>.jpg
+    https://github.com/changjoe/skyku/releases/download/wallpapers/<slug>.jpg
 
 An iPhone Shortcuts automation can fetch that link and set it as the wallpaper
 (Get Contents of URL → Set Wallpaper Photo). GitHub pauses scheduled workflows
