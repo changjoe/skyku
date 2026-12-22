@@ -43,3 +43,16 @@ remembers your tab, units and location; first-time visitors start on Haiku.
 In the week view, only today's panel uses `-night` art, after sunset. The Today
 view shows now and then every 2 hours (7 panels, with wind and UV), and each
 panel uses `-night` art for its own hour when it's dark.
+
+## Hourly iPhone wallpapers
+
+`.github/workflows/wallpapers.yml` runs every hour (and whenever the art,
+haiku or renderer change). It serves the site, renders the Haiku page as a
+1179x2556 wallpaper for every place in `art/places.json` with
+`tools/render_wallpapers.mjs`, and uploads them to the `wallpapers` release:
+
+    https://github.com/changjoe/skysweave/releases/download/wallpapers/<slug>.jpg
+
+An iPhone Shortcuts automation can fetch that link and set it as the wallpaper
+(Get Contents of URL → Set Wallpaper Photo). GitHub pauses scheduled workflows
+in a repo with no commits for 60 days; re-enable it on the Actions tab.
