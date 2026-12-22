@@ -178,5 +178,50 @@
     "lat": 35.6812,
     "lon": 139.7671,
     "note": "viewpoint: central Tokyo, Tokyo Tower to Skytree"
+  },
+  {
+    "artVersion": 2,
+    "slug": "atlanta",
+    "name": "Atlanta",
+    "type": "skyline",
+    "lat": 33.759,
+    "lon": -84.388,
+    "note": "viewpoint: Centennial Olympic Park, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "concord-ca",
+    "name": "Concord, CA",
+    "type": "landscape",
+    "lat": 37.978,
+    "lon": -122.0311,
+    "note": "viewpoint: Concord neighborhoods and parks, Mt. Diablo behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "dallas",
+    "name": "Dallas",
+    "type": "skyline",
+    "lat": 32.7767,
+    "lon": -96.808,
+    "note": "viewpoint: Trinity River, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "philadelphia",
+    "name": "Philadelphia",
+    "type": "skyline",
+    "lat": 39.966,
+    "lon": -75.181,
+    "note": "viewpoint: Schuylkill River, Art Museum to Center City"
+  },
+  {
+    "artVersion": 2,
+    "slug": "washington-dc",
+    "name": "Washington, DC",
+    "type": "skyline",
+    "lat": 38.8814,
+    "lon": -77.0365,
+    "note": "viewpoint: Tidal Basin, Jefferson Memorial to the Capitol"
   }
 ]
