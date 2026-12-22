@@ -46,6 +46,10 @@
   // URL overrides, e.g. ?view=today&units=C
   const qs = new URLSearchParams(location.search);
   for (const k of ['view', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
+  // Preview any weather: ?scene=snow, ?scene=storm-night, ... (never saved)
+  const previewMatch = /^(.+?)(?:-(day|night))?$/.exec(qs.get('scene') || '');
+  const preview = previewMatch && SCENES[previewMatch[1]]
+    ? { scene: previewMatch[1], night: previewMatch[2] === 'night' } : null;
   const state = {
     units: saved.units || 'F',
     // Reopens on the last tab used; first-time visitors start on Haiku.
@@ -447,6 +451,8 @@
     // Single-painting views (Haiku, phone Today) use the .single panel layout.
     stage.className = `stage ${state.view}${count === 1 ? ' single' : ''}`;
 
+    const fx = window.SkykuFX;
+    if (fx) fx.clear();
     const panels = [];
     for (let i = 0; i < count; i++) {
       const h = hourly2 ? Math.min(hour0 + i * HOUR_STEP, hourly.time.length - 1) : -1;
@@ -454,7 +460,8 @@
       let scene = sceneFor(hourly2 && i > 0 ? hourly.weather_code[h] : daily.weather_code[i]);
       if (hourly2 && i === 0) scene = sceneFor(current.weather_code);
       if (scene === 'storm' && state.hailDays.has(date)) scene = 'hail';
-      const night = hourly2 ? (i === 0 ? isNight : hourly.is_day[h] === 0) : i === 0 && isNight;
+      let night = hourly2 ? (i === 0 ? isNight : hourly.is_day[h] === 0) : i === 0 && isNight;
+      if (preview) ({ scene, night } = preview);
       const info = SCENES[scene];
       const { name, date: dateStr } = hourly2 ? hourLabel(hourly.time[h], i, current.time) : dayLabel(date, i);
 
@@ -478,6 +485,12 @@
         img.style.left = `${(-(i - lead) / span) * 100}%`;
       }
       art.append(img);
+      // Moving weather sits above the painting and below the text. Side-by-side
+      // panels keep it inside .art so it cross-fades at the seams; single views
+      // keep it outside, because there .art is what people swipe on phones.
+      const windKmh = hourly2 && i > 0 ? hourly.wind_speed_10m[h] : i === 0 ? current.wind_speed_10m : null;
+      if (count === 1) panel.append(art);
+      if (fx) fx.attach(count === 1 ? panel : art, scene, night, windKmh);
       artUrl(place, scene, night).then((url) => {
         if (!url) return;
         img.style.setProperty('--img', `url("${url}")`);
@@ -497,7 +510,7 @@
         overlay.innerHTML = todayHtml(haikuData);
         // The wallpaper button renders exactly what this Haiku panel shows.
         wallpaperData = { ...haikuData, urlP: artUrl(place, scene, night) };
-        panel.append(art, overlay);
+        panel.append(overlay);
         panels.push(panel);
         continue;
       }
@@ -525,7 +538,7 @@
             </div>`);
         }
         card.innerHTML = rows.join('');
-        panel.append(art, card);
+        panel.append(card);
         panels.push(panel);
         continue;
       }
