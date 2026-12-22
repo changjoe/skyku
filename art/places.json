@@ -223,5 +223,14 @@
     "lat": 38.8814,
     "lon": -77.0365,
     "note": "viewpoint: Tidal Basin, Jefferson Memorial to the Capitol"
+  },
+  {
+    "artVersion": 2,
+    "slug": "northport-ny",
+    "name": "Northport, NY",
+    "type": "landscape",
+    "lat": 40.9025,
+    "lon": -73.3445,
+    "note": "viewpoint: Northport Harbor, looking up Main Street"
   }
 ]
