@@ -232,5 +232,50 @@
     "lat": 40.9025,
     "lon": -73.3445,
     "note": "viewpoint: Northport Harbor, looking up Main Street"
+  },
+  {
+    "artVersion": 2,
+    "slug": "denver",
+    "name": "Denver",
+    "type": "skyline",
+    "lat": 39.7392,
+    "lon": -104.9903,
+    "note": "viewpoint: over Civic Center and downtown, Rocky Mountains behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "detroit",
+    "name": "Detroit",
+    "type": "skyline",
+    "lat": 42.3293,
+    "lon": -83.0448,
+    "note": "viewpoint: Detroit River, looking at downtown and the Renaissance Center"
+  },
+  {
+    "artVersion": 2,
+    "slug": "houston",
+    "name": "Houston",
+    "type": "skyline",
+    "lat": 29.7604,
+    "lon": -95.3698,
+    "note": "viewpoint: Buffalo Bayou, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "las-vegas",
+    "name": "Las Vegas",
+    "type": "skyline",
+    "lat": 36.1147,
+    "lon": -115.1728,
+    "note": "viewpoint: over the Strip, mountains behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "minneapolis",
+    "name": "Minneapolis",
+    "type": "skyline",
+    "lat": 44.98,
+    "lon": -93.256,
+    "note": "viewpoint: Mississippi River at the Stone Arch Bridge and St. Anthony Falls"
   }
 ]
