@@ -288,18 +288,20 @@
     g.drawImage(img, (img.width - sw) * swipe, 0, sw, img.height, 0, 0, W, H);
 
     // A soft shade behind the text keeps the brush strokes readable over busy streets.
-    const shade = g.createLinearGradient(0, H * 0.3, 0, H * 0.78);
+    const shade = g.createLinearGradient(0, H * 0.2, 0, H * 0.56);
     shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(0.35, 'rgba(0,0,0,.28)');
     shade.addColorStop(0.75, 'rgba(0,0,0,.28)'); shade.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = shade; g.fillRect(0, 0, W, H);
 
-    const u = W / 100; // 1% of the width
+    // The whole text block fits in the second quarter of the screen (25%-50%),
+    // just under the lock-screen clock; it is about 78 units tall.
+    const m = W / 100; // 1% of the width, for margins
+    const u = m * Math.min(1, (H * 0.25) / (m * 78)); // text scale
     const brush = '"Kaushan Script", "Brush Script MT", cursive';
     g.textBaseline = 'alphabetic';
     g.fillStyle = 'rgba(255,255,255,.8)';
     g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 1.6; g.shadowOffsetY = u * .3;
-    // Weather block, just below the lock-screen clock and widgets (~36% down).
-    const top = H * 0.36, left = u * 7;
+    const top = H * 0.25, left = m * 7;
     g.font = `${u * 30}px "Yuji Boku", "Hiragino Mincho ProN", serif`;
     g.fillText(kanji, left, top + u * 27);
     const tx = left + u * 34;
@@ -315,14 +317,14 @@
       let cur = '';
       for (const wd of words) {
         const next = cur ? `${cur} ${wd}` : wd;
-        if (g.measureText(next).width > W - x - u * 7 && cur) { g.fillText(cur, x, y); y += u * 8.4; cur = wd; }
+        if (g.measureText(next).width > W - x - m * 7 && cur) { g.fillText(cur, x, y); y += u * 8.4; cur = wd; }
         else cur = next;
       }
       g.fillText(cur, x, y); y += u * 8.4;
     });
     // Red seal under the haiku.
     g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = u; g.shadowOffsetY = u * .2;
-    const s = u * 7.5, sx = W - u * 7 - s, sy = y - u * 3;
+    const s = u * 7.5, sx = W - m * 7 - s, sy = y - u * 3;
     g.save(); g.translate(sx + s / 2, sy + s / 2); g.rotate(-0.07);
     g.fillStyle = 'rgba(184,50,42,.9)'; g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, u); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = '#fff4ea'; g.textAlign = 'center'; g.textBaseline = 'middle';
