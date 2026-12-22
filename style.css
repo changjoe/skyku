@@ -186,10 +186,13 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 }
 
 /* Wallpaper: a small icon beside the location button with a pop-up panel */
-.wall { position: relative; }
+/* Phones only: the wallpaper is sized for a phone screen */
+.wall { position: relative; display: none; }
+@media (max-width: 700px), (pointer: coarse) { .wall:not([hidden]) { display: block; } }
 .wall-icon {
   border: 0; border-radius: 999px; width: 34px; height: 34px; padding: 0;
-  background: rgba(255,255,255,.9); font-size: 1rem; line-height: 34px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.9); color: #1d2b44;
 }
 .wall-pop {
   display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 20;
@@ -201,11 +204,15 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 @media (hover: hover) { .wall:hover .wall-pop { display: block; } }
 .wall-pop h3 { margin: 0 0 4px; font-size: 1rem; }
 .wall-pop p { margin: 0 0 10px; font-size: .85rem; }
-.wall-pop ol { margin: 10px 0 0; padding-left: 18px; font-size: .8rem; line-height: 1.45; }
+.wall-pop ol { margin: 8px 0 0; padding-left: 18px; font-size: .8rem; line-height: 1.45; }
+.wall-pop ol li + li { margin-top: 3px; }
+.wall-pop details { margin-top: 12px; border-top: 1px solid #e3e7f1; padding-top: 10px; }
+.wall-pop summary { font-weight: 700; font-size: .85rem; cursor: pointer; }
+.wall-pop .wall-note { margin: 6px 0 0; font-size: .8rem; opacity: .8; }
 .wall-dl {
   width: 100%; border: 0; border-radius: 10px; padding: 9px 12px;
   background: #1d2b44; color: #fff; font-weight: 700;
 }
 .wall-dl:disabled { opacity: .6; }
 .controls { align-items: center; }
-@media (max-width: 700px) { .wall-pop { position: fixed; left: 12px; right: 12px; top: 136px; width: auto; } }
+@media (max-width: 700px), (pointer: coarse) { .wall-pop { position: fixed; left: 12px; right: auto; top: 136px; width: calc(100vw - 24px); max-height: calc(100vh - 156px); overflow-y: auto; } }
