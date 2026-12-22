@@ -177,7 +177,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   .brush-weather .kanji { font-size: 92px; }
   .brush-weather .now { font-size: 3.2rem; }
   .brush-weather .cond { font-size: 1.35rem; }
-  .brush-haiku { left: 18px; right: 18px; top: 290px; max-width: none; }
+  .brush-haiku { left: 18px; right: 18px; top: 400px; max-width: none; } /* well below the weather so the top isn't crowded */
   .brush-haiku .haiku { font-size: 1.3rem; }
   .brush-haiku .haiku span { padding-left: 1em; text-indent: -1em; } /* hanging indent if a line wraps */
   .brush-haiku .haiku span:nth-child(2) { margin-left: .8em; }
