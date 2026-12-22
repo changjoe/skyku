@@ -250,6 +250,110 @@
     }
     return haikuPicks[key];
   }
+  // ---------- iPhone wallpaper ----------
+  // Draws the Haiku page as a phone-sized image: the painting fills the screen
+  // (centred where the user last swiped), the lock-screen clock area at the top
+  // is left clear, and the weather and haiku are brushed below it.
+  let wallpaperData = null;
+
+  function wallpaperSize() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.round(Math.min(screen.width, screen.height) * dpr);
+    const h = Math.round(Math.max(screen.width, screen.height) * dpr);
+    // Phones report their real screen; elsewhere use a recent iPhone (1179x2556).
+    return MOBILE.matches && w >= 640 ? { w, h } : { w: 1179, h: 2556 };
+  }
+
+  async function makeWallpaper() {
+    const d = wallpaperData;
+    if (!d) throw new Error('No haiku yet');
+    const url = await d.urlP;
+    if (!url) throw new Error('No painting');
+    const kanji = d.night ? d.info.nightKanji : d.info.kanji;
+    const cond = d.night ? d.info.night : d.info.label;
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url;
+    });
+    await Promise.all([
+      document.fonts.load('100px "Kaushan Script"', d.lines.join(' ') + cond + d.now),
+      document.fonts.load('100px "Yuji Boku"', kanji),
+    ]).catch(() => {});
+
+    const { w: W, h: H } = wallpaperSize();
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    // Painting: full height, cropped sideways at the last swipe position.
+    const sw = img.height * W / H;
+    g.drawImage(img, (img.width - sw) * swipe, 0, sw, img.height, 0, 0, W, H);
+
+    // A soft shade behind the text keeps the brush strokes readable over busy streets.
+    const shade = g.createLinearGradient(0, H * 0.3, 0, H * 0.78);
+    shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(0.35, 'rgba(0,0,0,.28)');
+    shade.addColorStop(0.75, 'rgba(0,0,0,.28)'); shade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = shade; g.fillRect(0, 0, W, H);
+
+    const u = W / 100; // 1% of the width
+    const brush = '"Kaushan Script", "Brush Script MT", cursive';
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = 'rgba(255,255,255,.8)';
+    g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 1.6; g.shadowOffsetY = u * .3;
+    // Weather block, just below the lock-screen clock and widgets (~36% down).
+    const top = H * 0.36, left = u * 7;
+    g.font = `${u * 30}px "Yuji Boku", "Hiragino Mincho ProN", serif`;
+    g.fillText(kanji, left, top + u * 27);
+    const tx = left + u * 34;
+    g.font = `${u * 15}px ${brush}`; g.fillText(d.now, tx, top + u * 12);
+    g.font = `${u * 7}px ${brush}`; g.fillText(cond, tx, top + u * 20);
+    g.font = `${u * 4.6}px ${brush}`; g.fillText(`High ${d.hi} · Low ${d.lo}`, tx, top + u * 26.5);
+    // Haiku, stepped like the page, wrapped to the width.
+    let y = top + u * 46;
+    g.font = `${u * 6.4}px ${brush}`;
+    d.lines.forEach((line, k) => {
+      const x = left + k * u * 5;
+      const words = line.split(' ');
+      let cur = '';
+      for (const wd of words) {
+        const next = cur ? `${cur} ${wd}` : wd;
+        if (g.measureText(next).width > W - x - u * 7 && cur) { g.fillText(cur, x, y); y += u * 8.4; cur = wd; }
+        else cur = next;
+      }
+      g.fillText(cur, x, y); y += u * 8.4;
+    });
+    // Red seal under the haiku.
+    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = u; g.shadowOffsetY = u * .2;
+    const s = u * 7.5, sx = W - u * 7 - s, sy = y - u * 3;
+    g.save(); g.translate(sx + s / 2, sy + s / 2); g.rotate(-0.07);
+    g.fillStyle = 'rgba(184,50,42,.9)'; g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, u); g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = '#fff4ea'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${s * .62}px "Yuji Boku", serif`; g.fillText(kanji, 0, u * .2);
+    g.restore();
+    return new Promise((resolve) => c.toBlob(resolve, 'image/png'));
+  }
+
+  async function saveWallpaper() {
+    const btn = $('#wallBtn');
+    btn.disabled = true;
+    try {
+      const blob = await makeWallpaper();
+      const file = new File([blob], 'skysweave-haiku.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        // iPhone: the share sheet's "Save Image" puts it in Photos.
+        await navigator.share({ files: [file] }).catch(() => {});
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+    } catch {
+      setStatus('Could not make the wallpaper. Try again in a moment.');
+      setTimeout(() => setStatus(''), 4000);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  $('#wallBtn').onclick = saveWallpaper;
+
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
   // Today view: the weather and haiku brushed straight onto the painting in
@@ -311,6 +415,7 @@
   // ---------- render ----------
   async function render() {
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
+    $('#wallBtn').hidden = state.view !== 'haiku';
     document.querySelectorAll('[data-units]').forEach((b) => b.classList.toggle('on', b.dataset.units === state.units));
     if (!state.data || !state.loc) return;
 
@@ -374,13 +479,16 @@
       if (state.view === 'haiku') {
         const overlay = document.createElement('div');
         overlay.className = 'today-overlay';
-        overlay.innerHTML = todayHtml({
+        const haikuData = {
           info, night, name, dateStr,
           now: temp(current.temperature_2m),
           hi: temp(daily.temperature_2m_max[i]),
           lo: temp(daily.temperature_2m_min[i]),
           lines: haikuLines(scene, night),
-        });
+        };
+        overlay.innerHTML = todayHtml(haikuData);
+        // The wallpaper button renders exactly what this Haiku panel shows.
+        wallpaperData = { ...haikuData, urlP: artUrl(place, scene, night) };
         panel.append(art, overlay);
         panels.push(panel);
         continue;
@@ -557,5 +665,5 @@
   })();
 
   // exposed for tests
-  window.__wp = { sceneFor, miles, ART_W, ART_H };
+  window.__wp = { sceneFor, miles, ART_W, ART_H, makeWallpaper };
 })();
