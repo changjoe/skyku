@@ -45,12 +45,11 @@
   const saved = JSON.parse(localStorage.getItem('wp-prefs') || '{}');
   // URL overrides, e.g. ?view=today&units=C
   const qs = new URLSearchParams(location.search);
-  for (const k of ['units']) if (qs.get(k)) saved[k] = qs.get(k);
-  // The page always opens on Haiku; ?view= still picks another tab.
-  const startView = qs.get('view');
+  for (const k of ['view', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
   const state = {
     units: saved.units || 'F',
-    view: ['haiku', 'today', 'week'].includes(startView) ? startView : 'haiku',
+    // Reopens on the last tab used; first-time visitors start on Haiku.
+    view: ['haiku', 'today', 'week'].includes(saved.view) ? saved.view : 'haiku',
     loc: saved.loc || null,
     places: FALLBACK_PLACES,
     data: null,
