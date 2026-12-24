@@ -29,6 +29,7 @@
     [0.62, 'rgba(150,175,215,.35)'], [1, 'rgba(150,175,215,0)']]);
   const PUFF = {
     day: sprite(256, [[0, 'rgba(255,255,255,.5)'], [0.5, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]),
+    shade: sprite(256, [[0, 'rgba(70,88,120,.4)'], [0.5, 'rgba(70,88,120,.16)'], [1, 'rgba(70,88,120,0)']]),
     night: sprite(256, [[0, 'rgba(165,180,215,.4)'], [0.5, 'rgba(165,180,215,.15)'], [1, 'rgba(165,180,215,0)']]),
   };
 
@@ -112,27 +113,51 @@
     },
   });
 
-  // Slow banks of mist or cloud between two heights (fractions of the screen).
-  function drift(f, { n, top, bottom, size, speed, alpha }) {
-    const img = f.night ? PUFF.night : PUFF.day;
-    const puffs = Array.from({ length: n }, (_, i) => {
-      const w = Math.max(f.w, 420) * rand(size[0], size[1]);
-      return {
-        w, h: w * rand(0.22, 0.34), y: f.h * rand(top, bottom), phase: rand(0, TAU),
-        v: rand(speed[0], speed[1]), x: ((i + Math.random()) / n) * (f.w + w) - w / 2,
-      };
-    });
+  // A strip of mist that repeats sideways: billows with bright tops and shaded
+  // undersides, so the motion shows even over pale, already foggy paintings.
+  const mistCache = {};
+  function mist(night) {
+    const key = night ? 'night' : 'day';
+    if (mistCache[key]) return mistCache[key];
+    const W = 1400, H = 420;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const puff = (img, x, y, w, h, a) => {
+      g.globalAlpha = a;
+      for (const dx of [-W, 0, W]) g.drawImage(img, x + dx - w / 2, y - h / 2, w, h); // wraps
+    };
+    for (let bank = 0; bank < 9; bank++) {
+      const bx = ((bank + rand(0.1, 0.9)) / 9) * W, by = H * rand(0.3, 0.7), size = rand(0.7, 1.2);
+      for (let k = 0; k < 9; k++) {
+        const x = bx + rand(-130, 130) * size, y = by + rand(-32, 32) * size;
+        const w = rand(120, 250) * size, h = w * rand(0.32, 0.5);
+        puff(PUFF.shade, x + 10, y + h * 0.35, w, h, night ? 0.5 : 0.42);
+        puff(PUFF[key], x, y, w, h, 0.9);
+      }
+    }
+    return (mistCache[key] = c);
+  }
+
+  // Layers of mist rolling past at different speeds. y and h are fractions of
+  // the screen height; speed is px per second.
+  function rolling(f, layers) {
+    const img = mist(f.night);
+    const rows = layers.map((l) => ({ ...l, x: rand(0, 1), phase: rand(0, TAU) }));
+    const width = (l) => l.h * f.h * (img.width / img.height) * 1.25; // a little stretched
     return {
       step(dt) {
-        for (const p of puffs) {
-          p.x -= p.v * f.gust * dt;
-          if (p.x < -p.w / 2) p.x = f.w + p.w / 2;
-        }
+        for (const l of rows) l.x = (l.x + (l.speed * f.gust * dt) / width(l)) % 1;
       },
       draw(g, t) {
-        for (const p of puffs) {
-          g.globalAlpha = alpha * (0.75 + 0.25 * Math.sin(t * 0.25 + p.phase));
-          g.drawImage(img, p.x - p.w / 2, p.y - p.h / 2, p.w, p.h);
+        for (const l of rows) {
+          const w = width(l), y = l.y * f.h + Math.sin(t * 0.35 + l.phase) * f.h * 0.012;
+          // a repeating pattern, because tiles drawn side by side show a seam
+          l.pattern = l.pattern || g.createPattern(img, 'repeat-x');
+          l.pattern.setTransform(new DOMMatrix([w / img.width, 0, 0, (l.h * f.h) / img.height, -l.x * w, y]));
+          g.globalAlpha = l.alpha;
+          g.fillStyle = l.pattern;
+          g.fillRect(0, y, f.w, l.h * f.h);
         }
         g.globalAlpha = 1;
       },
@@ -295,13 +320,20 @@
       streaks(f, { per: 14000, max: 90, slope: -0.42, speed: [720, 1000], len: 20, rgb: '225,235,250', alpha: 0.35 }),
     ],
     fog: (f) => [
-      drift(f, { n: few(f, 180, 3, 8), top: 0.35, bottom: 0.95, size: [0.7, 1.2], speed: [10, 26], alpha: f.night ? 0.7 : 0.85 }),
+      rolling(f, [
+        { y: 0.2, h: 0.4, speed: 34, alpha: 0.6 },
+        { y: 0.42, h: 0.38, speed: 58, alpha: 0.7 },
+        { y: 0.64, h: 0.42, speed: 92, alpha: 0.75 },
+      ]),
     ],
     cloudy: (f) => [
-      drift(f, { n: few(f, 260, 2, 6), top: 0.08, bottom: 0.5, size: [0.5, 0.9], speed: [9, 20], alpha: 0.5 }),
+      rolling(f, [
+        { y: 0.04, h: 0.34, speed: 26, alpha: 0.5 },
+        { y: 0.2, h: 0.3, speed: 44, alpha: 0.5 },
+      ]),
     ],
     'partly-cloudy': (f) => [
-      drift(f, { n: few(f, 420, 1, 4), top: 0.08, bottom: 0.45, size: [0.4, 0.7], speed: [10, 22], alpha: 0.45 }),
+      rolling(f, [{ y: 0.1, h: 0.3, speed: 34, alpha: 0.45 }]),
       gusts(f, { n: few(f, 700, 1, 2), every: [2, 6], speed: [150, 230], alpha: 0.65, top: 0.3, bottom: 0.75 }),
     ],
     sunny: (f) => (f.night ? [
