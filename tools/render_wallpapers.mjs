@@ -15,7 +15,11 @@ const executablePath = process.env.CHROME_PATH
   || execSync('command -v google-chrome || command -v chromium || command -v chromium-browser').toString().trim();
 
 await mkdir(outDir, { recursive: true });
-const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox'] });
+const browser = await puppeteer.launch({
+  executablePath,
+  // The second flag blocks the visitor counter, so rendering never counts as visits.
+  args: ['--no-sandbox', '--host-resolver-rules=MAP static.cloudflareinsights.com ~NOTFOUND'],
+});
 const done = [];
 for (const p of places) {
   const page = await browser.newPage();

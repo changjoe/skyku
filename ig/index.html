@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyku</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://skyku.today/">
+  <noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+  <style>body { margin: 0; background: #1d3a5f; }</style>
+</head>
+<body>
+  <!-- skyku.today/ig: the Instagram link. Lets the visit be counted under /ig/, then opens Skyku. -->
+  <script>
+    const open = () => location.replace('/' + location.search);
+    const counted = () => performance.getEntriesByType('resource').some((r) => r.name.includes('/cdn-cgi/rum'));
+    const start = Date.now();
+    const timer = setInterval(() => {
+      if (!counted() && Date.now() - start < 1500) return; // never wait long, e.g. if the counter is blocked
+      clearInterval(timer);
+      open();
+    }, 50);
+  </script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "16145eb8c31445a9accbc9dd59a6da83"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
