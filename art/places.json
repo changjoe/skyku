@@ -277,5 +277,78 @@
     "lat": 44.98,
     "lon": -93.256,
     "note": "viewpoint: Mississippi River at the Stone Arch Bridge and St. Anthony Falls"
+  },
+  {
+    "artVersion": 2,
+    "slug": "berlin",
+    "name": "Berlin",
+    "type": "skyline",
+    "lat": 52.5186,
+    "lon": 13.399,
+    "note": "viewpoint: over the Spree, Reichstag to the TV Tower"
+  },
+  {
+    "artVersion": 2,
+    "slug": "kitchener-canada",
+    "name": "Kitchener",
+    "type": "skyline",
+    "lat": 43.4516,
+    "lon": -80.4925,
+    "note": "viewpoint: Victoria Park lake and clock tower, looking at downtown"
+  },
+  {
+    "artVersion": 2,
+    "slug": "kyiv",
+    "name": "Kyiv",
+    "type": "skyline",
+    "lat": 50.4501,
+    "lon": 30.5234,
+    "note": "viewpoint: Dnipro River, looking at the Pechersk hills"
+  },
+  {
+    "artVersion": 2,
+    "slug": "london",
+    "name": "London",
+    "type": "skyline",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "note": "viewpoint: River Thames, Westminster to Tower Bridge"
+  },
+  {
+    "artVersion": 2,
+    "slug": "nagoya-japan",
+    "name": "Nagoya",
+    "type": "skyline",
+    "lat": 35.1815,
+    "lon": 136.9066,
+    "note": "viewpoint: over the city, Nagoya Castle in the middle"
+  },
+  {
+    "artVersion": 2,
+    "slug": "oaxaca",
+    "name": "Oaxaca",
+    "type": "skyline",
+    "lat": 17.0606,
+    "lon": -96.7253,
+    "note": "viewpoint: over the Zocalo and historic center, hills behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "paris",
+    "name": "Paris",
+    "type": "skyline",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "note": "viewpoint: over the Seine, Eiffel Tower to Notre-Dame"
+  },
+  {
+    "artVersion": 2,
+    "slug": "toronto",
+    "name": "Toronto",
+    "type": "skyline",
+    "lat": 43.6426,
+    "lon": -79.3871,
+    "note": "viewpoint: Toronto Islands, looking at downtown",
+    "skyFrom": 0.25
   }
 ]
