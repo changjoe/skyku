@@ -244,7 +244,8 @@
 
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
-  const PLACE_CHANCE = { 'nagoya-japan': 0.5 }; // half of page loads show a Japanese haiku
+  // Half of page loads in these places show a haiku in the local language.
+  const PLACE_CHANCE = { 'nagoya-japan': 0.5, tokyo: 0.5, taipei: 0.5, taichung: 0.5 };
   const haikuPicks = {};
   function haikuLines(scene, night, slug) {
     const time = night ? 'night' : 'day';
@@ -291,6 +292,7 @@
     await Promise.all([
       document.fonts.load('100px "Kaushan Script"', d.lines.join(' ') + cond + d.now),
       document.fonts.load('100px "Yuji Boku"', kanji + d.lines.join('')),
+      document.fonts.load('100px "LXGW WenKai TC"', d.lines.join('')),
     ]).catch(() => {});
 
     const { w: W, h: H } = wallpaperSize();
@@ -311,7 +313,7 @@
     // just under the lock-screen clock; it is about 78 units tall.
     const m = W / 100; // 1% of the width, for margins
     const u = m * Math.min(1, (H * 0.25) / (m * 78)); // text scale
-    const brush = '"Kaushan Script", "Yuji Boku", "Brush Script MT", cursive';
+    const brush = '"Kaushan Script", "Yuji Boku", "LXGW WenKai TC", "Brush Script MT", cursive';
     g.textBaseline = 'alphabetic';
     g.fillStyle = 'rgba(255,255,255,.8)';
     g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 1.6; g.shadowOffsetY = u * .3;
@@ -376,6 +378,8 @@
   document.addEventListener('click', (e) => { if (!wall.contains(e.target)) setWall(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setWall(false); });
 
+  // Kana means Japanese; Chinese characters alone mean Traditional Chinese.
+  const langAttr = (t) => (/[\u3040-\u30ff]/.test(t) ? ' lang="ja"' : /[\u4e00-\u9fff]/.test(t) ? ' lang="zh-Hant"' : '');
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
   // Today view: the weather and haiku brushed straight onto the painting in
@@ -395,7 +399,7 @@
       </div>`;
     const poem = lines ? `
       <figure class="brush-haiku">
-        <p class="haiku"${/[\u3040-\u30ff]/.test(lines.join('')) ? ' lang="ja"' : ''}>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
+        <p class="haiku"${langAttr(lines.join(''))}>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
         <span class="hanko" aria-hidden="true">${kanji}</span>
       </figure>` : '';
     return card + poem;

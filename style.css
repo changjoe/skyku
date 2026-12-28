@@ -141,7 +141,8 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 
 /* ---------- Today: calligraphy brushed onto the painting ---------- */
 .today-overlay {
-  --brush: "Kaushan Script", "Yuji Boku", "Brush Script MT", cursive;
+  /* LXGW WenKai TC fills in Chinese characters that Yuji Boku lacks */
+  --brush: "Kaushan Script", "Yuji Boku", "LXGW WenKai TC", "Brush Script MT", cursive;
   --kanji: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", serif;
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   color: #fff; font-family: var(--brush);
