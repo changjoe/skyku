@@ -242,12 +242,15 @@
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
   const haikuPicks = {};
-  function haikuLines(scene, night) {
-    const key = `${scene}-${night ? 'night' : 'day'}`;
+  function haikuLines(scene, night, slug) {
+    const time = night ? 'night' : 'day';
+    const key = `${slug}-${scene}-${time}`;
     if (!(key in haikuPicks)) {
-      let options = state.haiku?.[scene]?.[night ? 'night' : 'day'] || [];
+      // A place with its own haiku (haiku.json "places") shows only those.
+      const own = state.haiku?.places?.[slug]?.[scene]?.[time];
+      let options = own || state.haiku?.[scene]?.[time] || [];
       if (typeof options[0] === 'string') options = [options]; // old single-haiku format
-      const seasonal = activeHolidays(haikuDate)
+      const seasonal = own ? [] : activeHolidays(haikuDate)
         .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []);
       if (seasonal.length && (!options.length || Math.random() < SEASONAL_CHANCE)) options = seasonal;
       haikuPicks[key] = options.length ? options[Math.floor(Math.random() * options.length)] : null;
@@ -505,7 +508,7 @@
           now: temp(current.temperature_2m),
           hi: temp(daily.temperature_2m_max[i]),
           lo: temp(daily.temperature_2m_min[i]),
-          lines: haikuLines(scene, night),
+          lines: haikuLines(scene, night, place.slug),
         };
         overlay.innerHTML = todayHtml(haikuData);
         // The wallpaper button renders exactly what this Haiku panel shows.

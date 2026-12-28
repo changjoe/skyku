@@ -482,5 +482,100 @@
         ["Ice beads on warm grass", "melting in the solstice light", "summer shrugs it off"]
       ]
     }
+  },
+  "places": {
+    "kyiv": {
+      "sunny": {
+        "day": [
+          ["Sun on golden domes", "the city lifts up its face", "still here, still shining"],
+          ["Sunflowers stand tall", "roots deep in the dark, rich earth", "they know how to rise"],
+          ["Clear sky, wide and blue", "above fields of golden wheat", "a flag made of light"]
+        ],
+        "night": [
+          ["Stars over the domes", "each one a small, steady lamp", "no night lasts for good"],
+          ["Clear night, quiet hills", "the river carries the moon", "and you carry hope"]
+        ]
+      },
+      "partly-cloudy": {
+        "day": [
+          ["Clouds pass, the sun stays", "brave hearts know this already", "light keeps its promise"],
+          ["Shadow, then the sun", "the chestnut trees hold their ground", "and so, friend, do you"]
+        ],
+        "night": [
+          ["Clouds may hide the moon", "but it has not gone away", "and neither has hope"],
+          ["Moon between the clouds", "a candle in the window", "someone thinks of you"]
+        ]
+      },
+      "cloudy": {
+        "day": [
+          ["Gray sky, steady hearts", "behind every cloud, the sun", "waits to come back home"],
+          ["Low clouds, heads held high", "the old streets have seen much gray", "and bloomed every spring"]
+        ],
+        "night": [
+          ["No stars out tonight", "the courage in every heart", "is light enough now"],
+          ["Dark clouds, gentle night", "rest now, the morning will come", "it always has come"]
+        ]
+      },
+      "fog": {
+        "day": [
+          ["Fog on the river", "the far bank is still out there", "one step, then one more"],
+          ["Mist hides the gold domes", "it cannot make them smaller", "they stand, as you stand"]
+        ],
+        "night": [
+          ["Fog wraps the hillside", "we find our way by voices", "no one walks alone"],
+          ["White mist, quiet streets", "hold the hand that is nearest", "dawn will clear the way"]
+        ]
+      },
+      "rain": {
+        "day": [
+          ["Rain feeds the black soil", "what is planted here will grow", "patient, green, and free"],
+          ["Rain on chestnut leaves", "they bend, and they do not break", "they drink and grow strong"]
+        ],
+        "night": [
+          ["Rain falls through the night", "a soft song for weary hearts", "rest, brave ones, and dream"],
+          ["Night rain on the roofs", "every drop finds the river", "together, they move"]
+        ]
+      },
+      "sleet": {
+        "day": [
+          ["Sleet and bitter wind", "a hot cup passed hand to hand", "this, too, is courage"],
+          ["Ice on every branch", "underneath, the buds are set", "spring has not forgot"]
+        ],
+        "night": [
+          ["Cold sleet, long dark hours", "neighbors share their bread and warmth", "that is strength enough"],
+          ["Sleet taps at the glass", "the small flame inside stays lit", "steady, warm, and sure"]
+        ]
+      },
+      "snow": {
+        "day": [
+          ["Snow on the gold domes", "winter is long, you are strong", "spring knows the way home"],
+          ["Deep snow on the fields", "the wheat sleeps safe underneath", "dreaming of summer"]
+        ],
+        "night": [
+          ["Snow hushes the night", "may it be a peaceful one", "the world holds you close"],
+          ["Long, cold winter night", "still the embers keep their glow", "so do the brave hearts"]
+        ]
+      },
+      "storm": {
+        "day": [
+          ["Wind leans on the trees", "old roots hold fast to the hill", "storms pass, roots remain"],
+          ["Dark sky, driving rain", "the storm will tire before you", "blue waits behind it"]
+        ],
+        "night": [
+          ["Wild wind in the dark", "hold on, the longest nights end", "morning knows your name"],
+          ["Storm over the hills", "and the river keeps its course", "strong, and never still"]
+        ]
+      },
+      "hail": {
+        "day": [
+          ["Hail falls, and then melts", "the sunflower lifts its head", "turns back to the sun"],
+          ["Hard ice, harder days", "the garden will mend itself", "tender hands will help"]
+        ],
+        "night": [
+          ["Hail, and then a hush", "listen, the city still breathes", "calm, and brave, and whole"],
+          ["Ice melts by morning", "what is hard will not stay hard", "love will outlast it"]
+        ]
+      }
+    }
   }
 }
