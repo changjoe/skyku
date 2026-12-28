@@ -244,13 +244,17 @@
 
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
+  const PLACE_CHANCE = { 'nagoya-japan': 0.5 }; // half of page loads show a Japanese haiku
   const haikuPicks = {};
   function haikuLines(scene, night, slug) {
     const time = night ? 'night' : 'day';
     const key = `${slug}-${scene}-${time}`;
     if (!(key in haikuPicks)) {
-      // A place with its own haiku (haiku.json "places") shows only those.
-      const own = state.haiku?.places?.[slug]?.[scene]?.[time];
+      // A place with its own haiku (haiku.json "places") shows only those, unless
+      // PLACE_CHANCE mixes them with the rest. A plain list covers day and night.
+      const forScene = state.haiku?.places?.[slug]?.[scene];
+      const own = Math.random() < (PLACE_CHANCE[slug] ?? 1)
+        && (Array.isArray(forScene) ? forScene : forScene?.[time]);
       let options = own || state.haiku?.[scene]?.[time] || [];
       if (typeof options[0] === 'string') options = [options]; // old single-haiku format
       const seasonal = own ? [] : activeHolidays(haikuDate)
@@ -286,7 +290,7 @@
     });
     await Promise.all([
       document.fonts.load('100px "Kaushan Script"', d.lines.join(' ') + cond + d.now),
-      document.fonts.load('100px "Yuji Boku"', kanji),
+      document.fonts.load('100px "Yuji Boku"', kanji + d.lines.join('')),
     ]).catch(() => {});
 
     const { w: W, h: H } = wallpaperSize();
@@ -307,7 +311,7 @@
     // just under the lock-screen clock; it is about 78 units tall.
     const m = W / 100; // 1% of the width, for margins
     const u = m * Math.min(1, (H * 0.25) / (m * 78)); // text scale
-    const brush = '"Kaushan Script", "Brush Script MT", cursive';
+    const brush = '"Kaushan Script", "Yuji Boku", "Brush Script MT", cursive';
     g.textBaseline = 'alphabetic';
     g.fillStyle = 'rgba(255,255,255,.8)';
     g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = u * 1.6; g.shadowOffsetY = u * .3;
@@ -391,7 +395,7 @@
       </div>`;
     const poem = lines ? `
       <figure class="brush-haiku">
-        <p class="haiku">${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
+        <p class="haiku"${/[\u3040-\u30ff]/.test(lines.join('')) ? ' lang="ja"' : ''}>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}</p>
         <span class="hanko" aria-hidden="true">${kanji}</span>
       </figure>` : '';
     return card + poem;

@@ -141,7 +141,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 
 /* ---------- Today: calligraphy brushed onto the painting ---------- */
 .today-overlay {
-  --brush: "Kaushan Script", "Brush Script MT", cursive;
+  --brush: "Kaushan Script", "Yuji Boku", "Brush Script MT", cursive;
   --kanji: "Yuji Boku", "Hiragino Mincho ProN", "Yu Mincho", serif;
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   color: #fff; font-family: var(--brush);
