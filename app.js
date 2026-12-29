@@ -11,7 +11,7 @@
   // Fallback if art/places.json can't be fetched (e.g. opened via file://).
   // Only places with real paintings belong in places.json.
   const FALLBACK_PLACES = [
-    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.8080, lon: -122.4177 },
+    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.8080, lon: -122.4177, country: 'US', water: 'sea' },
   ];
 
   const SCENES = {
@@ -222,15 +222,15 @@
   const HOLIDAYS = [
     { key: 'new-year',        on: (y) => new Date(y, 0, 1),        before: 1 },
     { key: 'christmas',       on: (y) => new Date(y, 11, 25) },
-    { key: 'thanksgiving',    on: (y) => nthWeekday(y, 10, 4, 4) },
-    { key: 'labor-day',       on: (y) => nthWeekday(y, 8, 1, 1) },
-    { key: 'veterans-day',    on: (y) => new Date(y, 10, 11) },
+    { key: 'thanksgiving',    on: (y) => nthWeekday(y, 10, 4, 4), country: 'US' },
+    { key: 'labor-day',       on: (y) => nthWeekday(y, 8, 1, 1), country: 'US' },
+    { key: 'veterans-day',    on: (y) => new Date(y, 10, 11), country: 'US' },
     { key: 'winter-solstice', on: (y) => new Date(y, 11, 21) },
     { key: 'summer-solstice', on: (y) => new Date(y, 5, 21) },
   ];
-  function activeHolidays(today) {
+  function activeHolidays(today, country) {
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const active = HOLIDAYS.filter(({ on, before = 7, after = 7 }) =>
+    const active = HOLIDAYS.filter(({ on, before = 7, after = 7, country: only }) => (!only || only === country) &&
       [-1, 0, 1].some((dy) => {
         const diff = Math.round((day - on(day.getFullYear() + dy)) / 86400000);
         return diff >= -before && diff <= after;
@@ -246,11 +246,14 @@
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
   // Half of page loads in these places show one of the place's own haiku.
   const PLACE_CHANCE = { 'nagoya-japan': 0.5, tokyo: 0.5, taipei: 0.5, taichung: 0.5, oaxaca: 0.5 };
-  // Places with no sea, bay or river: haiku that mention one are never shown there.
-  const NO_WATER = new Set(['oaxaca']);
-  const WATER = /\b(bays?|harbou?rs?|ferry|ferries|foghorns?|ships?|\w*boats?|seas?|oceans?|rivers?|creeks?|gulls?|ponds?|lakes?|lighthouses?|bridges?|shores?|beach|islands?|salt)\b/i;
+  // Each place's `water` in places.json limits the shared haiku it can show:
+  // 'sea' shows them all, 'river' (rivers and lakes) skips the sea ones, and
+  // 'none', or no value, skips every haiku that mentions water.
+  const SEA = /\b(bays?|harbou?rs?|ferry|ferries|foghorns?|ships?|\w*boats?|seas?|oceans?|gulls?|lighthouses?|shores?|beach|islands?|salt)\b/i;
+  const INLAND = /\b(rivers?|creeks?|ponds?|lakes?|bridges?)\b/i;
+  const fitsWater = (text, water) => water === 'sea' || (!SEA.test(text) && (water === 'river' || !INLAND.test(text)));
   const haikuPicks = {};
-  function haikuLines(scene, night, slug) {
+  function haikuLines(scene, night, { slug, country, water }) {
     const time = night ? 'night' : 'day';
     const key = `${slug}-${scene}-${time}`;
     if (!(key in haikuPicks)) {
@@ -259,11 +262,11 @@
       const forScene = state.haiku?.places?.[slug]?.[scene];
       const own = Math.random() < (PLACE_CHANCE[slug] ?? 1)
         && (Array.isArray(forScene) ? forScene : forScene?.[time]);
-      const fits = (h) => !NO_WATER.has(slug) || !WATER.test(h.join(' '));
+      const fits = (h) => fitsWater(h.join(' '), water);
       let options = own || state.haiku?.[scene]?.[time] || [];
       if (typeof options[0] === 'string') options = [options]; // old single-haiku format
-      options = options.filter(fits);
-      const seasonal = own ? [] : activeHolidays(haikuDate)
+      if (!own) options = options.filter(fits);
+      const seasonal = own ? [] : activeHolidays(haikuDate, country)
         .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []).filter(fits);
       if (seasonal.length && (!options.length || Math.random() < SEASONAL_CHANCE)) options = seasonal;
       haikuPicks[key] = options.length ? options[Math.floor(Math.random() * options.length)] : null;
@@ -524,7 +527,7 @@
           now: temp(current.temperature_2m),
           hi: temp(daily.temperature_2m_max[i]),
           lo: temp(daily.temperature_2m_min[i]),
-          lines: haikuLines(scene, night, place.slug),
+          lines: haikuLines(scene, night, place),
         };
         overlay.innerHTML = todayHtml(haikuData);
         // The wallpaper button renders exactly what this Haiku panel shows.

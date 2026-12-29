@@ -6,7 +6,9 @@
     "lat": 37.808,
     "lon": -122.4177,
     "artVersion": 3,
-    "note": "viewpoint: north waterfront"
+    "note": "viewpoint: north waterfront",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 3,
@@ -15,7 +17,9 @@
     "type": "skyline",
     "lat": 37.803,
     "lon": -122.258,
-    "note": "viewpoint: Lake Merritt, looking toward Kaiser Center"
+    "note": "viewpoint: Lake Merritt, looking toward Kaiser Center",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 3,
@@ -24,7 +28,9 @@
     "type": "skyline",
     "lat": 37.901,
     "lon": -122.0619,
-    "note": "viewpoint: downtown, looking east to Mt. Diablo"
+    "note": "viewpoint: downtown, looking east to Mt. Diablo",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 3,
@@ -33,7 +39,9 @@
     "type": "skyline",
     "lat": 40.7033,
     "lon": -74.017,
-    "note": "viewpoint: New York Harbor, looking at Lower Manhattan"
+    "note": "viewpoint: New York Harbor, looking at Lower Manhattan",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -42,7 +50,9 @@
     "type": "skyline",
     "lat": 45.5152,
     "lon": -122.6784,
-    "note": "viewpoint: west hills over downtown and the Willamette, Mt. Hood behind"
+    "note": "viewpoint: west hills over downtown and the Willamette, Mt. Hood behind",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -51,7 +61,9 @@
     "type": "landscape",
     "lat": 44.5638,
     "lon": -123.2794,
-    "note": "viewpoint: OSU campus, Corvallis"
+    "note": "viewpoint: OSU campus, Corvallis",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -60,7 +72,9 @@
     "type": "landscape",
     "lat": 45.711,
     "lon": -121.515,
-    "note": "viewpoint: Columbia River waterfront, Mt. Hood behind"
+    "note": "viewpoint: Columbia River waterfront, Mt. Hood behind",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -69,7 +83,9 @@
     "type": "skyline",
     "lat": 24.15,
     "lon": 120.66,
-    "note": "viewpoint: west Taichung, Opera House and Calligraphy Greenway"
+    "note": "viewpoint: west Taichung, Opera House and Calligraphy Greenway",
+    "country": "TW",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -78,7 +94,9 @@
     "type": "skyline",
     "lat": 36.154,
     "lon": -95.9928,
-    "note": "viewpoint: Arkansas River, looking at downtown"
+    "note": "viewpoint: Arkansas River, looking at downtown",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -87,7 +105,9 @@
     "type": "landscape",
     "lat": 41.6612,
     "lon": -91.5363,
-    "note": "viewpoint: Iowa River through campus, Old Capitol"
+    "note": "viewpoint: Iowa River through campus, Old Capitol",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -96,7 +116,9 @@
     "type": "skyline",
     "lat": 42.3601,
     "lon": -71.051,
-    "note": "viewpoint: Boston Harbor, looking at downtown"
+    "note": "viewpoint: Boston Harbor, looking at downtown",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -105,7 +127,9 @@
     "type": "landscape",
     "lat": 35.305,
     "lon": -120.6625,
-    "note": "viewpoint: Cal Poly campus, San Luis Obispo"
+    "note": "viewpoint: Cal Poly campus, San Luis Obispo",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -114,7 +138,9 @@
     "type": "skyline",
     "lat": 41.88,
     "lon": -87.62,
-    "note": "viewpoint: Lake Michigan, looking at the Loop"
+    "note": "viewpoint: Lake Michigan, looking at the Loop",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -123,7 +149,9 @@
     "type": "skyline",
     "lat": 21.2793,
     "lon": -157.8292,
-    "note": "viewpoint: offshore of Waikiki, Diamond Head on the right"
+    "note": "viewpoint: offshore of Waikiki, Diamond Head on the right",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -132,7 +160,9 @@
     "type": "skyline",
     "lat": 34.0522,
     "lon": -118.2437,
-    "note": "viewpoint: hills over downtown, Hollywood sign on the left"
+    "note": "viewpoint: hills over downtown, Hollywood sign on the left",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -141,7 +171,9 @@
     "type": "skyline",
     "lat": 33.4484,
     "lon": -112.074,
-    "note": "viewpoint: desert edge, looking at downtown"
+    "note": "viewpoint: desert edge, looking at downtown",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -150,7 +182,9 @@
     "type": "skyline",
     "lat": 32.7157,
     "lon": -117.1611,
-    "note": "viewpoint: San Diego Bay, looking at downtown"
+    "note": "viewpoint: San Diego Bay, looking at downtown",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -159,7 +193,9 @@
     "type": "skyline",
     "lat": 47.6062,
     "lon": -122.3421,
-    "note": "viewpoint: Elliott Bay, Mt. Rainier behind"
+    "note": "viewpoint: Elliott Bay, Mt. Rainier behind",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -168,7 +204,9 @@
     "type": "skyline",
     "lat": 25.033,
     "lon": 121.5654,
-    "note": "viewpoint: hills over Xinyi and Taipei 101"
+    "note": "viewpoint: hills over Xinyi and Taipei 101",
+    "country": "TW",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -177,7 +215,9 @@
     "type": "skyline",
     "lat": 35.6812,
     "lon": 139.7671,
-    "note": "viewpoint: central Tokyo, Tokyo Tower to Skytree"
+    "note": "viewpoint: central Tokyo, Tokyo Tower to Skytree",
+    "country": "JP",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -186,7 +226,9 @@
     "type": "skyline",
     "lat": 33.759,
     "lon": -84.388,
-    "note": "viewpoint: Centennial Olympic Park, looking at downtown"
+    "note": "viewpoint: Centennial Olympic Park, looking at downtown",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -195,7 +237,9 @@
     "type": "landscape",
     "lat": 37.978,
     "lon": -122.0311,
-    "note": "viewpoint: Concord neighborhoods and parks, Mt. Diablo behind"
+    "note": "viewpoint: Concord neighborhoods and parks, Mt. Diablo behind",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -204,7 +248,9 @@
     "type": "skyline",
     "lat": 32.7767,
     "lon": -96.808,
-    "note": "viewpoint: Trinity River, looking at downtown"
+    "note": "viewpoint: Trinity River, looking at downtown",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -213,7 +259,9 @@
     "type": "skyline",
     "lat": 39.966,
     "lon": -75.181,
-    "note": "viewpoint: Schuylkill River, Art Museum to Center City"
+    "note": "viewpoint: Schuylkill River, Art Museum to Center City",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -222,7 +270,9 @@
     "type": "skyline",
     "lat": 38.8814,
     "lon": -77.0365,
-    "note": "viewpoint: Tidal Basin, Jefferson Memorial to the Capitol"
+    "note": "viewpoint: Tidal Basin, Jefferson Memorial to the Capitol",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -231,7 +281,9 @@
     "type": "landscape",
     "lat": 40.9025,
     "lon": -73.3445,
-    "note": "viewpoint: Northport Harbor, looking up Main Street"
+    "note": "viewpoint: Northport Harbor, looking up Main Street",
+    "country": "US",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -240,7 +292,9 @@
     "type": "skyline",
     "lat": 39.7392,
     "lon": -104.9903,
-    "note": "viewpoint: over Civic Center and downtown, Rocky Mountains behind"
+    "note": "viewpoint: over Civic Center and downtown, Rocky Mountains behind",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -249,7 +303,9 @@
     "type": "skyline",
     "lat": 42.3293,
     "lon": -83.0448,
-    "note": "viewpoint: Detroit River, looking at downtown and the Renaissance Center"
+    "note": "viewpoint: Detroit River, looking at downtown and the Renaissance Center",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -258,7 +314,9 @@
     "type": "skyline",
     "lat": 29.7604,
     "lon": -95.3698,
-    "note": "viewpoint: Buffalo Bayou, looking at downtown"
+    "note": "viewpoint: Buffalo Bayou, looking at downtown",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -267,7 +325,9 @@
     "type": "skyline",
     "lat": 36.1147,
     "lon": -115.1728,
-    "note": "viewpoint: over the Strip, mountains behind"
+    "note": "viewpoint: over the Strip, mountains behind",
+    "country": "US",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -276,7 +336,9 @@
     "type": "skyline",
     "lat": 44.98,
     "lon": -93.256,
-    "note": "viewpoint: Mississippi River at the Stone Arch Bridge and St. Anthony Falls"
+    "note": "viewpoint: Mississippi River at the Stone Arch Bridge and St. Anthony Falls",
+    "country": "US",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -285,7 +347,9 @@
     "type": "skyline",
     "lat": 52.5186,
     "lon": 13.399,
-    "note": "viewpoint: over the Spree, Reichstag to the TV Tower"
+    "note": "viewpoint: over the Spree, Reichstag to the TV Tower",
+    "country": "DE",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -294,7 +358,9 @@
     "type": "skyline",
     "lat": 43.4516,
     "lon": -80.4925,
-    "note": "viewpoint: Victoria Park lake and clock tower, looking at downtown"
+    "note": "viewpoint: Victoria Park lake and clock tower, looking at downtown",
+    "country": "CA",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -303,7 +369,9 @@
     "type": "skyline",
     "lat": 50.4501,
     "lon": 30.5234,
-    "note": "viewpoint: Dnipro River, looking at the Pechersk hills"
+    "note": "viewpoint: Dnipro River, looking at the Pechersk hills",
+    "country": "UA",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -312,7 +380,9 @@
     "type": "skyline",
     "lat": 51.5074,
     "lon": -0.1278,
-    "note": "viewpoint: River Thames, Westminster to Tower Bridge"
+    "note": "viewpoint: River Thames, Westminster to Tower Bridge",
+    "country": "GB",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -321,7 +391,9 @@
     "type": "skyline",
     "lat": 35.1815,
     "lon": 136.9066,
-    "note": "viewpoint: over the city, Nagoya Castle in the middle"
+    "note": "viewpoint: over the city, Nagoya Castle in the middle",
+    "country": "JP",
+    "water": "sea"
   },
   {
     "artVersion": 2,
@@ -330,7 +402,9 @@
     "type": "skyline",
     "lat": 17.0606,
     "lon": -96.7253,
-    "note": "viewpoint: over the Zocalo and historic center, hills behind"
+    "note": "viewpoint: over the Zocalo and historic center, hills behind",
+    "country": "MX",
+    "water": "none"
   },
   {
     "artVersion": 2,
@@ -339,7 +413,9 @@
     "type": "skyline",
     "lat": 48.8566,
     "lon": 2.3522,
-    "note": "viewpoint: over the Seine, Eiffel Tower to Notre-Dame"
+    "note": "viewpoint: over the Seine, Eiffel Tower to Notre-Dame",
+    "country": "FR",
+    "water": "river"
   },
   {
     "artVersion": 2,
@@ -349,6 +425,8 @@
     "lat": 43.6426,
     "lon": -79.3871,
     "note": "viewpoint: Toronto Islands, looking at downtown",
-    "skyFrom": 0.25
+    "skyFrom": 0.25,
+    "country": "CA",
+    "water": "river"
   }
 ]

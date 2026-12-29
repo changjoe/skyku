@@ -37,6 +37,9 @@ remembers your tab, units and location; first-time visitors start on Haiku.
   `{slug, name, type: skyline|landscape, lat, lon}`, where lat/lon is the spot
   the painting depicts (e.g. Mt. Diablo summit 37.8816, -121.9142).
   `python3 tools/import_art.py --register ...` does this for you.
+- Give each place a `country` (two-letter code) and `water` (`sea`, `river` for
+  rivers and lakes, or `none`). They keep sea haiku away from inland places and
+  US holiday haiku in the US. Without them a place gets neither.
 - The page only uses places listed there and picks the one nearest the user,
   whether skyline or landscape. If one scene is missing for a place, the page uses the closest
   available painting of that place (day version, then cloudy, then sunny).
