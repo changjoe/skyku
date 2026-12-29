@@ -62,8 +62,14 @@
     hailDays: new Set(),
     haiku: null,
   };
+  // Around the world: visits the painted places in random order. Only the visitor's
+  // own location is saved, and they return to it when the trip stops.
+  const tour = {
+    on: false, home: null, queue: [], timer: 0, trip: 0, cache: new Map(),
+    every: saved.every >= 30 && saved.every <= 300 ? Math.round(saved.every / 30) * 30 : 60, // seconds
+  };
   const savePrefs = () => localStorage.setItem('wp-prefs',
-    JSON.stringify({ v: 3, units: state.units, view: state.view, loc: state.loc }));
+    JSON.stringify({ v: 3, units: state.units, view: state.view, loc: tour.on ? tour.home.loc : state.loc, every: tour.every }));
 
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage');
@@ -430,8 +436,7 @@
     return card + poem;
   }
 
-  async function fetchForecast() {
-    const { lat, lon } = state.loc;
+  async function fetchForecast({ lat, lon } = state.loc) {
     const url = 'https://api.open-meteo.com/v1/forecast'
       + `?latitude=${lat}&longitude=${lon}`
       + '&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,uv_index'
@@ -444,10 +449,9 @@
   }
 
   // US models rarely emit hail codes; upgrade storm days to hail when an NWS alert mentions hail.
-  async function fetchHailDays(days) {
+  async function fetchHailDays(days, { lat, lon } = state.loc) {
     const out = new Set();
     try {
-      const { lat, lon } = state.loc;
       const res = await fetch(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`,
         { headers: { Accept: 'application/geo+json' } });
       if (!res.ok) return out;
@@ -623,20 +627,25 @@
   }
 
   async function refresh() {
-    if (!state.loc) return;
+    if (!state.loc || tour.on) return; // on a trip, every stop fetches its own
+    const { loc } = state;
     try {
       setStatus(state.data ? '' : 'Fetching the forecast…');
-      state.data = await fetchForecast();
-      state.hailDays = await fetchHailDays(state.data.daily.time);
+      const data = await fetchForecast(loc);
+      const hailDays = await fetchHailDays(data.daily.time, loc);
+      if (state.loc !== loc) return; // moved on while this was loading
+      Object.assign(state, { data, hailDays });
       setStatus('');
       render();
     } catch (e) {
+      if (state.loc !== loc) return;
       setStatus("Couldn't load the forecast. Check your connection and try again.", true);
       console.error(e);
     }
   }
 
   function setLocation(loc) {
+    if (tour.on) endTour();
     state.loc = loc;
     savePrefs();
     $('#locBtn').textContent = `📍 ${loc.name}`;
@@ -701,6 +710,131 @@
     if (loc) { dialog.close(); setLocation(loc); }
     else results.innerHTML = '<li class="muted">Location access was blocked or unavailable</li>';
   };
+
+  // ---------- around the world ----------
+  const world = $('#world');
+  const FORECAST_TTL = 30 * 60 * 1000; // a fast trip loops in about 20 minutes, so reuse forecasts for a while
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const country = (code) => {
+    try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code); } catch { return ''; }
+  };
+
+  const setWorld = (open) => {
+    // On phones the panel is fixed to the screen, so keep it below the button even if the title wraps.
+    world.style.setProperty('--pop-top', `${$('#worldIcon').getBoundingClientRect().bottom + 8}px`);
+    world.classList.toggle('open', open);
+    $('#worldIcon').setAttribute('aria-expanded', open);
+  };
+  function paintTour() {
+    const m = Math.floor(tour.every / 60), sec = tour.every % 60;
+    const text = [m && `${m} minute${m > 1 ? 's' : ''}`, sec && `${sec} seconds`].filter(Boolean).join(' ');
+    $('#worldEvery').textContent = text;
+    $('#worldRange').value = tour.every;
+    $('#worldRange').setAttribute('aria-valuetext', text);
+    $('#worldGo').textContent = tour.on ? 'Stop and go home' : 'Start the trip';
+    world.classList.toggle('on', tour.on);
+  }
+
+  function nextStop() {
+    if (!tour.queue.length) {
+      const here = pickPlace()?.place.slug;
+      tour.queue = state.places.filter((p) => p.slug !== here);
+      for (let i = tour.queue.length - 1; i > 0; i--) { // shuffle
+        const j = Math.floor(Math.random() * (i + 1));
+        [tour.queue[i], tour.queue[j]] = [tour.queue[j], tour.queue[i]];
+      }
+    }
+    return tour.queue.pop();
+  }
+
+  async function stopWeather(place) {
+    const hit = tour.cache.get(place.slug);
+    if (hit && Date.now() - hit.at < FORECAST_TTL) return hit;
+    const data = await fetchForecast(place);
+    const hailDays = place.country === 'US' ? await fetchHailDays(data.daily.time, place) : new Set();
+    const fresh = { data, hailDays, at: Date.now() };
+    tour.cache.set(place.slug, fresh);
+    return fresh;
+  }
+
+  const schedule = (ms) => { clearTimeout(tour.timer); tour.timer = setTimeout(travel, ms); };
+
+  async function travel() {
+    // Hold still while the page is hidden or someone is using a panel.
+    if (document.hidden || dialog.open || document.querySelector('.wall.open, .world.open')) { schedule(3000); return; }
+    const trip = ++tour.trip;
+    const place = nextStop();
+    if (!place) return;
+    try {
+      const { data, hailDays } = await stopWeather(place);
+      // Load the painting first, so the city appears complete. Don't wait long on a slow connection.
+      const code = state.view === 'today' ? data.current.weather_code : data.daily.weather_code[0];
+      await Promise.race([artUrl(place, sceneFor(code), data.current.is_day === 0), wait(8000)]);
+      if (trip !== tour.trip) return;
+      stage.classList.add('leaving');
+      await wait(600);
+      if (trip !== tour.trip) return;
+      const name = [place.name, country(place.country)].filter(Boolean).join(', ');
+      Object.assign(state, { data, hailDays, loc: { name, lat: place.lat, lon: place.lon } });
+      for (const k of Object.keys(haikuPicks)) delete haikuPicks[k]; // a new haiku on every visit
+      swipe = 0.5;
+      setStatus('');
+      render();
+    } catch (e) {
+      console.error(e); // stay here and try another city next time
+      if (trip !== tour.trip) return;
+    }
+    tour.arrived = Date.now();
+    schedule(tour.every * 1000);
+  }
+
+  // Keeps the screen on during a trip, where the browser allows it.
+  let wakeLock = null;
+  async function keepAwake() {
+    if (!tour.on || document.hidden || !navigator.wakeLock) return;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (tour.on) { wakeLock?.release(); wakeLock = lock; } else lock.release();
+    } catch { /* e.g. low battery */ }
+  }
+  document.addEventListener('visibilitychange', keepAwake); // the browser drops it when the page is hidden
+
+  function startTour() {
+    tour.home = { loc: state.loc, data: state.data, hailDays: state.hailDays };
+    tour.on = true;
+    tour.queue = [];
+    tour.arrived = Date.now();
+    paintTour();
+    keepAwake();
+    travel();
+  }
+  function endTour() {
+    tour.on = false;
+    tour.trip++; // cancels a stop that is still loading
+    clearTimeout(tour.timer);
+    stage.classList.remove('leaving');
+    wakeLock?.release();
+    wakeLock = null;
+    paintTour();
+  }
+  function goHome() {
+    endTour();
+    Object.assign(state, tour.home);
+    render();
+    refresh();
+  }
+
+  $('#worldIcon').onclick = () => setWorld(!world.classList.contains('open'));
+  document.addEventListener('click', (e) => { if (!world.contains(e.target)) setWorld(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setWorld(false); });
+  $('#worldGo').onclick = () => { setWorld(false); if (tour.on) goHome(); else if (state.loc) startTour(); };
+  $('#worldRange').oninput = (e) => {
+    tour.every = Number(e.target.value);
+    paintTour();
+    savePrefs();
+    if (tour.on) schedule(Math.max(0, tour.arrived + tour.every * 1000 - Date.now()));
+  };
+  paintTour();
 
   // ---------- toggles ----------
   document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { state.view = b.dataset.view; savePrefs(); render(); });

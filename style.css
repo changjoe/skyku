@@ -219,3 +219,16 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .wall-dl:disabled { opacity: .6; }
 .controls { align-items: center; }
 @media (max-width: 700px), (pointer: coarse) { .wall-pop { position: fixed; left: 12px; right: auto; top: 136px; width: calc(100vw - 24px); max-height: calc(100vh - 156px); overflow-y: auto; } }
+
+/* Around the world: a globe button with a pop-up panel (shares the wallpaper panel's look) */
+.world { position: relative; }
+.world.open .wall-pop { display: block; }
+@media (max-width: 700px), (pointer: coarse) { .world .wall-pop { top: var(--pop-top, 136px); } }
+.world.on .wall-icon { background: #1d2b44; color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+.world-every { display: block; font-size: .9rem; }
+#worldRange { width: 100%; margin: 8px 0 0; accent-color: #1d2b44; }
+.world-ends { display: flex; justify-content: space-between; font-size: .75rem; opacity: .7; margin-bottom: 12px; }
+/* Fade out, change city, fade back in */
+.stage { transition: opacity .6s ease; }
+.stage.leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .stage { transition: none; } }

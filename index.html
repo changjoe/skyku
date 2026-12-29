@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yuji+Boku&family=LXGW+WenKai+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <header class="topbar">
@@ -52,6 +52,17 @@
           </details>
         </div>
       </div>
+      <div id="world" class="world">
+        <button id="worldIcon" class="wall-icon" type="button" title="Around the world" aria-label="Around the world" aria-expanded="false" aria-controls="worldPop"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg></button>
+        <div id="worldPop" class="wall-pop" role="dialog" aria-label="Around the world">
+          <h3>Around the world</h3>
+          <p>Drift from city to city, with the weather there right now.</p>
+          <label class="world-every" for="worldRange">New city every <b id="worldEvery"></b></label>
+          <input id="worldRange" type="range" min="30" max="300" step="30">
+          <div class="world-ends" aria-hidden="true"><span>30 sec</span><span>5 min</span></div>
+          <button id="worldGo" class="wall-dl" type="button">Start the trip</button>
+        </div>
+      </div>
       <button id="locBtn" class="loc-btn" title="Change location">📍 Location</button>
     </div>
   </header>
@@ -74,7 +85,7 @@
   <footer class="credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></footer>
 
   <script src="fx.js?v=2"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "16145eb8c31445a9accbc9dd59a6da83"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
