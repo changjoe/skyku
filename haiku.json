@@ -776,6 +776,56 @@
         ["冰雹跳呀跳", "像誰打翻一盒糖", "灑滿了街道"],
         ["叮叮敲車頂", "小冰球滾到腳邊", "轉眼就融化"]
       ]
+    },
+    "oaxaca": {
+      "sunny": {
+        "day": [
+          ["Church bells, open sky", "sun on Santo Domingo", "the green stone glows gold"],
+          ["Alebrijes gleam", "painted foxes, jaguars, birds", "the sun knows each stripe"]
+        ],
+        "night": [
+          ["Warm night, marimba", "dancers circle the plaza", "stars keep time above"],
+          ["Stars, a warm clay cup", "cinnamon and fresh cacao", "sweet as the night air"]
+        ]
+      },
+      "partly-cloudy": {
+        "day": [
+          ["Clouds cross the market", "chilies, squash blooms, blue corn stacked", "the sun picks out red"],
+          ["Shade, then sun, then shade", "a loom clacks in the courtyard", "red thread, then blue thread"]
+        ],
+        "night": [
+          ["Moon slips through the clouds", "papel picado flutters", "the street hums a waltz"],
+          ["Clouds brush past the moon", "a tlayuda on the coals", "crisp edge, melting cheese"]
+        ]
+      },
+      "cloudy": [
+        ["Gray sky, black mole", "a hundred things in one pot", "stirred by patient hands"],
+        ["Clouds rest on the hills", "old stones of Monte Albán", "keep their quiet watch"]
+      ],
+      "fog": [
+        ["Mist on the mountains", "the comal smokes its reply", "fresh tortillas rise"],
+        ["Fog fills the plaza", "follow the smell of warm bread", "it knows the way home"]
+      ],
+      "rain": [
+        ["Rain drums on the tarps", "the market keeps on laughing", "have one more tamal"],
+        ["Rain, and marigolds", "orange petals on wet stone", "a path for loved ones"]
+      ],
+      "sleet": [
+        ["Ice taps on clay tiles", "hands wrap around a warm bowl", "broth, lime, and some heat"],
+        ["Cold rain, bits of ice", "Abuela adds more chili", "now we are all warm"]
+      ],
+      "snow": [
+        ["Snow on agave", "each spine wears a small white hat", "what a rare, sweet sight"],
+        ["Snow in Oaxaca?", "even the painted creatures", "stick out their bright tongues"]
+      ],
+      "storm": [
+        ["Thunder, then a drum", "the brass band will not be stopped", "skirts whirl, the street roars"],
+        ["Storm over the hills", "inside, the kitchen sings loud", "garlic, smoke, and corn"]
+      ],
+      "hail": [
+        ["Hail hops on the stones", "like toasted chapulines", "jumping from the bowl"],
+        ["Ice on the dance floor", "ribbons shake dry, skirts swing wide", "the music goes on"]
+      ]
     }
   }
 }

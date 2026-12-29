@@ -244,8 +244,11 @@
 
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
-  // Half of page loads in these places show a haiku in the local language.
-  const PLACE_CHANCE = { 'nagoya-japan': 0.5, tokyo: 0.5, taipei: 0.5, taichung: 0.5 };
+  // Half of page loads in these places show one of the place's own haiku.
+  const PLACE_CHANCE = { 'nagoya-japan': 0.5, tokyo: 0.5, taipei: 0.5, taichung: 0.5, oaxaca: 0.5 };
+  // Places with no sea, bay or river: haiku that mention one are never shown there.
+  const NO_WATER = new Set(['oaxaca']);
+  const WATER = /\b(bays?|harbou?rs?|ferry|ferries|foghorns?|ships?|\w*boats?|seas?|oceans?|rivers?|creeks?|gulls?|ponds?|lakes?|lighthouses?|bridges?|shores?|beach|islands?|salt)\b/i;
   const haikuPicks = {};
   function haikuLines(scene, night, slug) {
     const time = night ? 'night' : 'day';
@@ -256,10 +259,12 @@
       const forScene = state.haiku?.places?.[slug]?.[scene];
       const own = Math.random() < (PLACE_CHANCE[slug] ?? 1)
         && (Array.isArray(forScene) ? forScene : forScene?.[time]);
+      const fits = (h) => !NO_WATER.has(slug) || !WATER.test(h.join(' '));
       let options = own || state.haiku?.[scene]?.[time] || [];
       if (typeof options[0] === 'string') options = [options]; // old single-haiku format
+      options = options.filter(fits);
       const seasonal = own ? [] : activeHolidays(haikuDate)
-        .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []);
+        .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []).filter(fits);
       if (seasonal.length && (!options.length || Math.random() < SEASONAL_CHANCE)) options = seasonal;
       haikuPicks[key] = options.length ? options[Math.floor(Math.random() * options.length)] : null;
     }
