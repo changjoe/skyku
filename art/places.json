@@ -428,5 +428,49 @@
     "skyFrom": 0.25,
     "country": "CA",
     "water": "river"
+  },
+  {
+    "artVersion": 2,
+    "slug": "ciudad-juarez-mexico",
+    "name": "Ciudad Ju\u00e1rez",
+    "type": "skyline",
+    "lat": 31.739,
+    "lon": -106.487,
+    "country": "MX",
+    "water": "river",
+    "note": "viewpoint: over the Rio Grande, La X to the cathedral, mountains behind"
+  },
+  {
+    "artVersion": 2,
+    "slug": "kyoto-japan",
+    "name": "Kyoto",
+    "type": "skyline",
+    "lat": 34.998,
+    "lon": 135.778,
+    "country": "JP",
+    "water": "river",
+    "note": "viewpoint: Kamo River and Higashiyama, Yasaka Pagoda to Kiyomizu-dera"
+  },
+  {
+    "artVersion": 2,
+    "slug": "mumbai-india",
+    "name": "Mumbai",
+    "type": "skyline",
+    "lat": 18.932,
+    "lon": 72.83,
+    "country": "IN",
+    "water": "sea",
+    "note": "viewpoint: over South Mumbai, Marine Drive to the Gateway of India"
+  },
+  {
+    "artVersion": 2,
+    "slug": "pune-india",
+    "name": "Pune",
+    "type": "skyline",
+    "lat": 18.5195,
+    "lon": 73.8553,
+    "country": "IN",
+    "water": "river",
+    "note": "viewpoint: Parvati Hill, looking at Shaniwar Wada"
   }
 ]
