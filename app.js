@@ -11,7 +11,7 @@
   // Fallback if art/places.json can't be fetched (e.g. opened via file://).
   // Only places with real paintings belong in places.json.
   const FALLBACK_PLACES = [
-    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.8080, lon: -122.4177, country: 'US', water: 'sea' },
+    { slug: 'san-francisco', name: 'San Francisco', type: 'skyline', lat: 37.8080, lon: -122.4177, country: 'US', near: ['sea', 'river', 'bridge', 'hills'] },
   ];
 
   const SCENES = {
@@ -222,15 +222,21 @@
   const HOLIDAYS = [
     { key: 'new-year',        on: (y) => new Date(y, 0, 1),        before: 1 },
     { key: 'christmas',       on: (y) => new Date(y, 11, 25) },
-    { key: 'thanksgiving',    on: (y) => nthWeekday(y, 10, 4, 4), country: 'US' },
-    { key: 'labor-day',       on: (y) => nthWeekday(y, 8, 1, 1), country: 'US' },
-    { key: 'veterans-day',    on: (y) => new Date(y, 10, 11), country: 'US' },
+    { key: 'thanksgiving',    on: (y) => nthWeekday(y, 10, 4, 4) },
+    { key: 'labor-day',       on: (y) => nthWeekday(y, 8, 1, 1) },
+    { key: 'veterans-day',    on: (y) => new Date(y, 10, 11) },
     { key: 'winter-solstice', on: (y) => new Date(y, 11, 21) },
     { key: 'summer-solstice', on: (y) => new Date(y, 5, 21) },
   ];
+  // haiku.json "holidays" says where each one is celebrated: `only` or `except`
+  // a list of country codes, or everywhere if it has neither.
+  function celebrated(key, country) {
+    const { only, except } = state.haiku?.holidays?.[key] || {};
+    return only ? only.includes(country) : !except?.includes(country);
+  }
   function activeHolidays(today, country) {
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const active = HOLIDAYS.filter(({ on, before = 7, after = 7, country: only }) => (!only || only === country) &&
+    const active = HOLIDAYS.filter(({ key, on, before = 7, after = 7 }) => celebrated(key, country) &&
       [-1, 0, 1].some((dy) => {
         const diff = Math.round((day - on(day.getFullYear() + dy)) / 86400000);
         return diff >= -before && diff <= after;
@@ -244,32 +250,29 @@
 
   // Each scene/time has a list of haiku; pick one at random per page load and
   // keep it, so re-rendering (e.g. switching units) doesn't swap the poem.
-  // Half of page loads in these places show one of the place's own haiku.
-  const PLACE_CHANCE = { 'nagoya-japan': 0.5, tokyo: 0.5, taipei: 0.5, taichung: 0.5, oaxaca: 0.5 };
-  // Each place's `water` in places.json limits the shared haiku it can show:
-  // 'sea' shows them all, 'river' (rivers and lakes) skips the sea ones, and
-  // 'none', or no value, skips every haiku that mentions water.
-  const SEA = /\b(bays?|harbou?rs?|ferry|ferries|foghorns?|ships?|\w*boats?|seas?|oceans?|gulls?|lighthouses?|shores?|beach|islands?|salt)\b/i;
-  const INLAND = /\b(rivers?|creeks?|ponds?|lakes?|bridges?)\b/i;
-  const fitsWater = (text, water) => water === 'sea' || (!SEA.test(text) && (water === 'river' || !INLAND.test(text)));
+  // A haiku is three lines, or { lines, needs } when it mentions something the
+  // place must have, like the sea. It fits if the place's `near` has them all.
+  const linesOf = (h) => h.lines || h;
   const haikuPicks = {};
-  function haikuLines(scene, night, { slug, country, water }) {
+  function haikuLines(scene, night, { slug, country, near = [] }) {
     const time = night ? 'night' : 'day';
     const key = `${slug}-${scene}-${time}`;
     if (!(key in haikuPicks)) {
-      // A place with its own haiku (haiku.json "places") shows only those, unless
-      // PLACE_CHANCE mixes them with the rest. A plain list covers day and night.
-      const forScene = state.haiku?.places?.[slug]?.[scene];
-      const own = Math.random() < (PLACE_CHANCE[slug] ?? 1)
-        && (Array.isArray(forScene) ? forScene : forScene?.[time]);
-      const fits = (h) => fitsWater(h.join(' '), water);
+      // haiku.json "places" gives a place its own haiku and the languages whose
+      // shared haiku it also uses. It shows only those, unless `chance` mixes
+      // them with the rest. A plain list covers day and night.
+      const fits = (h) => (h.needs || []).every((n) => near.includes(n));
+      const pick = (set) => (Array.isArray(set?.[scene]) ? set[scene] : set?.[scene]?.[time]) || [];
+      const { chance = 1, languages = [], haiku } = state.haiku?.places?.[slug] || {};
+      const special = [...pick(haiku), ...languages.flatMap((l) => pick(state.haiku.languages?.[l]).filter(fits))];
+      const own = special.length && Math.random() < chance && special;
       let options = own || state.haiku?.[scene]?.[time] || [];
       if (typeof options[0] === 'string') options = [options]; // old single-haiku format
       if (!own) options = options.filter(fits);
       const seasonal = own ? [] : activeHolidays(haikuDate, country)
         .flatMap((h) => state.haiku?.seasonal?.[h]?.[scene] || []).filter(fits);
       if (seasonal.length && (!options.length || Math.random() < SEASONAL_CHANCE)) options = seasonal;
-      haikuPicks[key] = options.length ? options[Math.floor(Math.random() * options.length)] : null;
+      haikuPicks[key] = options.length ? linesOf(options[Math.floor(Math.random() * options.length)]) : null;
     }
     return haikuPicks[key];
   }

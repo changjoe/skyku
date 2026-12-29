@@ -1,7 +1,7 @@
 {
   "sunny": {
     "day": [
-      ["Morning spills gold light", "across the bay, warm and slow", "the hills hum with bees"],
+      { "lines": ["Morning spills gold light", "across the bay, warm and slow", "the hills hum with bees"], "needs": ["sea", "hills"] },
       ["Sun on all the roofs", "laundry dances on the line", "shadows short and sharp"],
       ["Blue sky, not a cloud", "cats stretch out on windowsills", "lemonade bright day"],
       ["Bright noon on the street", "sunglasses and ice cream cones", "the sidewalk shimmers"],
@@ -12,14 +12,14 @@
       ["Long light on the bricks", "an old dog naps in the warmth", "nothing needs doing"]
     ],
     "night": [
-      ["Clear sky, cool and still", "stars scattered over the hills", "the city exhales"],
+      { "lines": ["Clear sky, cool and still", "stars scattered over the hills", "the city exhales"], "needs": ["hills"] },
       ["The moon, round and bright", "pours silver on the rooftops", "crickets keep the beat"],
       ["Not a cloud in sight", "the Big Dipper tips its cup", "spilling quiet stars"],
       ["Warm day, cooling night", "windows open to the breeze", "curtains breathe softly"],
       ["Clear and endless dark", "a satellite drifts across", "a slow, steady spark"],
       ["Porch lights wink goodnight", "the sky clear all the way up", "tomorrow looks bright"],
       ["Stars spill like sugar", "across the clear, open dark", "sweet, cool, and quiet"],
-      ["Clear night, open sky", "the moon draws a silver path", "across the still bay"],
+      { "lines": ["Clear night, open sky", "the moon draws a silver path", "across the still bay"], "needs": ["sea"] },
       ["Warm stones hold the day", "long after the sun goes down", "crickets sing it back"]
     ]
   },
@@ -28,7 +28,7 @@
       ["Clouds drift past the sun", "shadows wander down the street", "light comes back, then goes"],
       ["Sun plays hide-and-seek", "behind cotton-ball clouds, then", "tags the park in gold"],
       ["Blue patches of sky", "stitched between soft white pillows", "a patchwork morning"],
-      ["Cloud shadows race by", "sliding over roofs and hills", "like slow gray sailboats"],
+      { "lines": ["Cloud shadows race by", "sliding over roofs and hills", "like slow gray sailboats"], "needs": ["sea", "hills"] },
       ["Half sun and half shade", "jacket on, then jacket off", "the day can't decide"],
       ["One cloud cups the sun", "light spills out around the edge", "a bright silver rim"],
       ["A cloud's passing shade", "cools the bench for just a breath", "then sunlight returns"],
@@ -37,12 +37,12 @@
     ],
     "night": [
       ["A few clouds wander", "the round moon peeks out, then hides", "soft dark, gentle wind"],
-      ["Clouds slide past the moon", "like ships with silver-lined sails", "the night sea is calm"],
+      { "lines": ["Clouds slide past the moon", "like ships with silver-lined sails", "the night sea is calm"], "needs": ["sea"] },
       ["A few stars peek out", "between the drifting dark clouds", "then tuck back to sleep"],
       ["Moonlight comes and goes", "the yard turns silver, then black", "an owl calls once, twice"],
       ["Thin clouds, scattered stars", "the night sky's half-finished quilt", "sewn with threads of light"],
       ["A cloud wears the moon", "like a lantern in a scarf", "glowing soft and warm"],
-      ["Clouds sail past the stars", "lighthouses glow in between", "the sky is a sea"],
+      { "lines": ["Clouds sail past the stars", "lighthouses glow in between", "the sky is a sea"], "needs": ["sea"] },
       ["Half moon and half cloud", "the night can't finish its sketch", "so it leaves it soft"],
       ["A star blinks, then gone", "clouds draw curtains, then open", "a slow, gentle show"]
     ]
@@ -55,7 +55,7 @@
       ["A calm, muted day", "colors softer, edges blurred", "perfect for long walks"],
       ["Low clouds, heavy sky", "the birds fly a little low", "the sky holds its breath"],
       ["Gray from edge to edge", "a blank page waiting for words", "warm mugs, quiet thoughts"],
-      ["Pewter sky, still air", "the gulls drift on silver wind", "the world speaks softly"],
+      { "lines": ["Pewter sky, still air", "the gulls drift on silver wind", "the world speaks softly"], "needs": ["sea"] },
       ["Clouds stacked like pillows", "the sun naps late behind them", "a slow, sleepy day"],
       ["No shadow follows", "my footsteps along the street", "the whole sky is shade"]
     ],
@@ -73,26 +73,26 @@
   },
   "fog": {
     "day": [
-      ["Fog swallows the hills", "rooftops fade to soft white ghosts", "a foghorn somewhere"],
-      ["The bridge disappears", "swallowed by the soft white wall", "only car lights glow"],
+      { "lines": ["Fog swallows the hills", "rooftops fade to soft white ghosts", "a foghorn somewhere"], "needs": ["sea", "hills"] },
+      { "lines": ["The bridge disappears", "swallowed by the soft white wall", "only car lights glow"], "needs": ["bridge"] },
       ["Fog rolls through the streets", "like a slow and silent cat", "curling round lampposts"],
       ["Damp air, muffled sounds", "the world is just one block wide", "and soft at the edge"],
       ["Trees step out of mist", "one by one, like shy dancers", "then slip back again"],
       ["A gray, misty hush", "dew beads on the spiderweb", "pearls strung on silk thread"],
-      ["Fog sips the hilltops", "like tea from a giant cup", "slow, gray, steaming sips"],
+      { "lines": ["Fog sips the hilltops", "like tea from a giant cup", "slow, gray, steaming sips"], "needs": ["hills"] },
       ["Sound travels softly", "a bell somewhere in the white", "the world holds its breath"],
       ["The street ends in cloud", "each step makes a little more", "of the world appear"]
     ],
     "night": [
       ["Streetlights wear halos", "the night is wrapped in cotton", "footsteps sound far off"],
-      ["Foghorns call, reply", "two old friends across the dark", "the mist wraps them both"],
+      { "lines": ["Foghorns call, reply", "two old friends across the dark", "the mist wraps them both"], "needs": ["sea"] },
       ["Headlights become ghosts", "floating slowly through the mist", "then fading to gray"],
-      ["The fog eats the moon", "and the stars, and the far hills", "only near things stay"],
-      ["Cool mist on my cheek", "the night smells of salt and pine", "the town hides in clouds"],
-      ["Porch light in the fog", "a small, round, glowing island", "in a sea of white"],
-      ["Lamps float in the mist", "like lanterns on a dark pond", "drifting, soft, and gold"],
+      { "lines": ["The fog eats the moon", "and the stars, and the far hills", "only near things stay"], "needs": ["hills"] },
+      { "lines": ["Cool mist on my cheek", "the night smells of salt and pine", "the town hides in clouds"], "needs": ["sea"] },
+      { "lines": ["Porch light in the fog", "a small, round, glowing island", "in a sea of white"], "needs": ["sea"] },
+      { "lines": ["Lamps float in the mist", "like lanterns on a dark pond", "drifting, soft, and gold"], "needs": ["river"] },
       ["Fog fills every street", "the town becomes a secret", "whispered, kept, and kind"],
-      ["A ship's horn, then hush", "the fog swallows every sound", "but my own heartbeat"]
+      { "lines": ["A ship's horn, then hush", "the fog swallows every sound", "but my own heartbeat"], "needs": ["sea"] }
     ]
   },
   "rain": {
@@ -104,7 +104,7 @@
       ["Steady, soft, and gray", "the garden drinks the long rain", "green breathes a big sigh"],
       ["Wet streets shine like glass", "reflecting red and green lights", "a painted city"],
       ["Rain on the green leaves", "each drop a tiny drumbeat", "the garden dances"],
-      ["Boots splash, giggles rise", "the puddles are oceans now", "for one rainy day"],
+      { "lines": ["Boots splash, giggles rise", "the puddles are oceans now", "for one rainy day"], "needs": ["sea"] },
       ["Gray rain, steady, kind", "the city washes its face", "and shines like it's new"]
     ],
     "night": [
@@ -151,7 +151,7 @@
       ["A snowman stands guard", "with a carrot nose and grin", "watching sleds fly past"],
       ["The world wrapped in white", "branches bow under the weight", "soft and sparkling hush"],
       ["School's out, snow's piled high", "mittens soaked from snowball fights", "cheeks rosy and cold"],
-      ["Snow angels spread wide", "wings pressed into the white hill", "laughter fills the air"],
+      { "lines": ["Snow angels spread wide", "wings pressed into the white hill", "laughter fills the air"], "needs": ["hills"] },
       ["Fresh flakes on my sleeve", "each one a tiny white star", "gone before I count"],
       ["The world hushed in white", "a crow's call cracks the stillness", "then soft snow again"]
     ],
@@ -162,21 +162,21 @@
       ["Chimney smoke rises", "into the cold, snowy night", "the hearth crackles warm"],
       ["Snowflakes in the beam", "of the porch light, swirling slow", "a snow globe shaken"],
       ["Deep snow, deeper hush", "even the wind holds its breath", "tomorrow: sledding"],
-      ["Snow glows under stars", "the whole hillside softly lit", "by its own white light"],
+      { "lines": ["Snow glows under stars", "the whole hillside softly lit", "by its own white light"], "needs": ["hills"] },
       ["Footprints in the snow", "lead to a warm, glowing door", "and someone waiting"],
       ["Snow piles on the sill", "the night outside deep and blue", "tea steams, the cat purrs"]
     ]
   },
   "storm": {
     "day": [
-      ["Thunder shakes the sky", "dark clouds tumble over hills", "count the seconds, breathe"],
+      { "lines": ["Thunder shakes the sky", "dark clouds tumble over hills", "count the seconds, breathe"], "needs": ["hills"] },
       ["Wind bends the tall trees", "the sky turns a bruised purple", "here it comes, hold on"],
       ["Rain sweeps in sideways", "umbrellas flip inside out", "we laugh and we run"],
       ["A crack splits the sky", "the windows rattle and hum", "the dog hides, wide-eyed"],
       ["Black clouds roll and boil", "lightning stitches cloud to ground", "the air smells like rain"],
-      ["Storm drains overflow", "the streets turn to rushing creeks", "stay in, stay safe, wait"],
+      { "lines": ["Storm drains overflow", "the streets turn to rushing creeks", "stay in, stay safe, wait"], "needs": ["river"] },
       ["Clouds tower and boil", "the trees bow low to the wind", "the sky clears its throat"],
-      ["Rain in sudden sheets", "the street becomes a river", "we wait under eaves"],
+      { "lines": ["Rain in sudden sheets", "the street becomes a river", "we wait under eaves"], "needs": ["river"] },
       ["One bolt, then a boom", "the windows hum in reply", "the storm takes a bow"]
     ],
     "night": [
@@ -186,7 +186,7 @@
       ["Wind howls at the door", "rain lashes against the glass", "inside, a warm glow"],
       ["Lights out, storm outside", "we tell stories by flashlight", "the thunder joins in"],
       ["The sky flickers white", "a giant snapping photos", "of the sleeping town"],
-      ["Lightning draws the hills", "in one bright, quick silver line", "then erases them"],
+      { "lines": ["Lightning draws the hills", "in one bright, quick silver line", "then erases them"], "needs": ["hills"] },
       ["Thunder rolls, then fades", "like a train going far off", "the rain stays to talk"],
       ["Storm drums on the roof", "we count between flash and boom", "the gap grows longer"]
     ]
@@ -214,6 +214,15 @@
       ["Ice taps, then silence", "the night holds its breath to hear", "for the next cold drum"],
       ["Hailstones in moonlight", "glitter on the sleeping lawn", "gone by morning's light"]
     ]
+  },
+  "holidays": {
+    "new-year": {},
+    "christmas": {},
+    "thanksgiving": { "only": ["US"] },
+    "labor-day": { "only": ["US"] },
+    "veterans-day": { "only": ["US"] },
+    "winter-solstice": {},
+    "summer-solstice": { "except": ["IN"] }
   },
   "seasonal": {
     "new-year": {
@@ -470,7 +479,7 @@
         ["Icy solstice rain", "the sky forgot it was June", "warm days will come soon"]
       ],
       "snow": [
-        ["Snow on the long day?", "the mountains keep their white caps", "summer, wait for us"],
+        { "lines": ["Snow on the long day?", "the mountains keep their white caps", "summer, wait for us"], "needs": ["mountains"] },
         ["Midsummer snowflakes", "a rare gift, the longest day", "happy solstice, friend"]
       ],
       "storm": [
@@ -483,111 +492,8 @@
       ]
     }
   },
-  "places": {
-    "kyiv": {
-      "sunny": {
-        "day": [
-          ["Sun on golden domes", "the city lifts up its face", "still here, still shining"],
-          ["Sunflowers stand tall", "roots deep in the dark, rich earth", "they know how to rise"],
-          ["Clear sky, wide and blue", "above fields of golden wheat", "a flag made of light"]
-        ],
-        "night": [
-          ["Stars over the domes", "each one a small, steady lamp", "no night lasts for good"],
-          ["Clear night, quiet hills", "the river carries the moon", "and you carry hope"]
-        ]
-      },
-      "partly-cloudy": {
-        "day": [
-          ["Clouds pass, the sun stays", "brave hearts know this already", "light keeps its promise"],
-          ["Shadow, then the sun", "the chestnut trees hold their ground", "and so, friend, do you"]
-        ],
-        "night": [
-          ["Clouds may hide the moon", "but it has not gone away", "and neither has hope"],
-          ["Moon between the clouds", "a candle in the window", "someone thinks of you"]
-        ]
-      },
-      "cloudy": {
-        "day": [
-          ["Gray sky, steady hearts", "behind every cloud, the sun", "waits to come back home"],
-          ["Low clouds, heads held high", "the old streets have seen much gray", "and bloomed every spring"]
-        ],
-        "night": [
-          ["No stars out tonight", "the courage in every heart", "is light enough now"],
-          ["Dark clouds, gentle night", "rest now, the morning will come", "it always has come"]
-        ]
-      },
-      "fog": {
-        "day": [
-          ["Fog on the river", "the far bank is still out there", "one step, then one more"],
-          ["Mist hides the gold domes", "it cannot make them smaller", "they stand, as you stand"]
-        ],
-        "night": [
-          ["Fog wraps the hillside", "we find our way by voices", "no one walks alone"],
-          ["White mist, quiet streets", "hold the hand that is nearest", "dawn will clear the way"]
-        ]
-      },
-      "rain": {
-        "day": [
-          ["Rain feeds the black soil", "what is planted here will grow", "patient, green, and free"],
-          ["Rain on chestnut leaves", "they bend, and they do not break", "they drink and grow strong"]
-        ],
-        "night": [
-          ["Rain falls through the night", "a soft song for weary hearts", "rest, brave ones, and dream"],
-          ["Night rain on the roofs", "every drop finds the river", "together, they move"]
-        ]
-      },
-      "sleet": {
-        "day": [
-          ["Sleet and bitter wind", "a hot cup passed hand to hand", "this, too, is courage"],
-          ["Ice on every branch", "underneath, the buds are set", "spring has not forgot"]
-        ],
-        "night": [
-          ["Cold sleet, long dark hours", "neighbors share their bread and warmth", "that is strength enough"],
-          ["Sleet taps at the glass", "the small flame inside stays lit", "steady, warm, and sure"]
-        ]
-      },
-      "snow": {
-        "day": [
-          ["Snow on the gold domes", "winter is long, you are strong", "spring knows the way home"],
-          ["Deep snow on the fields", "the wheat sleeps safe underneath", "dreaming of summer"]
-        ],
-        "night": [
-          ["Snow hushes the night", "may it be a peaceful one", "the world holds you close"],
-          ["Long, cold winter night", "still the embers keep their glow", "so do the brave hearts"]
-        ]
-      },
-      "storm": {
-        "day": [
-          ["Wind leans on the trees", "old roots hold fast to the hill", "storms pass, roots remain"],
-          ["Dark sky, driving rain", "the storm will tire before you", "blue waits behind it"]
-        ],
-        "night": [
-          ["Wild wind in the dark", "hold on, the longest nights end", "morning knows your name"],
-          ["Storm over the hills", "and the river keeps its course", "strong, and never still"]
-        ]
-      },
-      "hail": {
-        "day": [
-          ["Hail falls, and then melts", "the sunflower lifts its head", "turns back to the sun"],
-          ["Hard ice, harder days", "the garden will mend itself", "tender hands will help"]
-        ],
-        "night": [
-          ["Hail, and then a hush", "listen, the city still breathes", "calm, and brave, and whole"],
-          ["Ice melts by morning", "what is hard will not stay hard", "love will outlast it"]
-        ]
-      }
-    },
-    "nagoya-japan": {
-      "sunny": {
-        "day": [
-          ["青空や", "金のしゃちほこ", "輝けり"],
-          ["日だまりに", "猫と私と", "名古屋城"]
-        ],
-        "night": [
-          ["月明かり", "静かに眠る", "城の町"],
-          ["星一つ", "天守の上に", "ともりけり"]
-        ]
-      },
+  "languages": {
+    "ja": {
       "partly-cloudy": {
         "day": [
           ["雲流れ", "光と影の", "石畳"],
@@ -600,232 +506,440 @@
       },
       "cloudy": [
         ["曇り空", "熱いお茶でも", "いれようか"],
-        ["雲低く", "町の音みな", "やわらかし"]
+        ["雲低く", "町の音みな", "やわらかし"],
+        ["曇り日は", "たい焼き買って", "帰ろうか"]
       ],
       "fog": [
-        ["霧の中", "城だけ浮かぶ", "夢のよう"],
         ["霧深し", "鐘の音だけが", "道しるべ"]
       ],
       "rain": [
         ["雨の音", "傘を並べて", "帰り道"],
-        ["しとしとと", "瓦を洗う", "雨やさし"]
+        ["しとしとと", "瓦を洗う", "雨やさし"],
+        ["雨宿り", "知らない人と", "空を見る"]
       ],
       "sleet": [
-        ["みぞれ降る", "湯気の向こうの", "味噌煮込み"],
-        ["雨か雪", "迷いながらも", "降りてくる"]
+        ["雨か雪", "迷いながらも", "降りてくる"],
+        ["みぞれ道", "おでんの湯気に", "足止まる"]
       ],
       "snow": [
-        ["雪つもる", "金のしゃちほこ", "綿帽子"],
-        ["音もなく", "町を包んで", "雪あかり"]
+        ["音もなく", "町を包んで", "雪あかり"],
+        ["街の音", "雪が静かに", "消してゆく"]
       ],
       "storm": [
-        ["雷鳴に", "動じぬ城の", "石垣よ"],
         ["風強し", "窓辺で聞くや", "雨の歌"]
       ],
       "hail": [
         ["ぱらぱらと", "屋根を鳴らして", "ひょうが降る"],
-        ["氷つぶ", "手のひらに乗せ", "すぐ消える"]
-      ]
-    },
-    "tokyo": {
-      "sunny": {
-        "day": [
-          ["富士見えて", "今日はいい日と", "思う空"],
-          ["隅田川", "光をのせて", "船がゆく"]
-        ],
-        "night": [
-          ["星よりも", "窓の明かりが", "近い町"],
-          ["塔ひとつ", "月と並んで", "夜を守る"]
-        ]
-      },
-      "partly-cloudy": {
-        "day": [
-          ["雲の間に", "富士がちらりと", "顔を出す"],
-          ["日と影を", "縫って電車が", "走りゆく"]
-        ],
-        "night": [
-          ["雲ひとつ", "月をかすめて", "川の上"],
-          ["月かげり", "提灯ひとつ", "路地の奥"]
-        ]
-      },
-      "cloudy": [
-        ["どんよりと", "塔の先まで", "雲の中"],
-        ["曇り日は", "たい焼き買って", "帰ろうか"]
-      ],
-      "fog": [
-        ["霧の町", "五重の塔も", "うすき影"],
-        ["川霧に", "船の灯りが", "にじみゆく"]
-      ],
-      "rain": [
-        ["交差点", "傘の花咲く", "雨の街"],
-        ["雨宿り", "知らない人と", "空を見る"]
-      ],
-      "sleet": [
-        ["みぞれ道", "おでんの湯気に", "足止まる"],
-        ["みぞれ打つ", "窓の向こうに", "街明かり"]
-      ],
-      "snow": [
-        ["雪の寺", "赤い門だけ", "あたたかし"],
-        ["街の音", "雪が静かに", "消してゆく"]
-      ],
-      "storm": [
-        ["稲光", "ビルの谷間を", "照らしけり"],
-        ["嵐でも", "駅の明かりは", "消えぬまま"]
-      ],
-      "hail": [
-        ["ひょうが打つ", "瓦のリズム", "浅草寺"],
+        ["氷つぶ", "手のひらに乗せ", "すぐ消える"],
         ["ひょうやんで", "道にころがる", "白い粒"]
-      ]
-    },
-    "taipei": {
+      ],
       "sunny": {
-        "day": [
-          ["晴空一零一", "白雲輕輕靠過來", "像在打招呼"],
-          ["象山步道上", "汗水換來一片藍", "整座城發光"]
-        ],
         "night": [
-          ["夜市燈火亮", "星星也想來排隊", "等一份小吃"],
-          ["月色淡水河", "晚風慢慢吹過橋", "心也靜下來"]
+          ["星よりも", "窓の明かりが", "近い町"]
+        ],
+        "day": [
+          ["青空に", "布団を干して", "鳥の声"]
         ]
-      },
+      }
+    },
+    "zh-Hant": {
       "partly-cloudy": {
         "day": [
           ["雲來又雲去", "陽光在巷口等我", "一起去散步"],
-          ["半晴半多雲", "老街的貓翻個身", "繼續曬太陽"]
-        ],
-        "night": [
-          ["月亮在雲後", "偷偷看著這座城", "還捨不得睡"],
-          ["雲縫一點光", "騎樓下誰在哼歌", "夜色正溫柔"]
-        ]
-      },
-      "cloudy": [
-        ["灰灰的天空", "一碗熱湯剛剛好", "暖到心裡頭"],
-        ["雲低過山頭", "捷運穿過淡淡灰", "載著人回家"]
-      ],
-      "fog": [
-        ["霧裡的高樓", "只剩幾盞燈浮著", "像停在夢中"],
-        ["山嵐漫下來", "茶香比路先到家", "慢慢走就好"]
-      ],
-      "rain": [
-        ["台北又下雨", "傘下兩個人的肩", "靠得更近了"],
-        ["雨落在屋簷", "機車騎士披彩衣", "像一路花開"]
-      ],
-      "sleet": [
-        ["雨中夾著雪", "台北人抬頭驚呼", "這是真的嗎"],
-        ["冷雨帶冰晶", "手心捧著熱豆漿", "冬天也甜了"]
-      ],
-      "snow": [
-        ["台北下雪了", "大人全都變小孩", "伸手接雪花"],
-        ["白雪蓋山頭", "城市忽然安靜了", "只聽見呼吸"]
-      ],
-      "storm": [
-        ["雷聲滾過山", "窗邊一盞小燈亮", "等風雨過去"],
-        ["風雨敲著窗", "泡一壺茶慢慢等", "天總會放晴"]
-      ],
-      "hail": [
-        ["冰雹叮叮響", "鐵皮屋頂打起鼓", "忽然又停了"],
-        ["小小的冰珠", "在掌心裡轉一圈", "就變成了水"]
-      ]
-    },
-    "taichung": {
-      "sunny": {
-        "day": [
-          ["台中好天氣", "陽光像剛烤好的", "一塊太陽餅"],
-          ["草悟道上走", "樹影和風一起玩", "誰都不趕路"]
-        ],
-        "night": [
-          ["湖心亭的月", "落在水面輕輕搖", "夜色也醉了"],
-          ["星光照屋頂", "晚風帶著茶香來", "明天也會晴"]
-        ]
-      },
-      "partly-cloudy": {
-        "day": [
-          ["海邊的風車", "追著雲影慢慢轉", "陽光又來了"],
           ["一朵雲飄過", "公園長椅涼一下", "太陽又回來"]
         ],
         "night": [
-          ["月亮穿薄紗", "走過歌劇院屋頂", "腳步輕輕的"],
+          ["月亮在雲後", "偷偷看著這座城", "還捨不得睡"],
           ["雲遮半邊月", "巷子裡還有燈光", "有人在等你"]
         ]
       },
       "cloudy": [
-        ["天空灰灰的", "珍珠奶茶捧在手", "心情就晴了"],
-        ["雲層厚厚的", "彩虹村的牆還是", "開滿了顏色"]
-      ],
-      "fog": [
-        ["霧中的濕地", "木棧道通向雲端", "海在輕聲說"],
-        ["大霧慢慢散", "先看見一棵老樹", "再看見家門"]
+        ["灰灰的天空", "一碗熱湯剛剛好", "暖到心裡頭"]
       ],
       "rain": [
-        ["雨打芭蕉葉", "老屋前的小水窪", "接住整片天"],
+        ["雨落在屋簷", "機車騎士披彩衣", "像一路花開"],
         ["忽然一場雨", "陌生人同一騎樓", "相視笑一笑"]
       ],
       "sleet": [
+        ["冷雨帶冰晶", "手心捧著熱豆漿", "冬天也甜了"],
         ["雨雪一起來", "熱熱的麵端上桌", "鏡片都起霧"],
         ["細冰敲著窗", "棉被裡再賴一下", "冬天的禮物"]
       ],
-      "snow": [
-        ["台中也下雪", "珍珠奶茶變冰沙", "孩子笑開了"],
-        ["雪落在湖面", "小亭子戴上白帽", "靜靜看著城"]
-      ],
       "storm": [
-        ["風強雨也急", "老樹把根抓得緊", "雨後更青翠"],
+        ["風雨敲著窗", "泡一壺茶慢慢等", "天總會放晴"],
         ["遠方雷聲響", "家裡燈光暖暖的", "有你就安心"]
       ],
       "hail": [
+        ["冰雹叮叮響", "鐵皮屋頂打起鼓", "忽然又停了"],
+        ["小小的冰珠", "在掌心裡轉一圈", "就變成了水"],
         ["冰雹跳呀跳", "像誰打翻一盒糖", "灑滿了街道"],
         ["叮叮敲車頂", "小冰球滾到腳邊", "轉眼就融化"]
+      ],
+      "sunny": {
+        "night": [
+          ["星光照屋頂", "晚風帶著茶香來", "明天也會晴"]
+        ]
+      },
+      "fog": [
+        ["大霧慢慢散", "先看見一棵老樹", "再看見家門"]
       ]
+    }
+  },
+  "places": {
+    "kyiv": {
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["Sun on golden domes", "the city lifts up its face", "still here, still shining"],
+            ["Sunflowers stand tall", "roots deep in the dark, rich earth", "they know how to rise"],
+            ["Clear sky, wide and blue", "above fields of golden wheat", "a flag made of light"]
+          ],
+          "night": [
+            ["Stars over the domes", "each one a small, steady lamp", "no night lasts for good"],
+            ["Clear night, quiet hills", "the river carries the moon", "and you carry hope"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["Clouds pass, the sun stays", "brave hearts know this already", "light keeps its promise"],
+            ["Shadow, then the sun", "the chestnut trees hold their ground", "and so, friend, do you"]
+          ],
+          "night": [
+            ["Clouds may hide the moon", "but it has not gone away", "and neither has hope"],
+            ["Moon between the clouds", "a candle in the window", "someone thinks of you"]
+          ]
+        },
+        "cloudy": {
+          "day": [
+            ["Gray sky, steady hearts", "behind every cloud, the sun", "waits to come back home"],
+            ["Low clouds, heads held high", "the old streets have seen much gray", "and bloomed every spring"]
+          ],
+          "night": [
+            ["No stars out tonight", "the courage in every heart", "is light enough now"],
+            ["Dark clouds, gentle night", "rest now, the morning will come", "it always has come"]
+          ]
+        },
+        "fog": {
+          "day": [
+            ["Fog on the river", "the far bank is still out there", "one step, then one more"],
+            ["Mist hides the gold domes", "it cannot make them smaller", "they stand, as you stand"]
+          ],
+          "night": [
+            ["Fog wraps the hillside", "we find our way by voices", "no one walks alone"],
+            ["White mist, quiet streets", "hold the hand that is nearest", "dawn will clear the way"]
+          ]
+        },
+        "rain": {
+          "day": [
+            ["Rain feeds the black soil", "what is planted here will grow", "patient, green, and free"],
+            ["Rain on chestnut leaves", "they bend, and they do not break", "they drink and grow strong"]
+          ],
+          "night": [
+            ["Rain falls through the night", "a soft song for weary hearts", "rest, brave ones, and dream"],
+            ["Night rain on the roofs", "every drop finds the river", "together, they move"]
+          ]
+        },
+        "sleet": {
+          "day": [
+            ["Sleet and bitter wind", "a hot cup passed hand to hand", "this, too, is courage"],
+            ["Ice on every branch", "underneath, the buds are set", "spring has not forgot"]
+          ],
+          "night": [
+            ["Cold sleet, long dark hours", "neighbors share their bread and warmth", "that is strength enough"],
+            ["Sleet taps at the glass", "the small flame inside stays lit", "steady, warm, and sure"]
+          ]
+        },
+        "snow": {
+          "day": [
+            ["Snow on the gold domes", "winter is long, you are strong", "spring knows the way home"],
+            ["Deep snow on the fields", "the wheat sleeps safe underneath", "dreaming of summer"]
+          ],
+          "night": [
+            ["Snow hushes the night", "may it be a peaceful one", "the world holds you close"],
+            ["Long, cold winter night", "still the embers keep their glow", "so do the brave hearts"]
+          ]
+        },
+        "storm": {
+          "day": [
+            ["Wind leans on the trees", "old roots hold fast to the hill", "storms pass, roots remain"],
+            ["Dark sky, driving rain", "the storm will tire before you", "blue waits behind it"]
+          ],
+          "night": [
+            ["Wild wind in the dark", "hold on, the longest nights end", "morning knows your name"],
+            ["Storm over the hills", "and the river keeps its course", "strong, and never still"]
+          ]
+        },
+        "hail": {
+          "day": [
+            ["Hail falls, and then melts", "the sunflower lifts its head", "turns back to the sun"],
+            ["Hard ice, harder days", "the garden will mend itself", "tender hands will help"]
+          ],
+          "night": [
+            ["Hail, and then a hush", "listen, the city still breathes", "calm, and brave, and whole"],
+            ["Ice melts by morning", "what is hard will not stay hard", "love will outlast it"]
+          ]
+        }
+      }
+    },
+    "nagoya-japan": {
+      "chance": 0.5,
+      "languages": ["ja"],
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["青空や", "金のしゃちほこ", "輝けり"],
+            ["日だまりに", "猫と私と", "名古屋城"]
+          ],
+          "night": [
+            ["月明かり", "静かに眠る", "城の町"],
+            ["星一つ", "天守の上に", "ともりけり"]
+          ]
+        },
+        "fog": [
+          ["霧の中", "城だけ浮かぶ", "夢のよう"]
+        ],
+        "sleet": [
+          ["みぞれ降る", "湯気の向こうの", "味噌煮込み"]
+        ],
+        "snow": [
+          ["雪つもる", "金のしゃちほこ", "綿帽子"]
+        ],
+        "storm": [
+          ["雷鳴に", "動じぬ城の", "石垣よ"]
+        ]
+      }
+    },
+    "tokyo": {
+      "chance": 0.5,
+      "languages": ["ja"],
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["富士見えて", "今日はいい日と", "思う空"],
+            ["隅田川", "光をのせて", "船がゆく"]
+          ],
+          "night": [
+            ["塔ひとつ", "月と並んで", "夜を守る"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["雲の間に", "富士がちらりと", "顔を出す"],
+            ["日と影を", "縫って電車が", "走りゆく"]
+          ],
+          "night": [
+            ["雲ひとつ", "月をかすめて", "川の上"],
+            ["月かげり", "提灯ひとつ", "路地の奥"]
+          ]
+        },
+        "cloudy": [
+          ["どんよりと", "塔の先まで", "雲の中"]
+        ],
+        "fog": [
+          ["霧の町", "五重の塔も", "うすき影"],
+          ["川霧に", "船の灯りが", "にじみゆく"]
+        ],
+        "rain": [
+          ["交差点", "傘の花咲く", "雨の街"]
+        ],
+        "sleet": [
+          ["みぞれ打つ", "窓の向こうに", "街明かり"]
+        ],
+        "snow": [
+          ["雪の寺", "赤い門だけ", "あたたかし"]
+        ],
+        "storm": [
+          ["稲光", "ビルの谷間を", "照らしけり"],
+          ["嵐でも", "駅の明かりは", "消えぬまま"]
+        ],
+        "hail": [
+          ["ひょうが打つ", "瓦のリズム", "浅草寺"]
+        ]
+      }
+    },
+    "taipei": {
+      "chance": 0.5,
+      "languages": ["zh-Hant"],
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["晴空一零一", "白雲輕輕靠過來", "像在打招呼"],
+            ["象山步道上", "汗水換來一片藍", "整座城發光"]
+          ],
+          "night": [
+            ["夜市燈火亮", "星星也想來排隊", "等一份小吃"],
+            ["月色淡水河", "晚風慢慢吹過橋", "心也靜下來"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["半晴半多雲", "老街的貓翻個身", "繼續曬太陽"]
+          ],
+          "night": [
+            ["雲縫一點光", "騎樓下誰在哼歌", "夜色正溫柔"]
+          ]
+        },
+        "cloudy": [
+          ["雲低過山頭", "捷運穿過淡淡灰", "載著人回家"]
+        ],
+        "fog": [
+          ["霧裡的高樓", "只剩幾盞燈浮著", "像停在夢中"],
+          ["山嵐漫下來", "茶香比路先到家", "慢慢走就好"]
+        ],
+        "rain": [
+          ["台北又下雨", "傘下兩個人的肩", "靠得更近了"]
+        ],
+        "sleet": [
+          ["雨中夾著雪", "台北人抬頭驚呼", "這是真的嗎"]
+        ],
+        "snow": [
+          ["台北下雪了", "大人全都變小孩", "伸手接雪花"],
+          ["白雪蓋山頭", "城市忽然安靜了", "只聽見呼吸"]
+        ],
+        "storm": [
+          ["雷聲滾過山", "窗邊一盞小燈亮", "等風雨過去"]
+        ]
+      }
+    },
+    "taichung": {
+      "chance": 0.5,
+      "languages": ["zh-Hant"],
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["台中好天氣", "陽光像剛烤好的", "一塊太陽餅"],
+            ["草悟道上走", "樹影和風一起玩", "誰都不趕路"]
+          ],
+          "night": [
+            ["湖心亭的月", "落在水面輕輕搖", "夜色也醉了"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["海邊的風車", "追著雲影慢慢轉", "陽光又來了"]
+          ],
+          "night": [
+            ["月亮穿薄紗", "走過歌劇院屋頂", "腳步輕輕的"]
+          ]
+        },
+        "cloudy": [
+          ["天空灰灰的", "珍珠奶茶捧在手", "心情就晴了"],
+          ["雲層厚厚的", "彩虹村的牆還是", "開滿了顏色"]
+        ],
+        "fog": [
+          ["霧中的濕地", "木棧道通向雲端", "海在輕聲說"]
+        ],
+        "rain": [
+          ["雨打芭蕉葉", "老屋前的小水窪", "接住整片天"]
+        ],
+        "snow": [
+          ["台中也下雪", "珍珠奶茶變冰沙", "孩子笑開了"],
+          ["雪落在湖面", "小亭子戴上白帽", "靜靜看著城"]
+        ],
+        "storm": [
+          ["風強雨也急", "老樹把根抓得緊", "雨後更青翠"]
+        ]
+      }
     },
     "oaxaca": {
-      "sunny": {
-        "day": [
-          ["Church bells, open sky", "sun on Santo Domingo", "the green stone glows gold"],
-          ["Alebrijes gleam", "painted foxes, jaguars, birds", "the sun knows each stripe"]
+      "chance": 0.5,
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["Church bells, open sky", "sun on Santo Domingo", "the green stone glows gold"],
+            ["Alebrijes gleam", "painted foxes, jaguars, birds", "the sun knows each stripe"]
+          ],
+          "night": [
+            ["Warm night, marimba", "dancers circle the plaza", "stars keep time above"],
+            ["Stars, a warm clay cup", "cinnamon and fresh cacao", "sweet as the night air"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["Clouds cross the market", "chilies, squash blooms, blue corn stacked", "the sun picks out red"],
+            ["Shade, then sun, then shade", "a loom clacks in the courtyard", "red thread, then blue thread"]
+          ],
+          "night": [
+            ["Moon slips through the clouds", "papel picado flutters", "the street hums a waltz"],
+            ["Clouds brush past the moon", "a tlayuda on the coals", "crisp edge, melting cheese"]
+          ]
+        },
+        "cloudy": [
+          ["Gray sky, black mole", "a hundred things in one pot", "stirred by patient hands"],
+          ["Clouds rest on the hills", "old stones of Monte Albán", "keep their quiet watch"]
         ],
-        "night": [
-          ["Warm night, marimba", "dancers circle the plaza", "stars keep time above"],
-          ["Stars, a warm clay cup", "cinnamon and fresh cacao", "sweet as the night air"]
-        ]
-      },
-      "partly-cloudy": {
-        "day": [
-          ["Clouds cross the market", "chilies, squash blooms, blue corn stacked", "the sun picks out red"],
-          ["Shade, then sun, then shade", "a loom clacks in the courtyard", "red thread, then blue thread"]
+        "fog": [
+          ["Mist on the mountains", "the comal smokes its reply", "fresh tortillas rise"],
+          ["Fog fills the plaza", "follow the smell of warm bread", "it knows the way home"]
         ],
-        "night": [
-          ["Moon slips through the clouds", "papel picado flutters", "the street hums a waltz"],
-          ["Clouds brush past the moon", "a tlayuda on the coals", "crisp edge, melting cheese"]
+        "rain": [
+          ["Rain drums on the tarps", "the market keeps on laughing", "have one more tamal"],
+          ["Rain, and marigolds", "orange petals on wet stone", "a path for loved ones"]
+        ],
+        "sleet": [
+          ["Ice taps on clay tiles", "hands wrap around a warm bowl", "broth, lime, and some heat"],
+          ["Cold rain, bits of ice", "Abuela adds more chili", "now we are all warm"]
+        ],
+        "snow": [
+          ["Snow on agave", "each spine wears a small white hat", "what a rare, sweet sight"],
+          ["Snow in Oaxaca?", "even the painted creatures", "stick out their bright tongues"]
+        ],
+        "storm": [
+          ["Thunder, then a drum", "the brass band will not be stopped", "skirts whirl, the street roars"],
+          ["Storm over the hills", "inside, the kitchen sings loud", "garlic, smoke, and corn"]
+        ],
+        "hail": [
+          ["Hail hops on the stones", "like toasted chapulines", "jumping from the bowl"],
+          ["Ice on the dance floor", "ribbons shake dry, skirts swing wide", "the music goes on"]
         ]
-      },
-      "cloudy": [
-        ["Gray sky, black mole", "a hundred things in one pot", "stirred by patient hands"],
-        ["Clouds rest on the hills", "old stones of Monte Albán", "keep their quiet watch"]
-      ],
-      "fog": [
-        ["Mist on the mountains", "the comal smokes its reply", "fresh tortillas rise"],
-        ["Fog fills the plaza", "follow the smell of warm bread", "it knows the way home"]
-      ],
-      "rain": [
-        ["Rain drums on the tarps", "the market keeps on laughing", "have one more tamal"],
-        ["Rain, and marigolds", "orange petals on wet stone", "a path for loved ones"]
-      ],
-      "sleet": [
-        ["Ice taps on clay tiles", "hands wrap around a warm bowl", "broth, lime, and some heat"],
-        ["Cold rain, bits of ice", "Abuela adds more chili", "now we are all warm"]
-      ],
-      "snow": [
-        ["Snow on agave", "each spine wears a small white hat", "what a rare, sweet sight"],
-        ["Snow in Oaxaca?", "even the painted creatures", "stick out their bright tongues"]
-      ],
-      "storm": [
-        ["Thunder, then a drum", "the brass band will not be stopped", "skirts whirl, the street roars"],
-        ["Storm over the hills", "inside, the kitchen sings loud", "garlic, smoke, and corn"]
-      ],
-      "hail": [
-        ["Hail hops on the stones", "like toasted chapulines", "jumping from the bowl"],
-        ["Ice on the dance floor", "ribbons shake dry, skirts swing wide", "the music goes on"]
-      ]
+      }
+    },
+    "kyoto-japan": {
+      "chance": 0.5,
+      "languages": ["ja"],
+      "haiku": {
+        "sunny": {
+          "day": [
+            ["鴨川に", "光こぼれて", "鷺ひとつ"],
+            ["清水の", "舞台に立てば", "空ひろし"]
+          ],
+          "night": [
+            ["塔の上", "月もひと息", "八坂の夜"],
+            ["石畳", "下駄の音さえ", "星の下"]
+          ]
+        },
+        "partly-cloudy": {
+          "day": [
+            ["東山", "雲の影ゆく", "瓦屋根"]
+          ],
+          "night": [
+            ["雲の間に", "月と目が合う", "先斗町"]
+          ]
+        },
+        "cloudy": [
+          ["薄曇り", "抹茶の泡の", "やわらかさ"]
+        ],
+        "fog": [
+          ["霧の朝", "塔の先だけ", "空にあり"]
+        ],
+        "rain": [
+          ["雨の路地", "柳も傘も", "ゆれており"],
+          ["鴨川の", "石みな光る", "雨あがり"]
+        ],
+        "sleet": [
+          ["みぞれ降る", "湯豆腐の湯気", "まねきおり"]
+        ],
+        "snow": [
+          ["雪の朝", "金閣ひとつ", "燃えるよう"],
+          ["雪化粧", "鐘の音まで", "白くなる"]
+        ],
+        "storm": [
+          ["稲妻に", "鬼瓦まで", "目をひらく"]
+        ],
+        "hail": [
+          ["ひょうが降る", "竹の林の", "鼓かな"]
+        ]
+      }
     }
   }
 }

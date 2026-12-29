@@ -37,9 +37,8 @@ remembers your tab, units and location; first-time visitors start on Haiku.
   `{slug, name, type: skyline|landscape, lat, lon}`, where lat/lon is the spot
   the painting depicts (e.g. Mt. Diablo summit 37.8816, -121.9142).
   `python3 tools/import_art.py --register ...` does this for you.
-- Give each place a `country` (two-letter code) and `water` (`sea`, `river` for
-  rivers and lakes, or `none`). They keep sea haiku away from inland places and
-  US holiday haiku in the US. Without them a place gets neither.
+- Give each place a `country` (two-letter code) and `near`, so its haiku fit.
+  See "Haiku metadata" below.
 - The page only uses places listed there and picks the one nearest the user,
   whether skyline or landscape. If one scene is missing for a place, the page uses the closest
   available painting of that place (day version, then cloudy, then sunny).
@@ -47,6 +46,26 @@ remembers your tab, units and location; first-time visitors start on Haiku.
 In the week view, only today's panel uses `-night` art, after sunset. The Today
 view shows now and then every 2 hours (7 panels, with wind and UV), and each
 panel uses `-night` art for its own hour when it's dark.
+
+## Haiku metadata
+
+- A place in `art/places.json` has `country` and `near`, a list of any of
+  `sea`, `river` (also lakes and ponds), `bridge`, `hills` and `mountains`.
+- A haiku in `haiku.json` is three lines. If it mentions one of those features,
+  write it as `{ "lines": [...], "needs": ["sea"] }`. It only shows in places
+  whose `near` has everything it needs.
+- `holidays` in `haiku.json` says where each holiday shows: `only` or `except`
+  a list of countries, or everywhere if empty. The dates are in `HOLIDAYS` in
+  `app.js`.
+- `places` in `haiku.json` holds each place's special settings, all optional:
+  - `languages`: also show the shared haiku in these languages, from `languages`
+    in the same file (`ja` or `zh-Hant`). For a new Japanese city,
+    `"sapporo": { "chance": 0.5, "languages": ["ja"] }` is enough.
+  - `haiku`: haiku written for this place. They always fit, so they need no tags.
+  - `chance`: how often to show those instead of the general ones. 0.5 is half
+    of page loads; without it, always.
+- Run `python3 tools/check_haiku.py` after changing either file. It finds
+  missing or misspelled tags and scenes left without a haiku.
 
 ## Hourly iPhone wallpapers
 

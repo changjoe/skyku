@@ -4,7 +4,7 @@
 Usage:
   python3 tools/import_art.py [incoming/]
   python3 tools/import_art.py --register mt-diablo --name "Mt. Diablo" \
-      --type landscape --lat 37.8816 --lon -121.9142 --country US --water none
+      --type landscape --lat 37.8816 --lon -121.9142 --country US --near hills mountains
 
 Only places listed in art/places.json are shown, and the page picks the one
 nearest the user, so register each new painted place with the coordinates of
@@ -74,16 +74,16 @@ def main(src):
     print(f"{ok} image(s) imported")
 
 
-def register(slug, name, type_, lat, lon, country=None, water=None):
+def register(slug, name, type_, lat, lon, country=None, near=None):
     path = ROOT / "art" / "places.json"
     places = json.loads(path.read_text()) if path.exists() else []
     existing = next((p for p in places if p["slug"] == slug), {"artVersion": 1})
     places = [p for p in places if p["slug"] != slug]
-    extra = {k: v for k, v in (("country", country), ("water", water)) if v}
+    extra = {k: v for k, v in (("country", country), ("near", near)) if v is not None}
     place = {**existing, "slug": slug, "name": name, "type": type_, "lat": lat, "lon": lon, **extra}
     places.append(place)
     path.write_text(json.dumps(places, indent=2) + "\n")
-    for field in ("country", "water"):
+    for field in ("country", "near"):
         if field not in place:
             print(f"NOTE: {slug} has no {field}; pass --{field} so its haiku fit the place")
     print(f"registered {slug} at {lat},{lon} ({type_})")
@@ -106,12 +106,13 @@ if __name__ == "__main__":
     ap.add_argument("--lat", type=float)
     ap.add_argument("--lon", type=float)
     ap.add_argument("--country", help="two-letter code, e.g. US; US holiday haiku only show in the US")
-    ap.add_argument("--water", choices=["sea", "river", "none"], help="water the haiku may mention; river includes lakes")
+    ap.add_argument("--near", nargs="*", choices=["sea", "river", "bridge", "hills", "mountains"],
+                    help="what the haiku may mention; river includes lakes, and no value means none of them")
     a = ap.parse_args()
     if a.register:
         if None in (a.name, a.type, a.lat, a.lon):
             sys.exit("--register needs --name, --type, --lat and --lon")
-        register(a.register, a.name, a.type, a.lat, a.lon, a.country, a.water)
+        register(a.register, a.name, a.type, a.lat, a.lon, a.country, a.near)
     else:
         main(a.src)
     check_registered()
