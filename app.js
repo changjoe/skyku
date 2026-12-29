@@ -43,6 +43,8 @@
 
   // ---------- state ----------
   const saved = JSON.parse(localStorage.getItem('wp-prefs') || '{}');
+  // Before v3 the page saved °F for everyone, chosen or not, so forget it.
+  if (!(saved.v >= 3) && saved.units === 'F') delete saved.units;
   // URL overrides, e.g. ?view=today&units=C
   const qs = new URLSearchParams(location.search);
   for (const k of ['view', 'units']) if (qs.get(k)) saved[k] = qs.get(k);
@@ -51,7 +53,7 @@
   const preview = previewMatch && SCENES[previewMatch[1]]
     ? { scene: previewMatch[1], night: previewMatch[2] === 'night' } : null;
   const state = {
-    units: saved.units || 'F',
+    units: saved.units || null, // null until the visitor picks one: see units()
     // Reopens on the last tab used; first-time visitors start on Haiku.
     view: ['haiku', 'today', 'week'].includes(saved.view) ? saved.view : 'haiku',
     loc: saved.loc || null,
@@ -61,7 +63,7 @@
     haiku: null,
   };
   const savePrefs = () => localStorage.setItem('wp-prefs',
-    JSON.stringify({ v: 2, units: state.units, view: state.view, loc: state.loc }));
+    JSON.stringify({ v: 3, units: state.units, view: state.view, loc: state.loc }));
 
   const $ = (s) => document.querySelector(s);
   const stage = $('#stage');
@@ -79,12 +81,24 @@
   }
 
   // ---------- helpers ----------
-  const temp = (c) => Math.round(state.units === 'F' ? c * 9 / 5 + 32 : c) + '°';
+  // °F where people use it, °C everywhere else, going by the forecast's time zone
+  // (more reliable near a border than the nearest painting's country).
+  const FAHRENHEIT = new RegExp('^(' + [
+    // United States and its territories
+    'America/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak'
+      + '|Menominee|Indiana/.+|Indianapolis|Kentucky/.+|Louisville|North_Dakota/.+|Puerto_Rico|St_Thomas)',
+    'Pacific/(Honolulu|Guam|Saipan|Pago_Pago)',
+    // Bahamas, Cayman Islands, Liberia, Palau, Micronesia, Marshall Islands
+    'America/(Nassau|Cayman)', 'Africa/Monrovia', 'Pacific/(Palau|Chuuk|Pohnpei|Kosrae|Majuro|Kwajalein)',
+  ].join('|') + ')$');
+  // The visitor's own pick wins; otherwise the local default for the place shown.
+  const units = () => state.units || (state.data && (FAHRENHEIT.test(state.data.timezone) ? 'F' : 'C'));
+  const temp = (c) => Math.round(units() === 'F' ? c * 9 / 5 + 32 : c) + '°';
   // Open-Meteo gives km/h; show mph with °F and km/h with °C.
   const wind = (kmh, deg) => {
-    const v = Math.round(state.units === 'F' ? kmh / 1.609 : kmh);
+    const v = Math.round(units() === 'F' ? kmh / 1.609 : kmh);
     const dir = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((deg % 360) + 360) % 360 / 45) % 8];
-    return `${v} ${state.units === 'F' ? 'mph' : 'km/h'} ${dir}`;
+    return `${v} ${units() === 'F' ? 'mph' : 'km/h'} ${dir}`;
   };
   const uv = (i) => {
     const n = Math.max(0, Math.round(i ?? 0));
@@ -453,7 +467,7 @@
   async function render() {
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
     $('#wall').hidden = state.view !== 'haiku';
-    document.querySelectorAll('[data-units]').forEach((b) => b.classList.toggle('on', b.dataset.units === state.units));
+    document.querySelectorAll('[data-units]').forEach((b) => b.classList.toggle('on', b.dataset.units === units()));
     if (!state.data || !state.loc) return;
 
     const { daily, current } = state.data;

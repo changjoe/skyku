@@ -4,7 +4,7 @@
 // Usage: node tools/render_wallpapers.mjs <site-url> <out-dir>
 //   e.g. node tools/render_wallpapers.mjs http://localhost:8765/ wallpapers
 // Needs puppeteer-core and Chrome (CHROME_PATH, or google-chrome on PATH).
-// Writes <out-dir>/<slug>.jpg (1179x2556, °F) and <out-dir>/index.json.
+// Writes <out-dir>/<slug>.jpg (1179x2556, in the place's usual °F or °C) and <out-dir>/index.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
@@ -26,7 +26,7 @@ for (const p of places) {
   try {
     await page.setViewport({ width: 1200, height: 900 });
     // Start the app at this place, on the Haiku tab, as a returning visitor.
-    const prefs = { v: 2, view: 'haiku', units: 'F', loc: { name: p.name, lat: p.lat, lon: p.lon } };
+    const prefs = { v: 3, view: 'haiku', loc: { name: p.name, lat: p.lat, lon: p.lon } };
     await page.evaluateOnNewDocument((s) => localStorage.setItem('wp-prefs', s), JSON.stringify(prefs));
     await page.goto(`${site}?view=haiku`, { waitUntil: 'networkidle0', timeout: 60000 });
     const b64 = await page.evaluate(async () => {

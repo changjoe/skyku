@@ -18,6 +18,8 @@ hail alerts come from the US National Weather Service.
 URL options: `?view=haiku|today|week&units=F|C` (add `&date=YYYY-MM-DD` to preview
 holiday haiku, or `&scene=snow` / `&scene=storm-night` to preview any weather). The page
 remembers your tab, units and location; first-time visitors start on Haiku.
+Until you pick a unit, it uses °F in the US and the few other places that do, and
+°C everywhere else. New cities need no setting for this.
 
 ## Art hand-off (for Fizz)
 
