@@ -5,7 +5,7 @@
     "type": "skyline",
     "lat": 37.808,
     "lon": -122.4177,
-    "artVersion": 3,
+    "artVersion": 4,
     "note": "viewpoint: north waterfront",
     "country": "US",
     "near": ["sea", "river", "bridge", "hills"]
@@ -44,7 +44,7 @@
     "near": ["sea", "river", "bridge"]
   },
   {
-    "artVersion": 2,
+    "artVersion": 3,
     "slug": "portland",
     "name": "Portland",
     "type": "skyline",
@@ -52,10 +52,11 @@
     "lon": -122.6784,
     "note": "viewpoint: west hills over downtown and the Willamette, Mt. Hood behind",
     "country": "US",
-    "near": ["river", "bridge", "hills", "mountains"]
+    "near": ["river", "bridge", "hills", "mountains"],
+    "skyFrom": 0.3
   },
   {
-    "artVersion": 2,
+    "artVersion": 3,
     "slug": "oregon-state-university",
     "name": "Oregon State University",
     "type": "landscape",
@@ -63,10 +64,11 @@
     "lon": -123.2794,
     "note": "viewpoint: OSU campus, Corvallis",
     "country": "US",
-    "near": ["hills"]
+    "near": ["hills"],
+    "skyFrom": 0.33
   },
   {
-    "artVersion": 2,
+    "artVersion": 3,
     "slug": "hood-river",
     "name": "Hood River",
     "type": "landscape",
@@ -472,5 +474,95 @@
     "country": "IN",
     "note": "viewpoint: Parvati Hill, looking at Shaniwar Wada",
     "near": ["river", "bridge", "hills"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "bali",
+    "name": "Bali",
+    "type": "landscape",
+    "lat": -8.5069,
+    "lon": 115.2625,
+    "note": "viewpoint: over rice terraces, sea temples on the left, Mount Agung on the right",
+    "country": "ID",
+    "near": ["sea", "hills", "mountains"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "bangkok",
+    "name": "Bangkok",
+    "type": "skyline",
+    "lat": 13.7437,
+    "lon": 100.4889,
+    "note": "viewpoint: Chao Phraya River, Wat Arun in front, Grand Palace across",
+    "country": "TH",
+    "near": ["river", "bridge"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "istanbul",
+    "name": "Istanbul",
+    "type": "skyline",
+    "lat": 41.0082,
+    "lon": 28.9784,
+    "note": "viewpoint: across the Bosphorus, Blue Mosque to Galata Tower",
+    "skyTo": 0.67,
+    "country": "TR",
+    "near": ["sea", "bridge", "hills"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "madrid",
+    "name": "Madrid",
+    "type": "skyline",
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "note": "viewpoint: over the old town, Royal Palace to Retiro Park, Guadarrama behind",
+    "country": "ES",
+    "near": ["river", "mountains"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "manila",
+    "name": "Manila",
+    "type": "skyline",
+    "lat": 14.5896,
+    "lon": 120.9747,
+    "note": "viewpoint: Manila Bay, looking at Intramuros and Rizal Park",
+    "country": "PH",
+    "near": ["sea", "river", "bridge"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "rome",
+    "name": "Rome",
+    "type": "skyline",
+    "lat": 41.8986,
+    "lon": 12.4769,
+    "note": "viewpoint: over the Tiber, St. Peter's to the Colosseum",
+    "country": "IT",
+    "near": ["river", "bridge", "hills"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "singapore",
+    "name": "Singapore",
+    "type": "skyline",
+    "lat": 1.2868,
+    "lon": 103.8545,
+    "note": "viewpoint: Marina Bay, Merlion to Marina Bay Sands",
+    "country": "SG",
+    "near": ["sea", "river", "bridge"]
+  },
+  {
+    "artVersion": 2,
+    "slug": "stockholm",
+    "name": "Stockholm",
+    "type": "skyline",
+    "lat": 59.3251,
+    "lon": 18.0711,
+    "note": "viewpoint: Sodermalm heights over Gamla Stan, City Hall on the left",
+    "skyFrom": 0.25,
+    "country": "SE",
+    "near": ["sea", "river", "bridge"]
   }
 ]

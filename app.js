@@ -164,10 +164,10 @@
   // Sky fill for the space above the painting on screens taller than 7:3:
   // a left-to-right gradient of the painting's top band, so only sky colours
   // (never stretched mountains or buildings) show above the art.
-  // from: fraction of the width to skip on the left (skyFrom in places.json),
-  // for paintings with something like a tree in the top-left corner.
+  // from, to: the part of the width with open sky, as fractions (skyFrom and skyTo
+  // in places.json), for paintings with something like a tree in a top corner.
   const skyCache = new Map();
-  function skyFill(url, from = 0) {
+  function skyFill(url, from = 0, to = 1) {
     if (!skyCache.has(url)) {
       skyCache.set(url, (async () => {
         try {
@@ -183,8 +183,8 @@
           const ctx = c.getContext('2d', { willReadFrequently: true });
           ctx.drawImage(im, 0, 0, W, H);
           const d = ctx.getImageData(0, 0, W, 2).data;
-          const first = Math.ceil(from * W);
-          const px = (col, x = Math.max(first, col)) => [0, 1, 2].map((k) => (d[x * 4 + k] + d[(W + x) * 4 + k]) / 2);
+          const first = Math.ceil(from * W), last = Math.floor(to * W) - 1;
+          const px = (col, x = Math.min(last, Math.max(first, col))) => [0, 1, 2].map((k) => (d[x * 4 + k] + d[(W + x) * 4 + k]) / 2);
           const stops = [];
           for (let x = 0; x < W; x++) {
             // soften with the neighbours so rain streaks or a cloud don't band
@@ -537,7 +537,7 @@
       artUrl(place, scene, night).then((url) => {
         if (!url) return;
         img.style.setProperty('--img', `url("${url}")`);
-        skyFill(url, place.skyFrom).then((sky) => { if (sky) img.style.setProperty('--sky', sky); });
+        skyFill(url, place.skyFrom, place.skyTo).then((sky) => { if (sky) img.style.setProperty('--sky', sky); });
       });
 
       if (state.view === 'haiku') {

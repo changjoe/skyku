@@ -221,8 +221,8 @@
     "thanksgiving": { "only": ["US"] },
     "labor-day": { "only": ["US"] },
     "veterans-day": { "only": ["US"] },
-    "winter-solstice": {},
-    "summer-solstice": { "except": ["IN"] }
+    "winter-solstice": { "except": ["ID", "SG"] },
+    "summer-solstice": { "except": ["IN", "ID", "PH", "SG", "TH"] }
   },
   "seasonal": {
     "new-year": {
