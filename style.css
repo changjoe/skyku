@@ -223,7 +223,16 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 /* Around the world: a globe button with a pop-up panel (shares the wallpaper panel's look) */
 .world { position: relative; }
 .world.open .wall-pop { display: block; }
-@media (max-width: 700px), (pointer: coarse) { .world .wall-pop { top: var(--pop-top, 136px); } }
+.world .wall-pop { position: fixed; top: var(--pop-top, 58px); right: var(--pop-right, 12px); } /* set when it opens */
+@media (max-width: 700px), (pointer: coarse) { .world .wall-pop { top: var(--pop-top, 136px); right: auto; } }
+.world-nav { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.world-nav button {
+  flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px;
+  display: grid; place-items: center; background: #e6eaf5; color: #1d2b44;
+}
+.world-nav button:disabled { opacity: .35; cursor: default; }
+/* Room for two lines, so the panel keeps its height as names change */
+#worldCity { flex: 1; min-height: 2.5em; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: .95rem; line-height: 1.25; }
 .world.on .wall-icon { background: #1d2b44; color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
 .world-every { display: block; font-size: .9rem; }
 #worldRange { width: 100%; margin: 8px 0 0; accent-color: #1d2b44; }

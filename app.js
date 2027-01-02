@@ -65,7 +65,7 @@
   // Around the world: visits the painted places in random order. Only the visitor's
   // own location is saved, and they return to it when the trip stops.
   const tour = {
-    on: false, home: null, queue: [], timer: 0, trip: 0, cache: new Map(),
+    on: false, home: null, queue: [], stops: [], at: -1, shown: null, timer: 0, trip: 0, cache: new Map(),
     every: saved.every >= 30 && saved.every <= 300 ? Math.round(saved.every / 30) * 30 : 60, // seconds
   };
   const savePrefs = () => localStorage.setItem('wp-prefs',
@@ -720,11 +720,18 @@
   };
 
   const setWorld = (open) => {
-    // On phones the panel is fixed to the screen, so keep it below the button even if the title wraps.
-    world.style.setProperty('--pop-top', `${$('#worldIcon').getBoundingClientRect().bottom + 8}px`);
+    if (open) {
+      // Place the panel once, so the arrows stay put while city names of
+      // different lengths move the buttons around.
+      const b = $('#worldIcon').getBoundingClientRect();
+      world.style.setProperty('--pop-top', `${b.bottom + 8}px`);
+      world.style.setProperty('--pop-right', `${document.documentElement.clientWidth - b.right}px`);
+    }
     world.classList.toggle('open', open);
     $('#worldIcon').setAttribute('aria-expanded', open);
+    paintTour();
   };
+  const stopName = (place) => [place.name, country(place.country)].filter(Boolean).join(', ');
   function paintTour() {
     const m = Math.floor(tour.every / 60), sec = tour.every % 60;
     const text = [m && `${m} minute${m > 1 ? 's' : ''}`, sec && `${sec} seconds`].filter(Boolean).join(' ');
@@ -732,12 +739,15 @@
     $('#worldRange').value = tour.every;
     $('#worldRange').setAttribute('aria-valuetext', text);
     $('#worldGo').textContent = tour.on ? 'Stop and go home' : 'Start the trip';
+    const stop = tour.on && tour.stops[tour.at];
+    $('#worldCity').textContent = stop ? stopName(stop.place) : state.loc ? state.loc.name : '';
+    $('#worldPrev').disabled = !tour.on || tour.at < 1;
     world.classList.toggle('on', tour.on);
   }
 
   function nextStop() {
     if (!tour.queue.length) {
-      const here = pickPlace()?.place.slug;
+      const here = (tour.stops[tour.stops.length - 1] || pickPlace())?.place.slug;
       tour.queue = state.places.filter((p) => p.slug !== here);
       for (let i = tour.queue.length - 1; i > 0; i--) { // shuffle
         const j = Math.floor(Math.random() * (i + 1));
@@ -757,15 +767,28 @@
     return fresh;
   }
 
-  const schedule = (ms) => { clearTimeout(tour.timer); tour.timer = setTimeout(travel, ms); };
+  const schedule = (ms) => { clearTimeout(tour.timer); tour.timer = setTimeout(() => travel(), ms); };
 
-  async function travel() {
+  // Moves one stop along the trip: step 1 goes on, -1 goes back. byHand is true
+  // for the arrows, which work even though the panel is open.
+  async function travel(step = 1, byHand = false) {
     // Hold still while the page is hidden or someone is using a panel.
-    if (document.hidden || dialog.open || document.querySelector('.wall.open, .world.open')) { schedule(3000); return; }
+    if (!byHand && (document.hidden || dialog.open || document.querySelector('.wall.open, .world.open'))) { schedule(3000); return; }
+    const at = tour.at + step;
+    if (at < 0) return;
+    if (at >= tour.stops.length) {
+      const place = nextStop();
+      if (!place) return;
+      tour.stops.push({ place });
+    }
     const trip = ++tour.trip;
-    const place = nextStop();
-    if (!place) return;
+    clearTimeout(tour.timer);
+    tour.at = at;
+    const stop = tour.stops[at], { place } = stop;
+    paintTour();
     try {
+      if (byHand) await wait(250); // quick taps skip ahead without loading every city
+      if (trip !== tour.trip) return;
       const { data, hailDays } = await stopWeather(place);
       // Load the painting first, so the city appears complete. Don't wait long on a slow connection.
       const code = state.view === 'today' ? data.current.weather_code : data.daily.weather_code[0];
@@ -774,15 +797,24 @@
       stage.classList.add('leaving');
       await wait(600);
       if (trip !== tour.trip) return;
-      const name = [place.name, country(place.country)].filter(Boolean).join(', ');
-      Object.assign(state, { data, hailDays, loc: { name, lat: place.lat, lon: place.lon } });
+      Object.assign(state, { data, hailDays, loc: { name: stopName(place), lat: place.lat, lon: place.lon } });
       for (const k of Object.keys(haikuPicks)) delete haikuPicks[k]; // a new haiku on every visit
       swipe = 0.5;
+      tour.shown = stop;
       setStatus('');
       render();
     } catch (e) {
-      console.error(e); // stay here and try another city next time
+      console.error(e);
       if (trip !== tour.trip) return;
+      // Stay where we are, and try another city next time.
+      stage.classList.remove('leaving');
+      if (step > 0) tour.stops.splice(at, 1);
+      tour.at = tour.stops.indexOf(tour.shown);
+      paintTour();
+      if (byHand) {
+        setStatus("Couldn't load that city. Try again in a moment.");
+        setTimeout(() => setStatus(''), 4000);
+      }
     }
     tour.arrived = Date.now();
     schedule(tour.every * 1000);
@@ -799,14 +831,14 @@
   }
   document.addEventListener('visibilitychange', keepAwake); // the browser drops it when the page is hidden
 
-  function startTour() {
+  function startTour(byHand) {
     tour.home = { loc: state.loc, data: state.data, hailDays: state.hailDays };
     tour.on = true;
-    tour.queue = [];
+    Object.assign(tour, { queue: [], stops: [], at: -1, shown: null });
     tour.arrived = Date.now();
     paintTour();
     keepAwake();
-    travel();
+    travel(1, byHand);
   }
   function endTour() {
     tour.on = false;
@@ -820,6 +852,7 @@
   function goHome() {
     endTour();
     Object.assign(state, tour.home);
+    paintTour();
     render();
     refresh();
   }
@@ -828,6 +861,9 @@
   document.addEventListener('click', (e) => { if (!world.contains(e.target)) setWorld(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setWorld(false); });
   $('#worldGo').onclick = () => { setWorld(false); if (tour.on) goHome(); else if (state.loc) startTour(); };
+  $('#worldPrev').onclick = () => { if (tour.on) travel(-1, true); };
+  // Before a trip has started, the next arrow starts one.
+  $('#worldNext').onclick = () => { if (tour.on) travel(1, true); else if (state.loc) startTour(true); };
   $('#worldRange').oninput = (e) => {
     tour.every = Number(e.target.value);
     paintTour();

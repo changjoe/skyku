@@ -19,7 +19,7 @@ URL options: `?view=haiku|today|week&units=F|C` (add `&date=YYYY-MM-DD` to previ
 holiday haiku, or `&scene=snow` / `&scene=storm-night` to preview any weather). The page
 remembers your tab, units and location; first-time visitors start on Haiku.
 The globe button starts a trip around the painted places, with a new city every
-30 seconds to 5 minutes. Stopping it, or reloading, returns to your own location.
+30 seconds to 5 minutes, and arrows to skip ahead or go back. Stopping it, or reloading, returns to your own location.
 Until you pick a unit, it uses °F in the US and the few other places that do, and
 °C everywhere else. New cities need no setting for this.
 

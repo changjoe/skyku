@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yuji+Boku&family=LXGW+WenKai+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <header class="topbar">
@@ -57,6 +57,11 @@
         <div id="worldPop" class="wall-pop" role="dialog" aria-label="Around the world">
           <h3>Around the world</h3>
           <p>Drift from city to city, with the weather there right now.</p>
+          <div class="world-nav">
+            <button id="worldPrev" type="button" title="Previous city" aria-label="Previous city"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span id="worldCity"></span>
+            <button id="worldNext" type="button" title="Next city" aria-label="Next city"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
           <label class="world-every" for="worldRange">New city every <b id="worldEvery"></b></label>
           <input id="worldRange" type="range" min="30" max="300" step="30">
           <div class="world-ends" aria-hidden="true"><span>30 sec</span><span>5 min</span></div>
@@ -85,7 +90,7 @@
   <footer class="credit"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></footer>
 
   <script src="fx.js?v=2"></script>
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "16145eb8c31445a9accbc9dd59a6da83"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
