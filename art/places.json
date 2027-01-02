@@ -79,15 +79,15 @@
     "near": ["river", "bridge", "hills", "mountains"]
   },
   {
-    "artVersion": 2,
+    "artVersion": 3,
     "slug": "taichung",
     "name": "Taichung",
     "type": "skyline",
     "lat": 24.15,
     "lon": 120.66,
-    "note": "viewpoint: west Taichung, Opera House and Calligraphy Greenway",
+    "note": "viewpoint: over Taichung Station, Taiwan Boulevard to the port and sea",
     "country": "TW",
-    "near": ["hills", "mountains"]
+    "near": ["sea", "river", "bridge", "hills", "mountains"]
   },
   {
     "artVersion": 2,
@@ -156,13 +156,13 @@
     "near": ["sea", "river", "hills", "mountains"]
   },
   {
-    "artVersion": 2,
+    "artVersion": 3,
     "slug": "los-angeles",
     "name": "Los Angeles",
     "type": "skyline",
     "lat": 34.0522,
     "lon": -118.2437,
-    "note": "viewpoint: hills over downtown, Hollywood sign on the left",
+    "note": "viewpoint: over Santa Monica Pier and beach, Hollywood sign and downtown behind",
     "country": "US",
     "near": ["sea", "river", "bridge", "hills", "mountains"]
   },
